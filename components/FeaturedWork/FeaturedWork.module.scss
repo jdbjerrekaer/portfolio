@@ -96,10 +96,16 @@
 .media {
   position: relative;
   aspect-ratio: 16 / 10;
+  isolation: isolate;
+}
+
+// The cover is clipped here, not on .media, so the cursor chip can leave the card edge.
+.frame {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--color-canvas);
-  isolation: isolate;
 
   // Hairline image edge, drawn over the image so light covers keep their outline.
   &::after {
@@ -208,7 +214,7 @@
 
 // Scroll reveal: the cover un-crops while the image settles from a slight zoom.
 @media (scripting: enabled) {
-  .media {
+  .frame {
     clip-path: inset(0 round var(--radius-lg));
     transition: clip-path 1100ms var(--ease-in-out-strong);
   }
@@ -217,8 +223,7 @@
     transition: transform 1400ms var(--ease-out-strong);
   }
 
-  [data-reveal="out"] .media,
-  .media[data-reveal="out"] {
+  [data-reveal="out"] .frame {
     clip-path: inset(9% 7% 9% 7% round var(--radius-lg));
   }
 
@@ -228,14 +233,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .media,
+  .frame,
   .mediaInner,
   .image {
     transition: none;
   }
 
-  [data-reveal="out"] .media,
-  .media[data-reveal="out"] {
+  [data-reveal="out"] .frame {
     clip-path: inset(0 round var(--radius-lg));
   }
 

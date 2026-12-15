@@ -72,6 +72,7 @@ function ProjectRow({ project, index }: { project: FeaturedWorkItem; index: numb
         onPointerEnter={(event) => follow(event, true)}
         onPointerMove={follow}
       >
+        <div className={styles.frame}>
         <div className={styles.mediaInner}>
           {project.coverImage && (
             <Image
@@ -89,6 +90,7 @@ function ProjectRow({ project, index }: { project: FeaturedWorkItem; index: numb
             Live demo
           </span>
         )}
+        </div>
         {isAvailable && (
           <motion.span className={styles.chip} style={{ transform: chipTransform }} aria-hidden="true">
             <span className={styles.chipInner}>

@@ -4,7 +4,9 @@ $redline: #f24822;
 
 .hero {
   position: relative;
-  padding: clamp(5.5rem, 13vh, 8rem) 0 clamp(4rem, 10vh, 6rem);
+  // Tucks under the transparent sticky header (52px) so the top of the page is one surface.
+  margin-top: -52px;
+  padding: calc(52px + clamp(5.5rem, 13vh, 8rem)) 0 clamp(4rem, 10vh, 6rem);
   background: #f9f9f9;
   border-radius: 0 0 100px 100px;
   overflow: hidden;
