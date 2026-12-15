@@ -178,6 +178,8 @@ $redline: #f24822;
 }
 
 // Work as frames on the canvas: staggered sizes and offsets, square corners, name above.
+// Version A (default): Enhanced stacking with depth, floating animation, and layered shadows
+// Version B (?version=b): Interactive lift on hover, expanded parallax, click feedback
 @property --spread {
   syntax: "<length>";
   inherits: true;
@@ -194,11 +196,13 @@ $redline: #f24822;
   align-items: start;
   gap: 2.25rem 1.5rem; // row gap leaves room for the frame names
   padding-top: 1.5rem;
+  position: relative;
 }
 
 .frameItem {
   --depth: 6px;
   --dir: 0;
+  --float-delay: 0s;
   position: relative;
   display: block;
   // Drift and scroll spread use translate; the entrance uses transform, so they compose.
@@ -206,16 +210,115 @@ $redline: #f24822;
   transition: translate 700ms var(--ease-out-strong);
   animation: frame-in 1000ms var(--ease-out-strong) calc(700ms + var(--i) * 120ms) both;
 
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+  // Version A: Floating/breathing animation for stacked depth
+  [data-version="a"] & {
+    animation: 
+      frame-in 1000ms var(--ease-out-strong) calc(700ms + var(--i) * 120ms) both,
+      float 6s ease-in-out infinite;
+    animation-delay: 
+      calc(700ms + var(--i) * 120ms),
+      calc(var(--float-delay) + 2s);
   }
 
-  &:nth-child(1) { grid-area: yadl; --depth: 12px; --dir: 1; }
-  &:nth-child(2) { grid-area: brands; --depth: -8px; }
-  &:nth-child(3) { grid-area: cramer; margin-top: 2.5rem; --depth: 10px; --dir: -1; }
+  // Version B: More pronounced parallax
+  [data-version="b"] & {
+    --depth: 18px;
+  }
+}
+
+.frameWrapper {
+  position: relative;
+  transition: transform 400ms var(--ease-out-strong);
+}
+
+.frameShadow {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.08);
+  filter: blur(12px);
+  transform: translateY(8px) scale(0.95);
+  transition: all 400ms var(--ease-out-strong);
+  z-index: -1;
+  
+  // Version A: Layered shadow for depth
+  [data-version="a"] & {
+    box-shadow: 
+      0 4px 6px rgba(0, 0, 0, 0.05),
+      0 10px 20px rgba(0, 0, 0, 0.08),
+      0 20px 40px rgba(0, 0, 0, 0.06);
+  }
+}
+
+.frameItem img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+  position: relative;
+  z-index: 1;
+}
+
+.frameItem:nth-child(1) { 
+  grid-area: yadl; 
+  --depth: 12px; 
+  --dir: 1;
+  --float-delay: 0s;
+  z-index: 3;
+}
+
+.frameItem:nth-child(2) { 
+  grid-area: brands; 
+  --depth: -8px;
+  --float-delay: 2s;
+  z-index: 2;
+}
+
+.frameItem:nth-child(3) { 
+  grid-area: cramer; 
+  margin-top: 2.5rem; 
+  --depth: 10px; 
+  --dir: -1;
+  --float-delay: 4s;
+  z-index: 1;
+}
+
+// Version A: Floating animation keyframes
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+// Version B: Interactive lift on hover
+[data-version="b"] {
+  .frameItem:hover {
+    .frameWrapper {
+      transform: translateY(-12px) scale(1.02);
+    }
+    
+    .frameShadow {
+      transform: translateY(16px) scale(0.98);
+      filter: blur(16px);
+      opacity: 0.6;
+    }
+    
+    img {
+      box-shadow: 
+        0 0 0 1px rgba(0, 0, 0, 0.06),
+        0 8px 16px rgba(0, 0, 0, 0.1),
+        0 16px 32px rgba(0, 0, 0, 0.08);
+    }
+  }
+  
+  .frameItem:active {
+    .frameWrapper {
+      transform: translateY(-8px) scale(0.98);
+      transition: transform 150ms ease;
+    }
+  }
 }
 
 .frameName {
@@ -301,5 +404,14 @@ $redline: #f24822;
   .pill {
     display: none;
   }
-
+  
+  // Disable floating animation for reduced motion
+  [data-version="a"] .frameItem {
+    animation: none;
+  }
+  
+  // Disable hover lift for reduced motion
+  [data-version="b"] .frameItem:hover .frameWrapper {
+    transform: none;
+  }
 }

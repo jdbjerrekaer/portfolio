@@ -9,12 +9,21 @@ export type HeroFrame = { name: string; href: string; src: string; alt: string; 
  * Hero as a corner of a Figma canvas: the headline is a text layer, real work sits under it as
  * frames. On load, guides and redlines read the headline's real size, then clear, and the key word
  * is selected for a beat. Hover, click and edit come from the page's CanvasLayer.
+ * 
+ * Version A (default): Enhanced stacking with depth, floating animation, and layered shadows
+ * Version B (?version=b): Interactive lift on hover, expanded parallax, click feedback
  */
 export function HeroRedline({ words, frames, children }: { words: string[]; frames: HeroFrame[]; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const [dims, setDims] = useState<{ size: number; width: number } | null>(null);
+  const [version, setVersion] = useState<"a" | "b">("a");
 
   useEffect(() => {
+    // Check for version query param
+    const params = new URLSearchParams(window.location.search);
+    const v = params.get("version");
+    if (v === "b") setVersion("b");
+
     const el = root.current;
     const h1 = el?.querySelector("h1");
     if (!el || !h1) return;
@@ -57,7 +66,7 @@ export function HeroRedline({ words, frames, children }: { words: string[]; fram
   }, []);
 
   return (
-    <section className={styles.hero}>
+    <section className={styles.hero} data-version={version}>
       <div ref={root} className={styles.inner}>
         <div className={styles.text}>
           <span className={`${styles.guide} ${styles.guideTop}`} aria-hidden="true" />
@@ -93,9 +102,19 @@ export function HeroRedline({ words, frames, children }: { words: string[]; fram
 
         <div className={styles.canvas}>
           {frames.map((f, i) => (
-            <a key={f.href} href={f.href} className={styles.frameItem} style={{ "--i": i } as CSSProperties} data-layer data-name={f.name}>
+            <a 
+              key={f.href} 
+              href={f.href} 
+              className={styles.frameItem} 
+              style={{ "--i": i } as CSSProperties} 
+              data-layer 
+              data-name={f.name}
+            >
               <span className={styles.frameName} aria-hidden="true">{f.name}</span>
-              <img src={f.src} alt={f.alt} width={f.w} height={f.h} loading="lazy" decoding="async" draggable={false} />
+              <div className={styles.frameWrapper}>
+                <img src={f.src} alt={f.alt} width={f.w} height={f.h} loading="lazy" decoding="async" draggable={false} />
+                <div className={styles.frameShadow} aria-hidden="true" />
+              </div>
             </a>
           ))}
         </div>
