@@ -7,94 +7,110 @@
 <link rel="icon" href="yadl-icon.png">
 <meta name="description" content="The real Yet Another Design Linter plugin UI, running against a simulated Figma file.">
 <style>
+  /* Figma UI3 (light) chrome around the real plugin UI. */
   :root {
     --canvas: #f5f5f5;
-    --canvas-dot: rgba(0, 0, 0, 0.07);
-    --chrome: #ffffff;
-    --chrome-text: #1e1e1e;
-    --chrome-muted: #757575;
-    --hairline: rgba(0, 0, 0, 0.1);
+    --canvas-dot: rgba(0, 0, 0, 0.08);
+    --panel: #ffffff;
+    --text: #1e1e1e;
+    --muted: #757575;
+    --hairline: #e6e6e6;
     --select: #0d99ff;
+    --select-soft: #e5f4ff;
     --fix: #14ae5c;
-    --page: #ececec;
+    --issue: #f24822;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; }
+  html, body { margin: 0; height: 100%; }
   body {
-    background: var(--page);
-    color: var(--chrome-text);
-    font: 13px/1.4 Inter, -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+    background: var(--canvas);
+    color: var(--text);
+    font: 11px/16px Inter, -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
+    overflow: hidden;
   }
-  .stage {
-    display: flex;
-    gap: 24px;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 24px;
-    min-height: 100vh;
-  }
+  button { font: inherit; color: inherit; }
 
-  /* ---- mock canvas ---- */
-  .canvas-wrap {
-    position: relative;
-    flex: 1 1 auto;
-    max-width: 640px;
-    min-width: 0;
-    border-radius: 12px;
-    border: 1px solid var(--hairline);
+  .app { display: grid; grid-template-rows: 44px minmax(0, 1fr); height: 100%; min-height: 560px; }
+
+  /* ---- top bar ---- */
+  .topbar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 12px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .topbar .logo { width: 20px; height: 20px; display: block; border-radius: 5px; }
+  .crumb { color: var(--muted); white-space: nowrap; }
+  .crumb strong { color: var(--text); font-weight: 600; }
+  .spacer { flex: 1; }
+  .progress { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-weight: 500; }
+  .progress-track { width: 96px; height: 4px; border-radius: 2px; background: #ececec; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; background: var(--fix); border-radius: inherit; transition: width .5s cubic-bezier(.23, 1, .32, 1); }
+  .progress.is-done { color: var(--fix); }
+  .reset {
+    flex: none; white-space: nowrap;
+    height: 28px; padding: 0 10px; border-radius: 6px;
+    border: 1px solid var(--hairline); background: transparent; cursor: pointer;
+  }
+  .reset:hover { background: #f5f5f5; }
+
+  /* ---- body: layers | canvas (plugin floats over it) ---- */
+  .main { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 0; }
+
+  .layers {
+    background: var(--panel);
+    border-right: 1px solid var(--hairline);
+    overflow: auto;
+    padding: 8px 0;
+  }
+  .layers-title { padding: 4px 16px 8px; font-weight: 600; }
+  .layer {
+    display: flex; align-items: center; gap: 6px;
+    width: 100%; height: 28px;
+    padding: 0 12px 0 calc(12px + var(--depth) * 14px);
+    border: 0; background: transparent; text-align: left; cursor: default;
+    white-space: nowrap;
+  }
+  .layer:hover { box-shadow: inset 0 0 0 1px var(--select); }
+  .layer.is-selected { background: var(--select-soft); }
+  .layer svg { flex: none; color: var(--muted); }
+  .layer.is-component svg, .layer.is-instance svg { color: #9747ff; }
+  .layer-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .layer-mark { flex: none; width: 14px; display: grid; place-items: center; }
+  .layer-mark .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--issue); }
+  .layer-mark .ok { color: var(--fix); }
+  .layer.just-fixed { animation: rowFix 1.2s ease; }
+  @keyframes rowFix { 0%, 40% { background: #e8f7ee; } }
+
+  .canvas {
+    position: relative; min-width: 0; overflow: hidden;
     background: var(--canvas);
     background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
     background-size: 16px 16px;
-    overflow: hidden;
   }
-  .canvas-bar {
-    display: flex; align-items: center; gap: 8px;
-    height: 40px; padding: 0 12px;
-    background: var(--chrome);
-    border-bottom: 1px solid var(--hairline);
-    font-size: 12px; color: var(--chrome-muted);
-  }
-  .canvas-bar strong { color: var(--chrome-text); font-weight: 600; }
-  .canvas-bar .spacer { flex: 1; }
-  .canvas-bar button {
-    font: inherit; font-size: 12px; color: var(--chrome-text);
-    background: transparent; border: 1px solid var(--hairline); border-radius: 6px;
-    padding: 4px 10px; cursor: pointer;
-  }
-  .canvas-bar button:hover { background: rgba(0,0,0,0.04); }
   .canvas-scroll {
-    position: relative;
-    display: flex; justify-content: center;
-    padding: 48px 24px 56px;
+    position: absolute; inset: 0 440px 0 0;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 64px 24px;
+    overflow: auto;
   }
-  .cv-root { position: relative; font-family: Inter, -apple-system, system-ui, sans-serif; font-size: 14px; }
-  .cv-frame-label {
-    position: absolute; top: -20px; left: 0;
-    font-size: 11px; color: var(--chrome-muted); white-space: nowrap;
-  }
-  .cv-root > .cv-frame { box-shadow: 0 0 0 1px rgba(0,0,0,0.04); }
+  .canvas-scroll > .stage-inner { position: relative; }
+  .cv-root { position: relative; font-family: Inter, -apple-system, system-ui, sans-serif; font-size: 14px; cursor: default; }
+  .cv-frame-label { position: absolute; top: -20px; left: 0; font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .cv-root > .cv-frame { box-shadow: 0 0 0 1px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.04); }
   .cv-node { transition: gap .35s ease, padding .35s ease, border-radius .35s ease, background-color .35s ease, color .35s ease, box-shadow .35s ease, border-color .35s ease, font-size .35s ease, letter-spacing .35s ease; }
   .cv-overlay { position: absolute; inset: 0; pointer-events: none; }
   .cv-layer { position: absolute; inset: 0; }
-  .cv-select {
-    position: absolute;
-    outline: 1.5px solid var(--select);
-    outline-offset: 0;
-  }
+  .cv-hover { position: absolute; outline: 1px solid var(--select); }
+  .cv-select { position: absolute; outline: 1.5px solid var(--select); }
   .cv-select-tag {
-    position: absolute;
-    background: var(--select); color: #fff;
+    position: absolute; background: var(--select); color: #fff;
     font-size: 10px; font-weight: 500; line-height: 16px;
     padding: 0 5px; border-radius: 3px; white-space: pre;
   }
-  .cv-flash {
-    position: absolute;
-    outline: 2px solid var(--fix);
-    border-radius: 2px;
-    animation: cvFlash 1.4s ease forwards;
-  }
-  .cv-flash.is-undo { outline-color: #f24822; }
+  .cv-flash { position: absolute; outline: 2px solid var(--fix); border-radius: 2px; animation: cvFlash 1.4s ease forwards; }
+  .cv-flash.is-undo { outline-color: var(--issue); }
   .cv-token {
     position: absolute; right: -2px; top: -20px;
     background: var(--fix); color: #fff;
@@ -108,69 +124,100 @@
     100% { opacity: 0; }
   }
 
-  /* ---- plugin window ---- */
+  /* Decorative UI3 toolbar, bottom-centre of the canvas */
+  .toolbar {
+    position: absolute; left: calc((100% - 440px) / 2); bottom: 16px; translate: -50% 0;
+    display: flex; gap: 2px; padding: 4px;
+    background: var(--panel); border-radius: 12px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.1);
+  }
+  .toolbar span { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; color: var(--text); }
+  .toolbar span.is-on { background: var(--select); color: #fff; }
+
+  /* ---- plugin window, floating over the canvas like in Figma ---- */
   .plugin-win {
-    flex: 0 0 auto;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #fff;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08), 0 12px 32px rgba(0,0,0,0.14);
-    border: 1px solid var(--hairline);
+    position: absolute; top: 16px; right: 16px;
+    border-radius: 12px; overflow: hidden; background: #fff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.08), 0 16px 40px rgba(0,0,0,0.14);
   }
   .plugin-title {
     display: flex; align-items: center; gap: 8px;
     height: 40px; padding: 0 12px;
     border-bottom: 1px solid var(--hairline);
-    font-size: 12px; font-weight: 600;
+    font-weight: 600;
   }
   .plugin-title .dot { width: 16px; height: 16px; display: block; }
-  .plugin-title .spacer { flex: 1; }
-  .plugin-title .x { color: var(--chrome-muted); font-weight: 400; font-size: 16px; line-height: 1; }
-  #plugin { display: block; border: 0; width: 400px; height: 600px; background: #fff; }
+  .plugin-title .x { color: var(--muted); font-weight: 400; font-size: 16px; line-height: 1; }
+  #plugin { display: block; border: 0; width: 400px; height: 600px; max-height: calc(100vh - 44px - 32px - 40px); background: #fff; }
 
-  .hint {
-    padding: 0 12px 10px;
-    font-size: 11px; color: var(--chrome-muted);
+  /* Narrow: no layers panel, plugin under the canvas, page scrolls */
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .app { height: auto; }
+    .main { grid-template-columns: minmax(0, 1fr); }
+    .layers, .toolbar, .crumb span { display: none; }
+    .canvas { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 0 12px 16px; overflow: visible; }
+    .canvas-scroll { position: relative; inset: auto; width: 100%; padding: 48px 0 32px; overflow: visible; }
+    .plugin-win { position: relative; inset: auto; width: 100%; max-width: 420px; }
+    #plugin { width: 100% !important; height: 600px !important; max-height: none; }
+    .progress-track { width: 56px; }
   }
-
-  @media (max-width: 1000px) {
-    .stage { flex-direction: column; align-items: center; padding: 16px; gap: 16px; }
-    .canvas-wrap { width: 100%; max-width: 560px; }
-    .canvas-scroll { padding: 40px 12px 44px; }
+  @media (max-width: 400px) {
+    .cv-root { transform: scale(0.9); transform-origin: top center; margin-bottom: -40px; }
   }
-  @media (max-width: 480px) {
-    .canvas-scroll { padding: 36px 0 40px; }
-    .cv-root { transform: scale(0.86); transform-origin: top center; margin-bottom: -60px; }
-    .plugin-win { width: 100%; }
-    #plugin { width: 100% !important; height: 600px; }
+  @media (prefers-reduced-motion: reduce) {
+    .cv-node, .progress-fill { transition: none; }
+    .cv-flash, .layer.just-fixed { animation-duration: .01s; }
   }
 </style>
 </head>
 <body>
-  <main class="stage">
-    <section class="canvas-wrap" aria-label="Mock Figma canvas">
-      <div class="canvas-bar">
-        <strong>Checkout flow</strong><span>/ Page 1</span>
-        <span class="spacer"></span>
-        <button type="button" id="reset">Reset demo</button>
+  <div class="app">
+    <header class="topbar">
+      <img class="logo" src="yadl-icon.png" alt="" aria-hidden="true">
+      <div class="crumb"><span>Drafts / </span><strong>Checkout flow</strong></div>
+      <div class="spacer"></div>
+      <div class="progress" id="progress" aria-live="polite">
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+        <span id="progress-label"></span>
       </div>
-      <div class="canvas-scroll">
-        <div class="cv-root" id="cv-root"></div>
-        <div class="cv-overlay" id="cv-overlay"></div>
-      </div>
-      <div class="hint">Simulated file. Fixes from the plugin land here.</div>
-    </section>
+      <button type="button" class="reset" id="reset">Reset demo</button>
+    </header>
 
-    <section class="plugin-win" aria-label="Yet Another Design Linter plugin">
-      <div class="plugin-title">
-        <img class="dot" src="yadl-icon.png" alt="" aria-hidden="true">
-        <span>Yet Another Design Linter</span>
-        <span class="spacer"></span>
-        <span class="x" aria-hidden="true">×</span>
-      </div>
-      <iframe id="plugin" title="Yet Another Design Linter plugin UI" src="plugin.html"></iframe>
-    </section>
-  </main>
+    <div class="main">
+      <nav class="layers" aria-label="Layers">
+        <div class="layers-title">Layers</div>
+        <div id="layers"></div>
+      </nav>
+
+      <section class="canvas" aria-label="Simulated Figma canvas">
+        <div class="canvas-scroll">
+          <div class="stage-inner">
+            <div class="cv-root" id="cv-root"></div>
+            <div class="cv-overlay" id="cv-overlay"></div>
+          </div>
+        </div>
+
+        <div class="toolbar" aria-hidden="true">
+          <span class="is-on"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2l10 5.5-4.5 1L6.5 13z"/></svg></span>
+          <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 1v14M11 1v14M1 5h14M1 11h14"/></svg></span>
+          <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="2.5" width="11" height="11" rx="1"/></svg></span>
+          <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 13L13 3M9 3h4v4"/></svg></span>
+          <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 3h10M8 3v10"/></svg></span>
+        </div>
+
+        <section class="plugin-win" aria-label="Yet Another Design Linter plugin">
+          <div class="plugin-title">
+            <img class="dot" src="yadl-icon.png" alt="" aria-hidden="true">
+            <span>Yet Another Design Linter</span>
+            <span class="spacer"></span>
+            <span class="x" aria-hidden="true">×</span>
+          </div>
+          <iframe id="plugin" title="Yet Another Design Linter plugin UI" src="plugin.html"></iframe>
+        </section>
+      </section>
+    </div>
+  </div>
 
   <script src="fake-data.js"></script>
   <script src="canvas.js"></script>
@@ -180,22 +227,48 @@
     'use strict';
     var iframe = document.getElementById('plugin');
     var canvas = new MockCanvas(document.getElementById('cv-root'), document.getElementById('cv-overlay'));
+    var layers = new LayersPanel(document.getElementById('layers'));
+    var fill = document.getElementById('progress-fill');
+    var label = document.getElementById('progress-label');
+    var progress = document.getElementById('progress');
+
+    // Fixed n of N: only issues the plugin can actually fix count (naming and docs need a human).
+    function updateProgress() {
+      var total = 0, done = 0;
+      backend.nodes.forEach(function (n) {
+        n.issues.forEach(function (i) { if (i.fix) { total++; if (i.fixed) done++; } });
+      });
+      fill.style.width = (total ? done / total * 100 : 0) + '%';
+      label.textContent = done === total ? 'All ' + total + ' fixed' : 'Fixed ' + done + ' of ' + total;
+      progress.classList.toggle('is-done', done === total);
+    }
+    function showSelection(ids) { canvas.select(ids); layers.select(ids); }
+
+    // Picking a layer on the canvas or in the panel selects it for the plugin, as in Figma.
+    function pick(id) {
+      backend.selection = [id];
+      showSelection(backend.selection);
+      backend.sendSelectionState();
+    }
 
     var backend = new FakeFigmaBackend({
       iframe: iframe,
       hooks: {
-        onSelect: function (ids) { canvas.select(ids); },
-        onApply: function (nodeId, issue) { canvas.flash(nodeId, issue, false); },
-        onUndo: function (nodeId, issue) { canvas.flash(nodeId, issue, true); },
+        onSelect: showSelection,
+        onApply: function (nodeId, issue) { canvas.flash(nodeId, issue, false); layers.update(nodeId, true); updateProgress(); },
+        onUndo: function (nodeId, issue) { canvas.flash(nodeId, issue, true); layers.update(nodeId, false); updateProgress(); },
         onResize: function (w, h) {
-          if (window.matchMedia('(max-width: 480px)').matches) return;
+          if (window.matchMedia('(max-width: 900px)').matches) return;
           iframe.style.width = w + 'px';
           iframe.style.height = h + 'px';
         }
       }
     });
+    canvas.onPick = layers.onPick = pick;
     canvas.render(backend.nodes);
-    canvas.select(backend.selection);
+    layers.render(backend.nodes);
+    showSelection(backend.selection);
+    updateProgress();
 
     // Relay: the plugin UI posts to its parent (this page), exactly as it would to Figma.
     // Attach BEFORE any cosmetic work below — if fillWindow() throws, the plugin would
@@ -226,7 +299,9 @@
     document.getElementById('reset').addEventListener('click', function () {
       backend.reset();
       canvas.render(backend.nodes);
-      canvas.select(backend.selection);
+      layers.render(backend.nodes);
+      showSelection(backend.selection);
+      updateProgress();
       iframe.style.width = '';
       iframe.style.height = '';
       iframe.src = 'plugin.html';
