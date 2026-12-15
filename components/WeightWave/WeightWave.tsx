@@ -51,6 +51,8 @@ export function WeightWave({ text }: { text: string }) {
         const t = (next - BASE) / (PEAK - BASE);
         el.style.fontWeight = next.toFixed(0);
         el.style.marginRight = `${(-(extra[i] ?? 0) * t).toFixed(2)}px`;
+        // Heavier letters warm toward the accent; t=0 drops back to the inherited colour.
+        el.style.color = t > 0.01 ? `color-mix(in oklab, var(--color-accent) ${(t * 100).toFixed(0)}%, currentColor)` : "";
       });
       frame = moving || pointer ? requestAnimationFrame(tick) : 0;
     };

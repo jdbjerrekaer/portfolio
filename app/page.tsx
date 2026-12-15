@@ -1,6 +1,5 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import { Icon, Section, Tooltip } from "@/components/ui";
+import { Icon, Tooltip } from "@/components/ui";
 import { AnimatedLink } from "@/components/AnimatedLink";
 import { FeaturedWork } from "@/components/FeaturedWork";
 import { DesignCarousel } from "@/components/DesignCarousel";
@@ -12,12 +11,18 @@ import { hasCaseStudy, getProjectBySlug } from "@/lib/content/projects";
 import { AvailabilityCTA } from "@/components/AvailabilityCTA";
 import { Testimonials } from "@/components/Testimonials";
 import { WritingSection } from "@/components/WritingSection";
-import { PointerParallax } from "@/components/PointerParallax";
-import { HeroGrid } from "@/components/HeroGrid";
 import { withBasePath } from "@/lib/utils/paths";
+import { HeroRedline } from "@/components/HeroRedline";
+import { CanvasLayer } from "@/components/CanvasLayer";
 import styles from "./page.module.scss";
 
-const HEADLINE = "I design interfaces that developers actually want to build.".split(" ");
+const HEADLINE = "I design interfaces that *developers actually want to build.".split(" ");
+
+const HERO_FRAMES = [
+  { name: "Design linter", href: withBasePath("/projects/yadl/"), src: withBasePath("/projects/yadl/ready-to-analyze.jpg"), alt: "YADL plugin, ready to analyze", w: 698, h: 1076 },
+  { name: "Adtraction Brands", href: withBasePath("/projects/adtraction-brands/"), src: withBasePath("/projects/adtraction-brands/new-brands.jpg"), alt: "Adtraction brands platform", w: 2000, h: 1208 },
+  { name: "Cramer", href: withBasePath("/projects/cramer-ai-assistant/"), src: withBasePath("/projects/cramer-ai-assistant/cover.jpg"), alt: "Cramer, Adtraction's AI assistant", w: 2560, h: 1440 },
+];
 
 export default async function HomePage() {
   // Get featured projects from actual project files
@@ -38,15 +43,8 @@ export default async function HomePage() {
 
   return (
     <div className={styles.page}>
-      <Section variant="hero" className={styles.hero} innerClassName={styles.heroContent} prepend={<HeroGrid />}>
-          <h1 className={styles.heroTitle}>
-            {HEADLINE.map((word, index) => (
-              <span key={index}>
-                <span className={styles.heroWord} style={{ "--w": index } as CSSProperties}>{word}</span>{" "}
-              </span>
-            ))}
-          </h1>
-          <div className={styles.heroMeta}>
+      <CanvasLayer>
+      <HeroRedline words={HEADLINE} frames={HERO_FRAMES}>
           <p className={styles.heroSubtitle}>
             10+ years of{" "}
             <Tooltip
@@ -65,38 +63,8 @@ export default async function HomePage() {
               <Icon name="arrow-right" size={18} />
             </span>
           </AnimatedLink>
-          </div>
-          <PointerParallax className={styles.heroStage}>
-            <a
-              className={`${styles.heroLink} ${styles.heroPanel}`}
-              href={withBasePath("/projects/yadl/")}
-              aria-label="YADL case study: design-system variable collections"
-            >
-              <img src={withBasePath("/projects/yadl/ready-to-analyze.jpg")} alt="YADL plugin, ready to analyze" loading="lazy" decoding="async" />
-            </a>
-            <a
-              className={`${styles.heroLink} ${styles.heroShipped}`}
-              href={withBasePath("/projects/adtraction-brands/")}
-              aria-label="Adtraction brands platform case study"
-            >
-              <img
-                src={withBasePath("/projects/adtraction-brands/new-brands.jpg")}
-                alt="Adtraction brands platform"
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-            <img className={styles.heroKeyboard} src={withBasePath("/images/hero/apple-keyboard.webp")} alt="" loading="lazy" decoding="async" />
-            <img
-              className={styles.heroHand}
-              src={withBasePath("/images/hero/ipad-hand-cramer-1640.webp")}
-              srcSet={`${withBasePath("/images/hero/ipad-hand-cramer-960.webp")} 960w, ${withBasePath("/images/hero/ipad-hand-cramer-1640.webp")} 1640w`}
-              sizes="(max-width: 767px) 124vw, 820px"
-              alt=""
-              fetchPriority="high"
-            />
-          </PointerParallax>
-      </Section>
+      </HeroRedline>
+      </CanvasLayer>
 
       {featuredProjectsWithCaseStudy.length > 0 && <FeaturedWork projects={featuredProjectsWithCaseStudy} />}
 

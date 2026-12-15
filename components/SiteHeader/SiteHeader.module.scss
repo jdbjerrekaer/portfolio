@@ -61,7 +61,8 @@
   display: flex;
   gap: 1.25rem;
   list-style: none;
-  margin: 0;
+  // Pull the last link in by its padding so its text, not its hover box, meets the content edge.
+  margin: 0 -0.85rem 0 0;
   padding: 0;
   user-select: none;
   -webkit-user-select: none;
@@ -152,6 +153,7 @@
 
   .navList {
     gap: 0.85rem;
+    margin-right: -0.65rem;
   }
 
   .navLink {

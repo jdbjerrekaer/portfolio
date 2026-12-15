@@ -1,0 +1,94 @@
+// Figma's selection blue.
+$select: #0d99ff;
+
+.root {
+  position: relative;
+}
+
+.root[data-editing] [contenteditable="plaintext-only"] {
+  outline: none;
+  cursor: text;
+  caret-color: $select;
+
+  &::selection {
+    background: rgba($select, 0.25);
+  }
+}
+
+// Fixed overlay, positioned from viewport rects, so it works across every section.
+.hover,
+.selection {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  width: var(--w, 0);
+  height: var(--h, 0);
+  transform: translate(var(--x, 0), var(--y, 0));
+  pointer-events: none;
+  opacity: 0;
+
+  &[data-on] {
+    opacity: 1;
+  }
+}
+
+.hover {
+  box-shadow: inset 0 0 0 1px $select;
+}
+
+// The selection glides from layer to layer; scrolling follows without lag.
+.selection {
+  box-shadow: inset 0 0 0 1.5px $select;
+  transition:
+    opacity 180ms ease,
+    width 260ms var(--ease-out-strong),
+    height 260ms var(--ease-out-strong);
+}
+
+.handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px $select;
+
+  &:nth-child(1) { top: -3px; left: -3px; }
+  &:nth-child(2) { top: -3px; right: -3px; }
+  &:nth-child(3) { bottom: -3px; left: -3px; }
+  &:nth-child(4) { bottom: -3px; right: -3px; }
+}
+
+.root[data-editing] .handle {
+  display: none;
+}
+
+.layer,
+.size {
+  position: absolute;
+  font: 500 11px/1.4 var(--font-sans);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.layer {
+  bottom: calc(100% + 6px);
+  left: 0;
+  color: $select;
+}
+
+.size {
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: $select;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selection {
+    transition: opacity 120ms ease;
+  }
+}

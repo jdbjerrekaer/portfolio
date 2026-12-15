@@ -1,0 +1,305 @@
+// Figma's own selection blue and redline red, so designers read the marks instantly.
+$select: #0d99ff;
+$redline: #f24822;
+
+.hero {
+  position: relative;
+  // Tucks under the transparent sticky header (52px) so the top of the page is one surface.
+  margin-top: -52px;
+  padding: calc(52px + clamp(5.5rem, 13vh, 8rem)) 0 clamp(4rem, 10vh, 6rem);
+  background: #f9f9f9;
+  border-radius: 0 0 100px 100px;
+  overflow: hidden;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    "text canvas"
+    "meta canvas";
+  align-items: start;
+  gap: 0 clamp(2.5rem, 5vw, 5rem);
+  // Same column as Section and the header: 1200px with the space-lg gutter.
+  width: min(100% - 2 * var(--space-lg), var(--max-width));
+  margin: 0 auto;
+}
+
+.text {
+  grid-area: text;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.75rem, 5.4vw, 5.75rem);
+  text-wrap: balance;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  word-spacing: 0.1em;
+}
+
+// Each word rises out of its own baseline mask. Padding keeps descenders inside the mask.
+.mask {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  vertical-align: top;
+}
+
+.word {
+  display: inline-block;
+  cursor: default;
+  outline: none;
+  animation: word-in 900ms var(--ease-out-strong) calc(250ms + var(--i) * 55ms) both;
+}
+
+@keyframes word-in {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+// Guides draw on load, then clear: construction marks, not decoration.
+.guide {
+  position: absolute;
+  pointer-events: none;
+  background: $redline;
+  opacity: 0;
+  animation: guide 2600ms var(--ease-out-strong) 150ms both;
+}
+
+.guideTop,
+.guideBase {
+  left: -6vw;
+  right: -6vw;
+  height: 1px;
+  transform-origin: left;
+  --from: scaleX(0);
+}
+
+.guideTop {
+  top: 0.12em;
+  font-size: clamp(2.75rem, 5.4vw, 5.75rem);
+}
+
+.guideBase {
+  bottom: 0;
+}
+
+.guideLeft {
+  top: -3rem;
+  bottom: -3rem;
+  left: 0;
+  width: 1px;
+  transform-origin: top;
+  --from: scaleY(0);
+}
+
+@keyframes guide {
+  0% {
+    opacity: 0.7;
+    transform: var(--from);
+  }
+  25% {
+    opacity: 0.7;
+    transform: none;
+  }
+  80% {
+    opacity: 0.7;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+.pill {
+  position: absolute;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: $redline;
+  color: #fff;
+  font: 500 11px/1.4 var(--font-sans);
+  pointer-events: none;
+  opacity: 0;
+  animation: pill 2000ms var(--ease-out-strong) 700ms both;
+}
+
+.pillSize {
+  top: 50%;
+  left: 0;
+  translate: calc(-100% - 10px) -50%;
+}
+
+.pillWidth {
+  bottom: 0;
+  left: 50%;
+  translate: -50% calc(100% + 10px);
+}
+
+@keyframes pill {
+  0% {
+    opacity: 0;
+    scale: 0.85;
+  }
+  15%,
+  80% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+.meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-lg) var(--space-2xl);
+  margin-top: clamp(2rem, 4vw, 3rem);
+  animation: rise-in 800ms var(--ease-out-strong) 900ms both;
+}
+
+// Work as frames on the canvas: staggered sizes and offsets, square corners, name above.
+@property --spread {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.canvas {
+  grid-area: canvas;
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  grid-template-areas:
+    "brands brands"
+    "cramer yadl";
+  align-items: start;
+  gap: 2.25rem 1.5rem; // row gap leaves room for the frame names
+  padding-top: 1.5rem;
+}
+
+.frameItem {
+  --depth: 6px;
+  --dir: 0;
+  position: relative;
+  display: block;
+  // Drift and scroll spread use translate; the entrance uses transform, so they compose.
+  translate: calc(var(--mx, 0) * var(--depth) + var(--spread) * var(--dir)) calc(var(--my, 0) * var(--depth));
+  transition: translate 700ms var(--ease-out-strong);
+  animation: frame-in 1000ms var(--ease-out-strong) calc(700ms + var(--i) * 120ms) both;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+  }
+
+  &:nth-child(1) { grid-area: yadl; --depth: 12px; --dir: 1; }
+  &:nth-child(2) { grid-area: brands; --depth: -8px; }
+  &:nth-child(3) { grid-area: cramer; margin-top: 2.5rem; --depth: 10px; --dir: -1; }
+}
+
+.frameName {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  font: 500 11px/1.4 var(--font-sans);
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+.frameItem:hover .frameName {
+  color: #0d99ff;
+}
+
+@keyframes frame-in {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}
+
+@media (max-width: 899px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "text"
+      "canvas"
+      "meta";
+  }
+
+  .canvas {
+    padding-top: clamp(2.5rem, 8vw, 3.5rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .inner {
+    width: min(100% - 2 * var(--space-md), var(--max-width));
+  }
+}
+
+// Scroll-out: the headline steps back as the page takes over. Browsers without
+// scroll timelines just scroll it away normally.
+@supports (animation-timeline: view()) {
+  .text {
+    animation: step-back linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 90%;
+  }
+
+  // The frames ease apart as the hero scrolls away.
+  .canvas {
+    animation: spread linear both;
+    animation-timeline: view();
+    animation-range: exit -20% exit 80%;
+  }
+
+  @keyframes spread {
+    to {
+      --spread: 48px;
+    }
+  }
+
+  @keyframes step-back {
+    to {
+      opacity: 0.25;
+      transform: translateY(-6vh) scale(0.96);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .meta,
+  .text,
+  .frameItem {
+    animation: none;
+  }
+
+  .guide,
+  .pill {
+    display: none;
+  }
+
+}
