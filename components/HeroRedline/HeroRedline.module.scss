@@ -304,13 +304,12 @@ $redline: #f24822;
 
 .frameName {
   position: absolute;
-  bottom: calc(100% + 6px);
+  top: -1.5rem;
   left: 0;
   font: 500 11px/1.4 var(--font-sans);
   color: var(--color-text-tertiary);
   white-space: nowrap;
   transition: color 150ms ease;
-  // Ensure labels stay visible above frames even when they float and overlap
   z-index: 10;
 }
 
