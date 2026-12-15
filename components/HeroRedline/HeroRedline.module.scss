@@ -311,6 +311,9 @@ $redline: #f24822;
   white-space: nowrap;
   transition: color 150ms ease;
   z-index: 10;
+  background: #f9f9f9;
+  padding: 2px 6px;
+  border-radius: 3px;
 }
 
 .frameItem:hover .frameName {
