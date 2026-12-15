@@ -19,7 +19,7 @@ import styles from "./page.module.scss";
 const HEADLINE = "I design interfaces that *developers actually want to build.".split(" ");
 
 const HERO_FRAMES = [
-  { name: "YADL", href: withBasePath("/projects/yadl/"), src: withBasePath("/projects/yadl/ready-to-analyze.jpg"), alt: "YADL plugin, ready to analyze", w: 698, h: 1076 },
+  { name: "Design linter", href: withBasePath("/projects/yadl/"), src: withBasePath("/projects/yadl/ready-to-analyze.jpg"), alt: "YADL plugin, ready to analyze", w: 698, h: 1076 },
   { name: "Adtraction Brands", href: withBasePath("/projects/adtraction-brands/"), src: withBasePath("/projects/adtraction-brands/new-brands.jpg"), alt: "Adtraction brands platform", w: 2000, h: 1208 },
   { name: "Cramer", href: withBasePath("/projects/cramer-ai-assistant/"), src: withBasePath("/projects/cramer-ai-assistant/cover.jpg"), alt: "Cramer, Adtraction's AI assistant", w: 2560, h: 1440 },
 ];
