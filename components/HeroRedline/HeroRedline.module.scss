@@ -178,8 +178,8 @@ $redline: #f24822;
 }
 
 // Work as frames on the canvas: staggered sizes and offsets, square corners, name above.
-// Version A (default): Enhanced stacking with depth, floating animation, and layered shadows
-// Version B (?version=b): Interactive lift on hover, expanded parallax, click feedback
+// Dramatic stacked/layered approach with heavy overlap, deep shadows, and continuous floating 
+// animation. Inspired by Tash's fanned card stacks.
 @property --spread {
   syntax: "<length>";
   inherits: true;
@@ -208,22 +208,12 @@ $redline: #f24822;
   // Drift and scroll spread use translate; the entrance uses transform, so they compose.
   translate: calc(var(--mx, 0) * var(--depth) + var(--spread) * var(--dir)) calc(var(--my, 0) * var(--depth));
   transition: translate 700ms var(--ease-out-strong);
-  animation: frame-in 1000ms var(--ease-out-strong) calc(700ms + var(--i) * 120ms) both;
-
-  // Version A: Floating/breathing animation for stacked depth
-  [data-version="a"] & {
-    animation: 
-      frame-in 1000ms var(--ease-out-strong) calc(700ms + var(--i) * 120ms) both,
-      float 6s ease-in-out infinite;
-    animation-delay: 
-      calc(700ms + var(--i) * 120ms),
-      calc(var(--float-delay) + 2s);
-  }
-
-  // Version B: More pronounced parallax
-  [data-version="b"] & {
-    --depth: 18px;
-  }
+  animation: 
+    frame-in 1000ms var(--ease-out-strong) calc(700ms + var(--i) * 120ms) both,
+    float-dramatic 8s ease-in-out infinite;
+  animation-delay: 
+    calc(700ms + var(--i) * 120ms),
+    calc(var(--float-delay) + 2s);
 }
 
 .frameWrapper {
@@ -240,13 +230,14 @@ $redline: #f24822;
   transition: all 400ms var(--ease-out-strong);
   z-index: -1;
   
-  // Version A: Layered shadow for depth
-  [data-version="a"] & {
-    box-shadow: 
-      0 4px 6px rgba(0, 0, 0, 0.05),
-      0 10px 20px rgba(0, 0, 0, 0.08),
-      0 20px 40px rgba(0, 0, 0, 0.06);
-  }
+  // Deep layered shadows for dramatic stacking
+  box-shadow: 
+    0 8px 12px rgba(0, 0, 0, 0.12),
+    0 20px 30px rgba(0, 0, 0, 0.15),
+    0 40px 60px rgba(0, 0, 0, 0.12),
+    0 60px 80px rgba(0, 0, 0, 0.08);
+  filter: blur(20px);
+  transform: translateY(16px) scale(0.92);
 }
 
 .frameItem img {
@@ -260,64 +251,54 @@ $redline: #f24822;
 
 .frameItem:nth-child(1) { 
   grid-area: yadl; 
-  --depth: 12px; 
+  --depth: 24px; 
   --dir: 1;
   --float-delay: 0s;
-  z-index: 3;
+  z-index: 5;
+  
+  // Dramatic overlap - bring this frame forward and up
+  margin-top: -3rem;
+  margin-left: -2rem;
+  transform: scale(1.08) rotate(-2deg);
 }
 
 .frameItem:nth-child(2) { 
   grid-area: brands; 
-  --depth: -8px;
-  --float-delay: 2s;
-  z-index: 2;
+  --depth: -16px;
+  --float-delay: 2.5s;
+  z-index: 3;
+  
+  // Middle layer, slight offset
+  margin-top: 1rem;
+  transform: scale(0.95) rotate(1deg);
 }
 
 .frameItem:nth-child(3) { 
   grid-area: cramer; 
-  margin-top: 2.5rem; 
-  --depth: 10px; 
+  margin-top: 4rem; 
+  --depth: 20px;
   --dir: -1;
-  --float-delay: 4s;
-  z-index: 1;
+  --float-delay: 5s;
+  z-index: 4;
+  
+  // Bottom layer, pushed back and right
+  margin-left: 3rem;
+  transform: scale(0.88) rotate(-1deg);
 }
 
-// Version A: Floating animation keyframes
-@keyframes float {
+// Dramatic floating animation with more movement
+@keyframes float-dramatic {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translateY(0px) scale(var(--scale, 1)) rotate(var(--rotate, 0deg));
+  }
+  25% {
+    transform: translateY(-12px) scale(calc(var(--scale, 1) * 1.02)) rotate(calc(var(--rotate, 0deg) + 0.5deg));
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-20px) scale(calc(var(--scale, 1) * 1.04)) rotate(var(--rotate, 0deg));
   }
-}
-
-// Version B: Interactive lift on hover
-[data-version="b"] {
-  .frameItem:hover {
-    .frameWrapper {
-      transform: translateY(-12px) scale(1.02);
-    }
-    
-    .frameShadow {
-      transform: translateY(16px) scale(0.98);
-      filter: blur(16px);
-      opacity: 0.6;
-    }
-    
-    img {
-      box-shadow: 
-        0 0 0 1px rgba(0, 0, 0, 0.06),
-        0 8px 16px rgba(0, 0, 0, 0.1),
-        0 16px 32px rgba(0, 0, 0, 0.08);
-    }
-  }
-  
-  .frameItem:active {
-    .frameWrapper {
-      transform: translateY(-8px) scale(0.98);
-      transition: transform 150ms ease;
-    }
+  75% {
+    transform: translateY(-12px) scale(calc(var(--scale, 1) * 1.02)) rotate(calc(var(--rotate, 0deg) - 0.5deg));
   }
 }
 
@@ -329,6 +310,8 @@ $redline: #f24822;
   color: var(--color-text-tertiary);
   white-space: nowrap;
   transition: color 150ms ease;
+  // Ensure labels stay visible above frames even when they float and overlap
+  z-index: 10;
 }
 
 .frameItem:hover .frameName {
@@ -371,7 +354,7 @@ $redline: #f24822;
     animation-range: exit 0% exit 90%;
   }
 
-  // The frames ease apart as the hero scrolls away.
+  // The frames ease apart as the hero scrolls away
   .canvas {
     animation: spread linear both;
     animation-timeline: view();
@@ -380,7 +363,7 @@ $redline: #f24822;
 
   @keyframes spread {
     to {
-      --spread: 48px;
+      --spread: 80px;
     }
   }
 
@@ -406,12 +389,8 @@ $redline: #f24822;
   }
   
   // Disable floating animation for reduced motion
-  [data-version="a"] .frameItem {
+  .frameItem {
     animation: none;
-  }
-  
-  // Disable hover lift for reduced motion
-  [data-version="b"] .frameItem:hover .frameWrapper {
-    transform: none;
+    transform: none !important;
   }
 }
