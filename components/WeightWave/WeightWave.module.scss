@@ -1,0 +1,9 @@
+.wave {
+  font-family: var(--font-open-runde-vf), var(--font-sans);
+  font-weight: 500;
+}
+
+// Words never break mid-letter run; the hit area is the text itself.
+.word {
+  white-space: nowrap;
+}

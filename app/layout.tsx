@@ -28,6 +28,16 @@ const openRunde = localFont({
   variable: "--font-open-runde",
 });
 
+// Variable build of Open Runde (Latin subset, wght 400-700) made from the upstream sources,
+// only for type that animates its weight. Not preloaded: it is used below the fold.
+const openRundeVF = localFont({
+  src: "../public/fonts/OpenRundeVF-latin.woff2",
+  weight: "400 700",
+  display: "swap",
+  preload: false,
+  variable: "--font-open-runde-vf",
+});
+
 export const metadata: Metadata = {
   title: {
     default: "Jonatan Designer Portfolio",
@@ -51,8 +61,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={openRunde.variable}>
+    <html lang="en" className={`${openRunde.variable} ${openRundeVF.variable}`}>
+      <body>
         <Providers>
           <SiteHeader />
           <main id="main-content">

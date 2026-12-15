@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimateIcon } from "@/components/animate-ui/icons/icon";
 import { Icon, Section } from "@/components/ui";
 import { Reveal, stagger } from "@/components/Reveal";
+import { WeightWave } from "@/components/WeightWave";
 import styles from "./AvailabilityCTA.module.scss";
 
 const EMAIL = "jonatanbjerrekaer@gmail.com";
@@ -42,12 +43,8 @@ export function AvailabilityCTA() {
   return (
     <Section className={styles.availability}>
       <Reveal>
-        <p className={`${styles.status} reveal-item`}>
-          <span className={styles.dot} aria-hidden="true" />
-          Available for Product Design Engineer roles
-        </p>
         <h2 className={`${styles.title} reveal-item`} style={stagger(1)}>
-          Looking for a Product Design Engineer?
+          <WeightWave text="Looking for a Product Design Engineer?" />
         </h2>
 
         <div className="reveal-item" style={stagger(2)}>
