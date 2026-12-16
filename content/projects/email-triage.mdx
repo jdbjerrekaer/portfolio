@@ -12,8 +12,6 @@ tags:
 coverImage: "/projects/email-triage/cover-blue.jpg"
 section: ai
 sectionNav:
-  - title: "Recruiter takeaway"
-    id: "recruiter-takeaway"
   - title: "The problem"
     id: "the-problem"
   - title: "The constraint that shaped everything"
@@ -32,20 +30,14 @@ sectionNav:
     id: "what-i-would-do-next"
 ---
 
-## Recruiter takeaway
+## In short
 
-This is a trust story, not an automation story.
+- Mail triage fails both ways: an invoice gets filed unread, or so many pings arrive that I swipe away the one that mattered.
+- A local LLM got 1 of 18 trial items right, so I built rules that each attach a one-line reason I can correct.
+- Cutover needed at least 20 graded items, 85% agreement and zero wrong archives; every miss became a rule plus a regression test.
+- Grading takes under five seconds with a reply or a tapback, and on 5 October the ping stopped asking for grades.
 
-I get mail in two places, a Gmail box and an iCloud address on an old MacBook. This system reads both, applies a set of deterministic rules, and sends me one iMessage when something genuinely needs me. Everything it decides carries a written reason. Everything I correct becomes a regression test. It has been wrong about real mail more than once, and every miss is recorded in a ledger it cannot edit.
-
-The trial did not end when the system worked. It ended when I stopped needing to ask for grades.
-
-What this proves:
-
-- I design automation that expects to be audited, with a reason string attached to every decision
-- I can take a classifier from a graded trial to production and keep the grading loop alive after cutover
-- I treat "do not ping" as a designed state: rate limits, quiet hours, read-state checks, and exemptions are rules, not afterthoughts
-- I verify failures against logged evidence before changing anything
+{/* deep-dive */}
 
 ## The problem
 

@@ -51,7 +51,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
 
-  const sectionMatches = project?.content.match(/^##\s+(.+)$/gm) ?? [];
+  // `{/* deep-dive */}` splits the skimmable intro from the full write-up, which stays folded until opened.
+  const [intro, deepDive] = (project?.content ?? "").split(/^\{\/\*\s*deep-dive\s*\*\/\}\s*$/m);
+  const tocSource = deepDive ?? intro;
+  const readMinutes = deepDive ? Math.max(1, Math.round(deepDive.split(/\s+/).length / 230)) : 0;
+  const sectionMatches = tocSource.match(/^##\s+(.+)$/gm) ?? [];
   const detectedSections = sectionMatches.map((heading) => {
     const title = heading.replace(/^##\s+/, "").trim();
     const id = title
@@ -164,16 +168,44 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         />
       </div>
 
-      <div className={`${styles.body} ${sections.length > 0 ? styles.withToc : ""}`}>
-        {sections.length > 0 && (
-          <aside className={styles.tocColumn}>
-            <CaseStudyToc sections={sections} />
-          </aside>
-        )}
-        <div className={styles.content}>
-          <MdxContent source={project.content} />
+      {deepDive !== undefined && (
+        <div className={styles.body}>
+          <div className={styles.content}>
+            <MdxContent source={intro} />
+          </div>
         </div>
-      </div>
+      )}
+
+      {deepDive !== undefined ? (
+        <details className={styles.deepDive}>
+          <summary className={styles.deepDiveToggle}>
+            <span>Read the full case study</span>
+            <span className={styles.deepDiveMeta}>{readMinutes} min read</span>
+            <Icon name="chevron-right" size={18} className={styles.deepDiveIcon} />
+          </summary>
+          <div className={`${styles.body} ${sections.length > 0 ? styles.withToc : ""}`}>
+            {sections.length > 0 && (
+              <aside className={styles.tocColumn}>
+                <CaseStudyToc sections={sections} />
+              </aside>
+            )}
+            <div className={styles.content}>
+              <MdxContent source={deepDive} />
+            </div>
+          </div>
+        </details>
+      ) : (
+        <div className={`${styles.body} ${sections.length > 0 ? styles.withToc : ""}`}>
+          {sections.length > 0 && (
+            <aside className={styles.tocColumn}>
+              <CaseStudyToc sections={sections} />
+            </aside>
+          )}
+          <div className={styles.content}>
+            <MdxContent source={project.content} />
+          </div>
+        </div>
+      )}
 
       {next && (
         <Reveal as="div" className={styles.next}>
