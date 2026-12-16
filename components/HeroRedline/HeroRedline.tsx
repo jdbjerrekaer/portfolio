@@ -9,6 +9,9 @@ export type HeroFrame = { name: string; href: string; src: string; alt: string; 
  * Hero as a corner of a Figma canvas: the headline is a text layer, real work sits under it as
  * frames. On load, guides and redlines read the headline's real size, then clear, and the key word
  * is selected for a beat. Hover, click and edit come from the page's CanvasLayer.
+ * 
+ * Dramatic stacked/layered approach with heavy overlap, deep shadows, and continuous floating 
+ * animation. Inspired by Tash's fanned card stacks.
  */
 export function HeroRedline({ words, frames, children }: { words: string[]; frames: HeroFrame[]; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -93,9 +96,19 @@ export function HeroRedline({ words, frames, children }: { words: string[]; fram
 
         <div className={styles.canvas}>
           {frames.map((f, i) => (
-            <a key={f.href} href={f.href} className={styles.frameItem} style={{ "--i": i } as CSSProperties} data-layer data-name={f.name}>
+            <a 
+              key={f.href} 
+              href={f.href} 
+              className={styles.frameItem} 
+              style={{ "--i": i } as CSSProperties} 
+              data-layer 
+              data-name={f.name}
+            >
               <span className={styles.frameName} aria-hidden="true">{f.name}</span>
-              <img src={f.src} alt={f.alt} width={f.w} height={f.h} loading="lazy" decoding="async" draggable={false} />
+              <div className={styles.frameWrapper}>
+                <img src={f.src} alt={f.alt} width={f.w} height={f.h} loading="lazy" decoding="async" draggable={false} />
+                <div className={styles.frameShadow} aria-hidden="true" />
+              </div>
             </a>
           ))}
         </div>

@@ -178,6 +178,8 @@ $redline: #f24822;
 }
 
 // Work as frames on the canvas: staggered sizes and offsets, square corners, name above.
+// Dramatic stacked/layered approach with heavy overlap, deep shadows, and continuous floating 
+// animation. Inspired by Tash's fanned card stacks.
 @property --spread {
   syntax: "<length>";
   inherits: true;
@@ -194,28 +196,110 @@ $redline: #f24822;
   align-items: start;
   gap: 2.25rem 1.5rem; // row gap leaves room for the frame names
   padding-top: 1.5rem;
+  position: relative;
 }
 
 .frameItem {
   --depth: 6px;
   --dir: 0;
+  --float-delay: 0s;
   position: relative;
   display: block;
   // Drift and scroll spread use translate; the entrance uses transform, so they compose.
   translate: calc(var(--mx, 0) * var(--depth) + var(--spread) * var(--dir)) calc(var(--my, 0) * var(--depth));
   transition: translate 700ms var(--ease-out-strong);
-  animation: frame-in 1000ms var(--ease-out-strong) calc(700ms + var(--i) * 120ms) both;
+  animation: 
+    frame-in 1000ms var(--ease-out-strong) calc(700ms + var(--i) * 120ms) both,
+    float-dramatic 8s ease-in-out infinite;
+  animation-delay: 
+    calc(700ms + var(--i) * 120ms),
+    calc(var(--float-delay) + 2s);
+}
 
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+.frameWrapper {
+  position: relative;
+  transition: transform 400ms var(--ease-out-strong);
+}
+
+.frameShadow {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.08);
+  filter: blur(12px);
+  transform: translateY(8px) scale(0.95);
+  transition: all 400ms var(--ease-out-strong);
+  z-index: -1;
+  
+  // Deep layered shadows for dramatic stacking
+  box-shadow: 
+    0 8px 12px rgba(0, 0, 0, 0.12),
+    0 20px 30px rgba(0, 0, 0, 0.15),
+    0 40px 60px rgba(0, 0, 0, 0.12),
+    0 60px 80px rgba(0, 0, 0, 0.08);
+  filter: blur(20px);
+  transform: translateY(16px) scale(0.92);
+}
+
+.frameItem img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+  position: relative;
+  z-index: 1;
+}
+
+.frameItem:nth-child(1) { 
+  grid-area: yadl; 
+  --depth: 24px; 
+  --dir: 1;
+  --float-delay: 0s;
+  z-index: 5;
+  
+  // Dramatic overlap - bring this frame forward and up
+  margin-top: -3rem;
+  margin-left: -2rem;
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.frameItem:nth-child(2) { 
+  grid-area: brands; 
+  --depth: -16px;
+  --float-delay: 2.5s;
+  z-index: 3;
+  
+  // Middle layer, slight offset
+  margin-top: 1rem;
+  transform: scale(0.95) rotate(1deg);
+}
+
+.frameItem:nth-child(3) { 
+  grid-area: cramer; 
+  margin-top: 4rem; 
+  --depth: 20px;
+  --dir: -1;
+  --float-delay: 5s;
+  z-index: 4;
+  
+  // Bottom layer, pushed back and right
+  margin-left: 3rem;
+  transform: scale(0.88) rotate(-1deg);
+}
+
+// Dramatic floating animation with more movement
+@keyframes float-dramatic {
+  0%, 100% {
+    transform: translateY(0px) scale(var(--scale, 1)) rotate(var(--rotate, 0deg));
   }
-
-  &:nth-child(1) { grid-area: yadl; --depth: 12px; --dir: 1; }
-  &:nth-child(2) { grid-area: brands; --depth: -8px; }
-  &:nth-child(3) { grid-area: cramer; margin-top: 2.5rem; --depth: 10px; --dir: -1; }
+  25% {
+    transform: translateY(-12px) scale(calc(var(--scale, 1) * 1.02)) rotate(calc(var(--rotate, 0deg) + 0.5deg));
+  }
+  50% {
+    transform: translateY(-20px) scale(calc(var(--scale, 1) * 1.04)) rotate(var(--rotate, 0deg));
+  }
+  75% {
+    transform: translateY(-12px) scale(calc(var(--scale, 1) * 1.02)) rotate(calc(var(--rotate, 0deg) - 0.5deg));
+  }
 }
 
 .frameName {
@@ -226,6 +310,12 @@ $redline: #f24822;
   color: var(--color-text-tertiary);
   white-space: nowrap;
   transition: color 150ms ease;
+}
+
+// The linter frame overlaps the bottom of the Brands frame, so its name goes underneath it, on the background.
+.frameItem:nth-child(1) .frameName {
+  bottom: auto;
+  top: calc(100% + 6px);
 }
 
 .frameItem:hover .frameName {
@@ -268,7 +358,7 @@ $redline: #f24822;
     animation-range: exit 0% exit 90%;
   }
 
-  // The frames ease apart as the hero scrolls away.
+  // The frames ease apart as the hero scrolls away
   .canvas {
     animation: spread linear both;
     animation-timeline: view();
@@ -277,7 +367,7 @@ $redline: #f24822;
 
   @keyframes spread {
     to {
-      --spread: 48px;
+      --spread: 80px;
     }
   }
 
@@ -301,5 +391,10 @@ $redline: #f24822;
   .pill {
     display: none;
   }
-
+  
+  // Disable floating animation for reduced motion
+  .frameItem {
+    animation: none;
+    transform: none !important;
+  }
 }
