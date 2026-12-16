@@ -259,7 +259,8 @@ $redline: #f24822;
   // Dramatic overlap - bring this frame forward and up
   margin-top: -3rem;
   margin-left: -2rem;
-  transform: scale(1.08) rotate(-2deg);
+  scale: 1.08;
+  rotate: -2deg;
 }
 
 .frameItem:nth-child(2) { 
@@ -270,7 +271,8 @@ $redline: #f24822;
   
   // Middle layer, slight offset
   margin-top: 1rem;
-  transform: scale(0.95) rotate(1deg);
+  scale: 0.95;
+  rotate: 1deg;
 }
 
 .frameItem:nth-child(3) { 
@@ -283,22 +285,24 @@ $redline: #f24822;
   
   // Bottom layer, pushed back and right
   margin-left: 3rem;
-  transform: scale(0.88) rotate(-1deg);
+  scale: 0.88;
+  rotate: -1deg;
 }
 
-// Dramatic floating animation with more movement
+// Each frame's resting tilt and size sit on the scale and rotate properties above, so this float
+// (and frame-in) only add motion on top and start from none: no snap when the float takes over.
 @keyframes float-dramatic {
   0%, 100% {
-    transform: translateY(0px) scale(var(--scale, 1)) rotate(var(--rotate, 0deg));
+    transform: translateY(0) scale(1) rotate(0deg);
   }
   25% {
-    transform: translateY(-12px) scale(calc(var(--scale, 1) * 1.02)) rotate(calc(var(--rotate, 0deg) + 0.5deg));
+    transform: translateY(-12px) scale(1.02) rotate(0.5deg);
   }
   50% {
-    transform: translateY(-20px) scale(calc(var(--scale, 1) * 1.04)) rotate(var(--rotate, 0deg));
+    transform: translateY(-20px) scale(1.04) rotate(0deg);
   }
   75% {
-    transform: translateY(-12px) scale(calc(var(--scale, 1) * 1.02)) rotate(calc(var(--rotate, 0deg) - 0.5deg));
+    transform: translateY(-12px) scale(1.02) rotate(-0.5deg);
   }
 }
 
