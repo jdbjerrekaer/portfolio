@@ -13,7 +13,7 @@ export const designCarouselItems: CarouselItem[] = [
     kind: "iphone", 
     label: "Count Down",
     tooltip: "COUNTDOWN: Count Down",
-    image: resolveAssetSrc("/projects/yet-another-countdown/appstore-count-down.png"),
+    image: resolveAssetSrc("/projects/yet-another-countdown/pastel-list.png"),
     description: "The current App Store presentation showing upcoming moments and the time remaining for each event."
   },
   {
@@ -55,7 +55,7 @@ export const designCarouselItems: CarouselItem[] = [
     kind: "iphone", 
     label: "Style It",
     tooltip: "COUNTDOWN: Style It",
-    image: resolveAssetSrc("/projects/yet-another-countdown/appstore-style-it.png"),
+    image: resolveAssetSrc("/projects/yet-another-countdown/pastel-style.png"),
     description: "The current App Store presentation showing contextual emoji suggestions and color customization."
   },
   {
@@ -83,7 +83,7 @@ export const designCarouselItems: CarouselItem[] = [
     kind: "iphone", 
     label: "Count Up",
     tooltip: "COUNTDOWN: Count Up",
-    image: resolveAssetSrc("/projects/yet-another-countdown/appstore-count-up.png"),
+    image: resolveAssetSrc("/projects/yet-another-countdown/pastel-home.png"),
     description: "The current App Store presentation showing a home screen widget counting up a meaningful milestone."
   },
   {
@@ -111,7 +111,7 @@ export const designCarouselItems: CarouselItem[] = [
     kind: "iphone", 
     label: "Shape It",
     tooltip: "COUNTDOWN: Shape It",
-    image: resolveAssetSrc("/projects/yet-another-countdown/appstore-shape-it.png"),
+    image: resolveAssetSrc("/projects/yet-another-countdown/pastel-shape.png"),
     description: "The current App Store presentation showing the available icon container shapes for each countdown."
   },
   {
