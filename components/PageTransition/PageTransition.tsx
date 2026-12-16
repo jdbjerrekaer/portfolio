@@ -59,18 +59,61 @@ function isModified(e: MouseEvent) {
 }
 
 /**
- * Soft page transitions without the View Transitions API.
+ * Soft page transitions for non-tab navigation (tab-to-tab uses slideTo).
  *
- * Why not VT: Chromium reliably drops the sticky, backdrop-filtered header
+ * Why not VT here: Chromium reliably drops the sticky, backdrop-filtered header
  * from the old root snapshot (and paints empty named snapshots for it), so
  * every crossfade had the nav bar vanishing, doubling, or flashing.
  * A plain exit/enter opacity animation on the page content (the header lives
  * in the layout, outside this wrapper) cannot produce any header artifact.
  */
+// Tab order for the sideways slide: moving right in this list slides the page left.
+const TAB_ORDER = ["/", "/projects", "/about"];
+const SLIDE_S = 0.75;
+
+function tabIndex(path: string) {
+  const first = `/${stripBasePath(path).split("/")[1] ?? ""}`.replace(/\/$/, "") || "/";
+  return TAB_ORDER.indexOf(first);
+}
+
+// Module level because template.tsx remounts PageTransition on every navigation:
+// the new instance must finish the slide the old one started.
+let sliding = false;
+let finishSlide: (() => void) | null = null;
+
+/**
+ * Tab-to-tab navigation (Home, Projects, About and their subpages) slides the
+ * whole page sideways with the View Transitions API. The header and tab bar get
+ * their own transition names (globals.scss), so they are pulled out of the
+ * sliding root snapshot and stay still. Everything else uses the fade below.
+ */
+function slideTo(href: string, dir: number, push: (href: string) => void) {
+  const root = document.documentElement;
+  sliding = true;
+  root.dataset.slide = "";
+  root.style.setProperty("--slide-dir", String(dir));
+  root.style.setProperty("--slide-time", `${SLIDE_S}s`);
+  const vt = document.startViewTransition(
+    () =>
+      new Promise<void>((resolve) => {
+        finishSlide = resolve;
+        push(href);
+        setTimeout(resolve, 1000); // shortcut: a push slower than 1s slides into the old page; fine while routes are prefetched
+      }),
+  );
+  vt.finished.finally(() => {
+    sliding = false;
+    finishSlide = null;
+    delete root.dataset.slide;
+    root.style.removeProperty("--slide-dir");
+    root.style.removeProperty("--slide-time");
+  });
+}
+
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [phase, setPhase] = useState<"enter" | "idle" | "exit">("enter");
+  const [phase, setPhase] = useState<"enter" | "idle" | "exit">(() => (sliding ? "idle" : "enter"));
   const pending = useRef<string | null>(null);
   const exiting = useRef(false);
 
@@ -95,7 +138,10 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
 
   // New page mounted: play the enter animation, then settle to idle.
   useEffect(() => {
-    setPhase("enter");
+    if (sliding) {
+      finishSlide?.(); // new page is committed: let the view transition snapshot it
+      finishSlide = null;
+    } else setPhase("enter");
     exiting.current = false;
     const t = setTimeout(() => setPhase("idle"), 420);
     // #hash links (e.g. the hero "full-contact" link to /about/#karate): scroll
@@ -118,7 +164,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
   // Intercept clicks on internal links and route them through the exit fade.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      if (isModified(e) || exiting.current) return;
+      if (isModified(e) || exiting.current || sliding) return;
       const anchor = (e.target as HTMLElement).closest?.("a");
       if (!anchor) return;
       const href = anchor.getAttribute("href");
@@ -138,13 +184,24 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       const there = url.pathname + url.search;
       if (there === here) return;
       e.preventDefault();
-      pending.current = stripBasePath(url.pathname) + url.search + url.hash;
+      const target = stripBasePath(url.pathname) + url.search + url.hash;
+      const from = tabIndex(window.location.pathname);
+      const to = tabIndex(url.pathname);
+      if (
+        from >= 0 && to >= 0 && from !== to &&
+        "startViewTransition" in document &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        slideTo(target, Math.sign(to - from), (h) => router.push(h));
+        return;
+      }
+      pending.current = target;
       exiting.current = true;
       setPhase("exit");
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, []);
+  }, [router]);
 
   const className =
     phase === "exit" ? styles.exit : phase === "enter" ? styles.enter : undefined;

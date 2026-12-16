@@ -69,7 +69,7 @@ export function SiteHeader() {
 
   return (
     <>
-    <header className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}>
+    <header data-vt="site-header" className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}>
       <nav className={styles.nav} aria-label="Main navigation">
         <Link href="/" className={styles.logo}>
           Jonatan <span className={styles.logoOptional}>Daugbjerg Bjerrekær</span>
@@ -110,6 +110,7 @@ export function SiteHeader() {
     </header>
 
     <nav
+      data-vt="site-tabbar"
       className={styles.tabBar}
       aria-label="Main navigation"
       data-has-active={activeTab >= 0}

@@ -14,9 +14,8 @@ const nextConfig: NextConfig = {
   assetPrefix: basePath,
 
   // Soft cross-page transitions are handled by components/PageTransition
-  // (exit/enter opacity animation) — deliberately NOT the View Transitions
-  // API: Chromium drops sticky, backdrop-filtered elements from view-transition
-  // snapshots, which made the nav bar blink on every navigation.
+  // (tab-to-tab sideways slide with the View Transitions API, opacity fade
+  // for everything else). No framework-level view transition setting needed.
 
   // Required for static export - disable image optimization
   images: {

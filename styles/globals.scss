@@ -419,3 +419,26 @@ a {
   }
 }
 
+
+// Sideways page slide between tabs (components/PageTransition, slideTo).
+// The header and phone tab bar get their own names so they leave the sliding
+// root snapshot; only the new copy is shown, unanimated, so they stay still.
+html[data-slide] {
+  --slide-ease: cubic-bezier(0.65, 0, 0.2, 1);
+
+  [data-vt="site-header"] { view-transition-name: site-header; }
+  [data-vt="site-tabbar"] { view-transition-name: site-tabbar; }
+
+  &::view-transition-old(root) { animation: slide-away var(--slide-time) var(--slide-ease) both; }
+  &::view-transition-new(root) { animation: slide-in var(--slide-time) var(--slide-ease) both; }
+}
+
+::view-transition-old(site-header),
+::view-transition-old(site-tabbar) { display: none; }
+::view-transition-new(site-header),
+::view-transition-new(site-tabbar),
+::view-transition-group(site-header),
+::view-transition-group(site-tabbar) { animation: none; }
+
+@keyframes slide-away { to { translate: calc(var(--slide-dir) * -100vw) 0; } }
+@keyframes slide-in { from { translate: calc(var(--slide-dir) * 100vw) 0; } }
