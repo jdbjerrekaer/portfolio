@@ -298,18 +298,18 @@
   }
 
   > .body {
-    padding: 3.5rem clamp(1.25rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem); // top clears the bar's fade at rest
+    padding: 2rem clamp(1.25rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem); // top clears the bar's fade at rest
   }
 
   // Jump targets clear the sheet's sticky bar.
   h2,
   h3 {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 7.75rem; // below the bar (7.25rem with its fade)
   }
 
   // The sticky list sits under the sheet's own bar, not the site header.
   .toc {
-    top: 6rem;
+    top: 7.75rem;
   }
 }
 
@@ -321,9 +321,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  // The bar runs 3.5rem past its controls so the write-up dissolves under it instead of meeting a hard edge.
-  padding: 1.25rem clamp(1.25rem, 5vw, 4rem) calc(1.25rem + 3.5rem);
-  margin-bottom: -3.5rem;
+  // The bar runs 2rem past its controls so the write-up dissolves under it instead of meeting a hard edge.
+  padding: 1.25rem clamp(1.25rem, 5vw, 4rem) calc(1.25rem + 2rem);
+  margin-bottom: -2rem;
   pointer-events: none;
 
   > :not(.sheetEdge) {
