@@ -30,7 +30,9 @@ export function DesignCarousel({ items }: DesignCarouselProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [isFocusWithin, setIsFocusWithin] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [halfWidth, setHalfWidth] = useState(0);
+  // Width of one set of items (first item of the copy minus first item), kept current as images load.
+  const periodRef = useRef(0);
+  const wheelLockUntilRef = useRef(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
     if (typeof window === "undefined") {
       return false;
@@ -111,18 +113,27 @@ export function DesignCarousel({ items }: DesignCarouselProps) {
   useEffect(() => {
     if (isMobileCarousel || !trackRef.current) return;
 
-    // Measure half width (width of one set of items)
-    const measureWidth = () => {
-      if (trackRef.current) {
-        const width = trackRef.current.scrollWidth / 2;
-        setHalfWidth(width);
-      }
+    const track = trackRef.current;
+    const measure = () => {
+      const copyStart = track.children[items.length] as HTMLElement | undefined;
+      const first = track.children[0] as HTMLElement | undefined;
+      periodRef.current = copyStart && first ? copyStart.offsetLeft - first.offsetLeft : 0;
     };
 
-    measureWidth();
-    window.addEventListener("resize", measureWidth);
-    return () => window.removeEventListener("resize", measureWidth);
+    measure();
+    // Images change the track's width when they load, so re-measure whenever it resizes.
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    return () => observer.disconnect();
   }, [items, isMobileCarousel]);
+
+  // Keep the offset inside one period so the loop seam never shows.
+  const wrapOffset = (offset: number) => {
+    const period = periodRef.current;
+    if (period <= 0) return offset;
+    const wrapped = offset % period;
+    return wrapped > 0 ? wrapped - period : wrapped;
+  };
 
   // Handle manual scroll timeout - resume auto-scroll after user stops
   const handleManualScrollEnd = () => {
@@ -150,30 +161,32 @@ export function DesignCarousel({ items }: DesignCarouselProps) {
     if (!container) return;
 
     const handleWheel = (e: WheelEvent) => {
-      // Only handle horizontal scrolling
+      // A trackpad swipe mixes vertical noise into its horizontal motion, especially in the
+      // momentum tail. Once a gesture starts sideways, keep it sideways until it goes quiet,
+      // instead of dropping the events where deltaY happens to win.
+      const now = e.timeStamp;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-        e.preventDefault();
-        handleManualScrollEnd();
-        
-        const scrollAmount = e.deltaX * 0.5; // Adjust sensitivity
-        offsetRef.current -= scrollAmount;
-        
-        // Wrap around for seamless loop
-        if (offsetRef.current <= -halfWidth && halfWidth > 0) {
-          offsetRef.current += halfWidth;
-        } else if (offsetRef.current > 0) {
-          offsetRef.current -= halfWidth;
-        }
-        
-        if (trackRef.current) {
-          trackRef.current.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
-        }
+        wheelLockUntilRef.current = now + 200;
+      } else if (now > wheelLockUntilRef.current) {
+        return; // a vertical scroll: let the page have it
+      } else {
+        wheelLockUntilRef.current = now + 200;
+      }
+
+      e.preventDefault();
+      handleManualScrollEnd();
+
+      const pixels = e.deltaMode === 1 ? e.deltaX * 16 : e.deltaX; // line-based wheels
+      offsetRef.current = wrapOffset(offsetRef.current - pixels);
+
+      if (trackRef.current) {
+        trackRef.current.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
       }
     };
 
     container.addEventListener("wheel", handleWheel, { passive: false });
     return () => container.removeEventListener("wheel", handleWheel);
-  }, [halfWidth, isMobileCarousel]);
+  }, [isMobileCarousel]);
 
   // Mouse drag handlers
   useEffect(() => {
@@ -207,14 +220,7 @@ export function DesignCarousel({ items }: DesignCarouselProps) {
         e.preventDefault();
         
         const scrollDeltaX = mouseStartXRef.current - e.clientX;
-        offsetRef.current = mouseStartOffsetRef.current - scrollDeltaX;
-        
-        // Wrap around for seamless loop
-        if (offsetRef.current <= -halfWidth && halfWidth > 0) {
-          offsetRef.current += halfWidth;
-        } else if (offsetRef.current > 0) {
-          offsetRef.current -= halfWidth;
-        }
+        offsetRef.current = wrapOffset(mouseStartOffsetRef.current - scrollDeltaX);
         
         if (trackRef.current) {
           trackRef.current.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
@@ -256,7 +262,7 @@ export function DesignCarousel({ items }: DesignCarouselProps) {
       document.removeEventListener("mouseup", handleMouseUp);
       container.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, [halfWidth, isMobileCarousel]);
+  }, [isMobileCarousel]);
 
   // Touch scroll handlers
   useEffect(() => {
@@ -275,14 +281,7 @@ export function DesignCarousel({ items }: DesignCarouselProps) {
       if (!touchStartXRef.current) return;
       
       const deltaX = touchStartXRef.current - e.touches[0].clientX;
-      offsetRef.current = touchStartOffsetRef.current - deltaX;
-      
-      // Wrap around for seamless loop
-      if (offsetRef.current <= -halfWidth && halfWidth > 0) {
-        offsetRef.current += halfWidth;
-      } else if (offsetRef.current > 0) {
-        offsetRef.current -= halfWidth;
-      }
+      offsetRef.current = wrapOffset(touchStartOffsetRef.current - deltaX);
       
       if (trackRef.current) {
         trackRef.current.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
@@ -303,7 +302,7 @@ export function DesignCarousel({ items }: DesignCarouselProps) {
       container.removeEventListener("touchmove", handleTouchMove);
       container.removeEventListener("touchend", handleTouchEnd);
     };
-  }, [halfWidth, isMobileCarousel]);
+  }, [isMobileCarousel]);
 
   useEffect(() => {
     if (isMobileCarousel || prefersReducedMotion || isManuallyScrolling || isModalOpen || isFocusWithin || isPausedByUser) {
@@ -322,12 +321,7 @@ export function DesignCarousel({ items }: DesignCarouselProps) {
       currentSpeedRef.current += (targetSpeed - currentSpeedRef.current) * 0.08; // Lerp factor
 
       // Update offset
-      offsetRef.current -= currentSpeedRef.current * deltaTime;
-
-      // Wrap around when we've scrolled past half width
-      if (offsetRef.current <= -halfWidth && halfWidth > 0) {
-        offsetRef.current += halfWidth;
-      }
+      offsetRef.current = wrapOffset(offsetRef.current - currentSpeedRef.current * deltaTime);
 
       // Apply transform
       if (trackRef.current) {
@@ -347,7 +341,7 @@ export function DesignCarousel({ items }: DesignCarouselProps) {
         clearTimeout(manualScrollTimeoutRef.current);
       }
     };
-  }, [halfWidth, isHovered, prefersReducedMotion, isManuallyScrolling, isModalOpen, isFocusWithin, isPausedByUser, baseSpeed, crawlSpeed, isMobileCarousel]);
+  }, [isHovered, prefersReducedMotion, isManuallyScrolling, isModalOpen, isFocusWithin, isPausedByUser, baseSpeed, crawlSpeed, isMobileCarousel]);
 
   useEffect(() => {
     const autoScroll = emblaApi?.plugins().autoScroll;

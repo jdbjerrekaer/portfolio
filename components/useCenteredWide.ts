@@ -13,9 +13,13 @@ export function useCenteredWide(ref: RefObject<HTMLElement | null>, maxWidth: nu
     const fit = () => {
       el.style.width = "";
       el.style.marginLeft = "";
-      const viewport = document.documentElement.clientWidth;
+      // Inside the full case study sheet, the sheet is the frame; it is only measurable while open.
+      const sheet = el.closest("dialog");
+      if (sheet && !sheet.open) return;
+      const frameLeft = sheet ? sheet.getBoundingClientRect().left : 0;
+      const viewport = sheet ? sheet.clientWidth : document.documentElement.clientWidth;
       const width = Math.min(maxWidth, viewport - 32);
-      const left = el.getBoundingClientRect().left;
+      const left = el.getBoundingClientRect().left - frameLeft;
       el.style.width = `${width}px`;
       el.style.marginLeft = `${(viewport - width) / 2 - left}px`;
     };

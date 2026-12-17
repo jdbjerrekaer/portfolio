@@ -10,6 +10,7 @@ import { AnimatedLink } from "@/components/AnimatedLink";
 import { ActionLink, Icon } from "@/components/ui";
 import { resolveAssetSrc } from "@/lib/utils/paths";
 import { CaseStudyToc } from "./CaseStudyToc";
+import { DeepDiveSheet } from "./DeepDiveSheet";
 import styles from "./page.module.scss";
 
 interface ProjectPageProps {
@@ -170,31 +171,25 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
       {deepDive !== undefined && (
         <div className={styles.body}>
-          <div className={styles.content}>
+          <div className={`${styles.content} ${styles.intro}`}>
             <MdxContent source={intro} />
+            <DeepDiveSheet title={project.title} minutes={readMinutes}>
+              <div className={`${styles.body} ${sections.length > 0 ? styles.withToc : ""}`}>
+                {sections.length > 0 && (
+                  <aside className={styles.tocColumn}>
+                    <CaseStudyToc sections={sections} />
+                  </aside>
+                )}
+                <div className={styles.content}>
+                  <MdxContent source={deepDive} />
+                </div>
+              </div>
+            </DeepDiveSheet>
           </div>
         </div>
       )}
 
-      {deepDive !== undefined ? (
-        <details className={styles.deepDive}>
-          <summary className={styles.deepDiveToggle}>
-            <span>Read the full case study</span>
-            <span className={styles.deepDiveMeta}>{readMinutes} min read</span>
-            <Icon name="chevron-right" size={18} className={styles.deepDiveIcon} />
-          </summary>
-          <div className={`${styles.body} ${sections.length > 0 ? styles.withToc : ""}`}>
-            {sections.length > 0 && (
-              <aside className={styles.tocColumn}>
-                <CaseStudyToc sections={sections} />
-              </aside>
-            )}
-            <div className={styles.content}>
-              <MdxContent source={deepDive} />
-            </div>
-          </div>
-        </details>
-      ) : (
+      {deepDive === undefined && (
         <div className={`${styles.body} ${sections.length > 0 ? styles.withToc : ""}`}>
           {sections.length > 0 && (
             <aside className={styles.tocColumn}>

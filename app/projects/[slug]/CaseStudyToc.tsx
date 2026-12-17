@@ -42,10 +42,11 @@ export function CaseStudyToc({ sections }: { sections: TocSection[] }) {
       if (!frame) frame = requestAnimationFrame(update);
     };
     update();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const scroller: HTMLElement | Window = navRef.current?.closest("dialog") ?? window; // the full write-up scrolls inside its sheet
+    scroller.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      scroller.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
