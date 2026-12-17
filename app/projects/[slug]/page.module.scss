@@ -440,14 +440,17 @@
     counter-reset: intro;
   }
 
+  // Not a grid: inline code, links or bold inside a point would each become a grid cell.
   li {
-    display: grid;
-    grid-template-columns: 2.5rem minmax(0, 1fr);
+    position: relative;
     margin: 0;
-    padding: 0;
+    padding: 0 0 0 2.5rem;
     counter-increment: intro;
 
     &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
       content: counter(intro, decimal-leading-zero);
       font-size: 0.875rem;
       line-height: 1.7rem;
