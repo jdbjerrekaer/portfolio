@@ -258,11 +258,6 @@
 
 .deepDiveIcon {
   flex: none;
-  transition: transform 200ms var(--ease-out-strong);
-
-  .deepDiveToggle:hover & {
-    transform: translate(2px, -2px);
-  }
 }
 
 .sheet {

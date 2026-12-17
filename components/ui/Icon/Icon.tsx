@@ -2,6 +2,7 @@
 
 import type { ComponentType } from "react";
 import {
+  ArrowUp,
   BookOpen,
   BriefcaseBusiness,
   ChartNoAxesColumnIncreasing,
@@ -32,6 +33,7 @@ import { User } from "@/components/animate-ui/icons/user";
 export type IconName =
   | "arrow-left"
   | "arrow-right"
+  | "arrow-up"
   | "arrow-up-right"
   | "book"
   | "briefcase"
@@ -75,6 +77,7 @@ export interface IconProps extends AnimatedIconProps {
 const animatedIcons = {
   "arrow-left": ArrowLeft,
   "arrow-right": ArrowRight,
+  "arrow-up": ArrowUp,
   "arrow-up-right": ExternalLink,
   brush: Brush,
   "check-circle": CircleCheck,

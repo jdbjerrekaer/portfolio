@@ -71,7 +71,7 @@ export function DeepDiveSheet({ title, minutes, children }: DeepDiveSheetProps) 
       <button type="button" className={styles.deepDiveToggle} onClick={open} aria-haspopup="dialog">
         <span>Read the full case study</span>
         <span className={styles.deepDiveMeta}>{minutes} min read</span>
-        <Icon name="arrow-up-right" size={18} className={styles.deepDiveIcon} />
+        <Icon name="arrow-up" size={18} className={styles.deepDiveIcon} />
       </button>
 
       <dialog
