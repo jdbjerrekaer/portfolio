@@ -86,6 +86,12 @@ export function DeepDiveSheet({ title, minutes, children }: DeepDiveSheetProps) 
         }}
       >
         <div className={styles.sheetBar}>
+          <span className={styles.sheetEdge} aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
           <p className={styles.sheetTitle}>{title}</p>
           <button type="button" className={styles.sheetClose} onClick={close} aria-label="Close">
             <Icon name="x" size={20} />
