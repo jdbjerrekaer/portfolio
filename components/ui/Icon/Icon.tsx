@@ -2,7 +2,6 @@
 
 import type { ComponentType } from "react";
 import {
-  ArrowUp,
   BookOpen,
   BriefcaseBusiness,
   ChartNoAxesColumnIncreasing,
@@ -22,6 +21,7 @@ import {
 } from "lucide-react";
 import { ArrowLeft } from "@/components/animate-ui/icons/arrow-left";
 import { ArrowRight } from "@/components/animate-ui/icons/arrow-right";
+import { ArrowUp } from "@/components/animate-ui/icons/arrow-up";
 import { Brush } from "@/components/animate-ui/icons/brush";
 import { CircleCheck } from "@/components/animate-ui/icons/circle-check";
 import { ExternalLink } from "@/components/animate-ui/icons/external-link";

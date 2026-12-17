@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
+import { AnimateIcon } from "@/components/animate-ui/icons/icon";
 import { Icon } from "@/components/ui";
 import styles from "./page.module.scss";
 
@@ -68,11 +69,13 @@ export function DeepDiveSheet({ title, minutes, children }: DeepDiveSheetProps) 
 
   return (
     <>
-      <button type="button" className={styles.deepDiveToggle} onClick={open} aria-haspopup="dialog">
-        <span>Read the full case study</span>
-        <span className={styles.deepDiveMeta}>{minutes} min read</span>
-        <Icon name="arrow-up" size={18} className={styles.deepDiveIcon} />
-      </button>
+      <AnimateIcon animateOnHover asChild>
+        <button type="button" className={styles.deepDiveToggle} onClick={open} aria-haspopup="dialog">
+          <span>Read the full case study</span>
+          <span className={styles.deepDiveMeta}>{minutes} min read</span>
+          <Icon name="arrow-up" size={18} className={styles.deepDiveIcon} />
+        </button>
+      </AnimateIcon>
 
       <dialog
         ref={ref}
