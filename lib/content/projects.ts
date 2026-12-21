@@ -37,6 +37,8 @@ const projectSchema = z.object({
     )
     .optional(),
   coverImage: z.string().optional(),
+  /** Silent 4:5 loop for the home page card. A .jpg with the same name is its poster. */
+  coverLoop: z.string().endsWith(".mp4").optional(),
   featured: z.boolean().optional().default(false),
   comingSoon: z.boolean().optional().default(false),
   liveDemo: z.boolean().optional().default(false),

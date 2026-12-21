@@ -69,7 +69,9 @@ Tight tracking also shrinks word spaces; display text built from word spans adds
 - `ActionLink`: `inline`, `back`, `external`.
 - `Button`: `primary`, `secondary`. The hero uses one primary; elsewhere prefer a text link with an arrow circle.
 - `Reveal` (`components/Reveal`): scroll reveal wrapper; children opt in with `.reveal-item` and `stagger(i)`.
-- `ProjectRowList` (`components/FeaturedWork`): big numbered case-study rows with cover reveal and cursor label, used on the home and projects pages.
+- `ProjectRowList` (`components/FeaturedWork`): big numbered case-study rows with cover reveal and cursor label, used on the projects page.
+- `FeaturedWork`: three upright cards on the home page. Each cover is a silent 4:5 loop of the real product (`coverLoop` in the project frontmatter, poster is the `.jpg` beside it) that rests on its poster until played. A whole card must fit a laptop screen.
+- `WritingSection`: guides in two columns that fit one laptop screen. Each row is a logo or character tile, the title and one short line; the group heading carries the language.
 - `LogoMarquee`: two linear rows of client logos, replacing the static logo grid.
 - `CookieBanner`: own consent card (no third-party script). Writes the same `silktideCookieChoice_*` keys Clarity reads; `CookieSettingsButton` in the footer reopens it.
 - `AnimatedLink`: client wrapper for `AnimateIcon asChild` around `next/link`. Use it in server components; wrapping `next/link` directly breaks the static build.
@@ -104,7 +106,8 @@ Never use `ease-in` for UI.
 | Underline draw | Hover or focus | `background-size` 0 to 100% | 300 to 450ms | out-strong | Kept (no movement) | case-study links, CTA links, email |
 | Image zoom | Hover on its row | scale 1.04 to 1.06 | 700 to 900ms | out-strong | Instant (no transition) | project rows, prints, next case study |
 | Cover reveal | Cover top passes 60% down the screen (trigger `-40%`), once | `clip-path` inset to 0, image scale 1.16 to 1 | 1100 / 1400ms | in-out-strong / out-strong | Shown fully, no transition | `components/FeaturedWork` |
-| Cursor label | Pointer over featured rows | position, scale 0.6 to 1 | spring (stiffness 500, damping 40, mass 0.5) | spring | Hidden | `components/FeaturedWork` |
+| Cover loop | Hover or focus on its card; on touch, 75% of the cover in view | silent 6 to 11s product video | loop | n/a | Poster only | `components/FeaturedWork` |
+| Cursor label | Pointer over project rows | position, scale 0.6 to 1 | spring (stiffness 500, damping 40, mass 0.5) | spring | Hidden | `components/FeaturedWork` |
 | Press | `:active` | scale 0.97 to 0.99 (whole control), 0.92 to 0.94 (arrow circles, tab icons) | 160ms | out-strong | Kept | buttons, prints, rows, tab bar |
 | Label swap | State change (Copy to Copied) | opacity, blur 4px, translateY 6px in one grid cell | 200 to 250ms | ease / out-strong | Cross-fade only, no blur or move | `components/AvailabilityCTA` |
 | Marquee | Always | translateX, hover slows to 0.15x | row length x 3.2s | linear | Static rows, no mask | `components/LogoMarquee` |

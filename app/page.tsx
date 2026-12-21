@@ -27,6 +27,7 @@ export default async function HomePage() {
       const fullProject = await getProjectBySlug(project.slug);
       return {
         ...project,
+        coverLoop: fullProject?.coverLoop,
         hasCaseStudy: fullProject ? hasCaseStudy(fullProject) : false,
         comingSoon: fullProject?.comingSoon || false,
         liveDemo: fullProject?.liveDemo || false,
