@@ -1,0 +1,99 @@
+---
+title: "The Price Is Wrong"
+summary: "A party game where everyone guesses what real second-hand listings cost. The TV shows the item, and phones are the bidding paddles."
+date: "2026-12-21"
+role: "Concept, design and direction. Code written with Claude Code"
+coverImage: "/projects/the-price-is-wrong/cover.jpg"
+outcome: "A working two-screen game that starts with one command, plus a browser demo that runs the same server code"
+tags:
+  - Game Design
+  - Interaction Design
+  - Multi-screen
+  - Motion
+links:
+  GitHub: "https://github.com/jdbjerrekaer/the-price-is-wrong"
+liveDemo: true
+heroDemo:
+  src: "https://jdbjerrekaer.github.io/the-price-is-wrong/"
+  title: "The Price Is Wrong running in the browser against five mock players"
+  height: 720
+  note: "The real game in Danish · five mock players · fixed bids"
+featured: false
+comingSoon: false
+hidden: false
+section: product
+story: true
+---
+
+## In short
+
+I wanted a quiz for a Danish Christmas party that needed no trivia knowledge. Everyone has an opinion about what a used typewriter costs, so that became the game.
+
+<StoryStep
+  title="The room finds out together"
+  image="/projects/the-price-is-wrong/reveal.gif"
+  alt="The big screen counts down after the last bid, the hammer strikes and the price rolls in, then the bids are ranked and players on a streak have their rows catch fire"
+  whole
+>
+
+When the last bid is in, the TV counts down, the hammer falls and the bids are ranked.
+
+</StoryStep>
+
+<StoryStep
+  title="A game inside the wait"
+  image="/projects/the-price-is-wrong/hammer.gif"
+  alt="The hammer strike at 1, 3, 5, 8 and 15 hits in a row, side by side: a small ripple grows into sparks, lightning and a cracked screen"
+  whole
+>
+
+Fast bidders get a hammer game while they wait. Every hit in a row lands harder, and five in a row can pay points in the quiz.
+
+</StoryStep>
+
+<StoryStep
+  title="A party you can try alone"
+  image="/projects/the-price-is-wrong/demo.gif"
+  alt="The demo's start: a name and a face on the phone, a try at the hammer game, then the phone moves aside for the big screen and five friends pop in one by one"
+  whole
+>
+
+The demo above starts with one phone and lets the friends pop in.
+
+</StoryStep>
+
+{/* deep-dive */}
+
+## Two screens, two jobs
+
+The TV holds what the room shares. The phone holds what is yours: your bid, your hammer game and your result.
+
+![Four phone screens: join with a name, bid on the keypad, wait with the hammer game, and see how close you were](/projects/the-price-is-wrong/phone-flow.jpg)
+
+Joining takes a QR code and a first name. After you bid, "Ret bud" (change bid) counts down for 10 seconds in case of a slip. The card used to have a second button for seeing the item again, but changing the bid already takes you there, so now they take turns.
+
+## The game inside the wait
+
+A round lasts until everyone has bid, two minutes by default. In Hammerslag, Danish for the fall of an auctioneer's hammer, you hit when the needle is in the gold band. Every hit makes the band narrower and the needle faster.
+
+The golden hammer pays 50 to 150 points, but only if your bid scores too, so the mini game can't win the quiz by itself. Phones set to reduce motion skip the shaking and lightning.
+
+## Scoring that keeps people in
+
+![The reveal after the first demo item: the price on the TV with the bids ranked, and the phone showing how close the player's own bid was](/projects/the-price-is-wrong/reveal.jpg)
+
+A bid 10% off gives 810 of 1,000 points, and 50% off still gives 250. The closest bid gets 250 extra, and so does every bid within 5% of the price. Speed is worth at most 100, and only for bids that already score.
+
+A round without points resets your own hammer record, with a crying face and a breaking heart in the standings. The longest streak of the game is never reset, and it has its own place on the final screen.
+
+![The final screen with the quiz podium and the hammer record beside it](/projects/the-price-is-wrong/podium.jpg)
+
+## Keeping the price secret
+
+I play too, so the server hides the price from everyone until the reveal. Sellers often repeat it in the description, sometimes as "40k" or "1,4 mio", so those are masked as well, along with amounts close to the price.
+
+## What real phones taught me
+
+Joining should take one tap when the phone already knows your name. That took several attempts, because iOS AutoFill types the name letter by letter and looks like a person typing. The fix was to check the browser's own autofill mark when the field loses focus, and I confirmed it on a real iPhone.
+
+Phones also fall asleep between rounds. The browser feature that prevents it needs a secure connection, and players join over plain wifi at home. There the page plays a tiny silent video instead.
