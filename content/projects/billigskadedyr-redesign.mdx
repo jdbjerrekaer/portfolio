@@ -3,7 +3,7 @@ title: "A spider photo, a form, and nothing else"
 summary: "A Danish pest-control company sold its house calls from one page: a spider photo, a contact form and no prices. I rebuilt it around one honest price."
 date: "2026-10-26"
 role: "Design Engineer"
-outcome: "One page with a contact form became a 232-page pest wiki with an honest price. The owner's pricing rules are locked by a check script."
+outcome: "One page with a contact form became a 102-page pest wiki with an honest price. The owner's pricing rules are locked by a check script."
 tags:
   - UX Audit
   - Redesign
@@ -109,13 +109,13 @@ The first two tiles are the same search field: a wrapper rounded to 28.5px with 
 
 ### The trust assets sat one level away
 
-The business demonstrably had reviews: 3.8 out of 5 on Trustpilot, 4.6 on e-mærket with 110 verified reviews. None of it was on the professional page. The questions that decide this sale, do you cover my address, are you allowed to do this, what happens if it goes wrong, were answered in the FAQ, inside collapsed accordions, and the answer under "Er der garanti på jeres arbejde?" was wired to the wrong paragraph entirely. Meanwhile the shop asked for a card number with prices formatted `1,199.00kr.` and delivery cost that never appeared, and [Baymard's abandonment research](https://baymard.com/blog/cart-abandonment-rate-reasons) puts cost revealed late at the top of why people leave. Different site, same lesson: tell people the full price before you ask for their details.
+The business demonstrably had reviews: 3.8 out of 5 on Trustpilot, 4.6 on e-mærket with 111 verified reviews. None of it was on the professional page. The questions that decide this sale, do you cover my address, are you allowed to do this, what happens if it goes wrong, were answered in the FAQ, inside collapsed accordions, and the answer under "Er der garanti på jeres arbejde?" was wired to the wrong paragraph entirely. Meanwhile the shop asked for a card number with prices formatted `1,199.00kr.` and delivery cost that never appeared, and [Baymard's abandonment research](https://baymard.com/blog/cart-abandonment-rate-reasons) puts cost revealed late at the top of why people leave. Different site, same lesson: tell people the full price before you ask for their details.
 
 ## What I did
 
 I worked from Baymard for pricing and forms, [NN/g's research on how people read](https://www.nngroup.com/articles/how-little-do-users-read/) for the copy, the Laws of UX for interface decisions, with WCAG 2.2 AA as the floor.
 
-**Lead with the price, not the form.** The old page's only next step was "fill in your details and get a quote". The rebuild answers the price question on the first screen: pick your pest, see one number. The estimator originally returned a range and I killed it, because a range makes the reader do arithmetic and stays uncertain, which is the old page's problem restated politely. The refinements sit behind one control with defaults that are true, the area presets from the actual regional averages (Danmarks Statistik, floor area over dwelling counts for Fyn and the five Jylland regions): 79 m² for a flat, 140 m² for a house. A default is an answer the page gives on the visitor's behalf, and a preset never overwrites a number the visitor set themselves. One more decision worth naming: the included-list derives from the selections. Rats list rodent-proofing, wasps list nest removal, a house with several buildings hides the area question because the discount rules make it moot. A list that never changes is decoration; a list that changes is feedback.
+**Lead with the price, not the form.** The old page's only next step was "fill in your details and get a quote". The rebuild answers the price question on the first screen: pick your pest, see one number. The estimator originally returned a range and I killed it, because a range makes the reader do arithmetic and stays uncertain, which is the old page's problem restated politely. The refinements sit behind one control with defaults that are true, the area presets from the actual regional averages (Danmarks Statistik, floor area over dwelling counts for Fyn and the five Jylland regions): 80 m² for a flat, 140 m² for a house. A default is an answer the page gives on the visitor's behalf, and a preset never overwrites a number the visitor set themselves. One more decision worth naming: the included-list derives from the selections. Rats list rodent-proofing, wasps list nest removal, a house with several buildings hides the area question because the discount rules make it moot. A list that never changes is decoration; a list that changes is feedback.
 
 ![The estimator section on desktop: pest, area, property type and severity on the left, one concrete price with the derived included-list on the right](/images/billigskadedyr/after-estimator.jpg)
 
@@ -125,7 +125,7 @@ I worked from Baymard for pricing and forms, [NN/g's research on how people read
 
 **State the business model in plain words.** The owner gives no guarantee and no paperwork, only a receipt, and that is the reason he is cheaper: competitors price free re-visits into every job and lose money on them. The site says this out loud, "ingen garanti, intet papir", as the sales argument rather than a hidden caveat. His pricing rules live in one file in the code, and a check script fails the build if they drift: every price rounds to the nearest hundred, driving costs 3 kr per km except in Aarhus and north out to Hornslet, Viborg, Holstebro and Vejle are a flat 400 kr, and the same neighbour tiers apply to every pest: two houses pay half the driving, five get 80 % off it, ten pay a fixed lower price. When the owner sent a new price list, that was one file and one check script to change. The same list added two things the estimator now does: pests priced per room or per nest ask for a count instead of an area, and a second pest on the same visit joins one price with the driving charged once, at half.
 
-**Grow the page into the reference the business never had.** The site did not stay a landing page. It is now 22 pest categories covering what a Danish house or garden is likely to meet, 76 species articles for the searches someone runs at midnight, "fugleloppe", "pelsklanner", "vingetæge", across 232 prerendered pages. Every article answers the identification question in its first screen and ends in the same two actions. The wiki is the top of the funnel, the service pages are the bottom, and every article links down.
+**Grow the page into the reference the business never had.** The site did not stay a landing page. It is now 22 pest categories covering what a Danish house or garden is likely to meet, 76 species articles for the searches someone runs at midnight, "fugleloppe", "pelsklanner", "vingetæge", across 102 prerendered pages. Every article answers the identification question in its first screen and ends in the same two actions. The wiki is the top of the funnel, the service pages are the bottom, and every article links down.
 
 <BeforeAfter
   before="/images/billigskadedyr/evidence-drilldown.png"
@@ -149,4 +149,4 @@ The owner is not a web person, and the decisions that mattered were his. His wri
 
 ## Status
 
-The site runs as a fully prerendered static build, 232 pages, with the route, image, pricing and one-way checks green. It is ready to move from the preview server to the professional domain once the DNS moves. The before-state is archived, so the comparison stays checkable after the old page is gone.
+The site runs as a fully prerendered static build, 102 pages, with the route, image, pricing and one-way checks green. It is ready to move from the preview server to the professional domain once the DNS moves. The before-state is archived, so the comparison stays checkable after the old page is gone.
