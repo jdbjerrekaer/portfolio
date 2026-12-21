@@ -1,6 +1,6 @@
 ---
 title: "Adtraction Brands: From directory to storefront"
-summary: "The partner-facing brand discovery pages of Adtraction's platform, redesigned from a text table into a visual storefront. Designed in Figma, built in React, and measured against the old platform running side by side."
+summary: "Adtraction's brand directory was a text table. I redesigned it as a storefront, built it in React, and measured it against the old one still running beside it."
 date: "2026-09-03"
 role: "Design Engineer"
 outcome: "Quick backs fell from 68% to 29% and dead clicks from 22% to 17% vs. partners on the old platform."
@@ -9,30 +9,44 @@ tags:
   - UI Design
   - React
 coverImage: "/projects/adtraction-brands/cover.jpg"
-gallery:
-  - src: "/projects/adtraction-brands/before-after-brands.jpg"
-    alt: "Before and after: the old advertiser table on the left, the new brands storefront on the right"
-  - src: "/projects/adtraction-brands/new-brands.jpg"
-    alt: "The new brands page: category icon strip, filter chips, and curated rows of image cards"
-  - src: "/projects/adtraction-brands/new-brand-profile.jpg"
-    alt: "The new brand page for Coffee Friend: cover image, feature chips, three headline metrics, and a tracking-link rail"
-  - src: "/projects/adtraction-brands/new-brands-scrolled.jpg"
-    alt: "Further down the brands page: promo codes, promotions and commission-increase rows"
-  - src: "/projects/adtraction-brands/new-features.jpg"
-    alt: "The features overview: a bento grid of illustrated cards for the mobile app, Chrome extension, smart feeds and link tools"
-galleryLayout: "landscape"
 featured: true
 comingSoon: false
 hidden: false
+story: true
 ---
 
 ## In short
 
 Picking a brand to promote meant reading a table where a 10% commission and "No data" looked exactly alike.
 
-1. Every card now leads with the brand's campaign image, and logos sit on a white plate so pastel marks and black wordmarks hold up equally.
-2. The brand page opens on the numbers partners decide by (earnings per click, conversion rate, average order value) and folds the long promo rules behind a count.
-3. I wrote 154 of the 260 commits on these pages. Honest scorecard: rage clicks went up, from 0.23% to 0.62%.
+<BeforeAfter
+  before="/projects/adtraction-brands/old-brands.jpg"
+  after="/projects/adtraction-brands/new-brands.jpg"
+  beforeAlt="The old directory: a plain table of logos, one-line descriptions, EPC and commission"
+  afterAlt="The new brands page: a category icon strip, filter chips and rows of image cards"
+/>
+
+<StoryStep
+  title="The photo sells the brand"
+  image="/projects/adtraction-brands/new-brands-scrolled.jpg"
+  alt="Rows of promo codes, promotions and commission increases, each card with its own campaign photo"
+>
+
+Every card leads with the brand's own campaign image. The logo sits on a white plate, so pastel marks and black wordmarks hold up equally.
+
+</StoryStep>
+
+<StoryStep
+  title="Numbers before the rules"
+  image="/projects/adtraction-brands/new-brand-profile.jpg"
+  alt="The brand page for Coffee Friend: cover image, feature chips, three headline numbers and the tracking link"
+>
+
+The brand page opens on what partners decide by: earnings per click, conversion rate and average order value. The long promo rules fold behind a count.
+
+</StoryStep>
+
+I wrote 154 of the 260 commits on these pages. One number went the wrong way: rage clicks rose from 0.23% to 0.62%.
 
 {/* deep-dive */}
 

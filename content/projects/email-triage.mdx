@@ -1,6 +1,6 @@
 ---
 title: "The inbox triage that grades itself"
-summary: "A rules-first classifier that triages two real inboxes, pings me on iMessage only when mail genuinely needs me, and stays on probation until my replies and tapbacks say it can be trusted."
+summary: "It sorts two real inboxes, pings me on iMessage only when mail needs me, and lets me grade its calls with a thumbs-up."
 date: "2026-10-05"
 role: "Solo, design through build"
 outcome: "Both inboxes classified every 10 minutes; mail that needs me reaches my phone in about 5 minutes, and every decision carries a written reason I can grade"
@@ -28,15 +28,36 @@ sectionNav:
     id: "a-thumbs-up-is-a-verdict"
   - title: "What I would do next"
     id: "what-i-would-do-next"
+story: true
 ---
 
 ## In short
 
 Mail triage fails two ways: an invoice gets filed unread, or so many pings arrive that I swipe away the one that mattered.
 
-1. A local LLM got 1 of 18 trial items right, so I switched to rules, each one attaching a one-line reason I can correct.
-2. It went live only after at least 20 graded items, 85% agreement and zero wrong archives. Every miss became a rule plus a regression test.
-3. Grading takes under five seconds with a reply or a tapback, and on 5 October the ping stopped asking for grades.
+<StoryStep
+  title="Rules that show their reason"
+  image="/projects/email-triage/story-list.jpg"
+  alt="Illustration: eight mails sorted into filed, waiting, bot and needs me, and only the two that need me reach the phone"
+  whole
+>
+
+A local LLM got 1 of 18 trial items right, so I switched to rules. Each one attaches a one-line reason I can correct.
+
+</StoryStep>
+
+<StoryStep
+  title="A thumbs-up is a grade"
+  image="/projects/email-triage/ping.svg"
+  alt="Recreation of the iMessage ping with a thumbs-up tapback grading it"
+  whole
+>
+
+Grading takes under five seconds, with a reply or a tapback. If it cost more than the triage itself, I would stop doing it.
+
+</StoryStep>
+
+It went live only after at least 20 graded items, 85% agreement and zero wrong archives. Every miss became a rule plus a regression test.
 
 {/* deep-dive */}
 

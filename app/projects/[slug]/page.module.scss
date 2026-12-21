@@ -136,6 +136,23 @@
   gap: clamp(2rem, 6vw, 6rem);
 }
 
+// Story intro: images sit beside the points, so it uses the full page width.
+.story {
+  grid-template-columns: minmax(0, 1fr);
+
+  .intro > :global(.prose) > p:first-of-type {
+    max-width: 34ch;
+  }
+
+  .deepDiveToggle {
+    max-width: 46rem;
+  }
+}
+
+.media:empty {
+  display: none;
+}
+
 .tocColumn {
   align-self: stretch;
 }

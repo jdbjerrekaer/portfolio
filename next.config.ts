@@ -2,9 +2,16 @@ import type { NextConfig } from "next";
 
 const basePath = process.env.BASE_PATH || "";
 
+const isDev = process.env.NODE_ENV === "development";
+
 const nextConfig: NextConfig = {
-  // Static export for GitLab Pages
-  output: "export",
+  // Static export for GitLab Pages. The dev server skips it so the rewrite below may run.
+  output: isDev ? undefined : "export",
+
+  // Static hosting serves a folder's index.html by itself; the dev server does not.
+  ...(isDev && {
+    rewrites: async () => [{ source: "/demos/:path*/", destination: "/demos/:path*/index.html" }],
+  }),
 
   // Trailing slashes for proper static hosting (creates folder/index.html structure)
   trailingSlash: true,

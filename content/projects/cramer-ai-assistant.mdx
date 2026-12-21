@@ -18,15 +18,51 @@ heroDemo:
   title: "Cramer, running on fake data"
   height: 720
   note: "Mock data · scripted answers"
+story: true
 ---
 
 ## In short
 
 Adtraction staff ask Cramer about brands, partners and sales. The AAMP team built the brains; I rebuilt the chat page around the platform's own side nav.
 
-1. Raw tool names became plain-language steps that fold into a "Worked for …" summary the moment the answer starts.
-2. Hide the chat list, then hold the pointer on Chat for 400 ms: the list peeks out, so you can switch chats without reopening the column.
-3. 17 commits over two days, with the page's rules written down in a DESIGN.md beside the code.
+<BeforeAfter
+  before="/projects/cramer-ai-assistant/before-after/before-overview.jpg"
+  after="/projects/cramer-ai-assistant/before-after/after-overview-1005.jpg"
+  beforeAlt="The chat page before the rebuild"
+  afterAlt="The rebuilt chat page with the platform's side nav, a chat list and one composer"
+/>
+
+<StoryStep
+  title="Steps you can read"
+  image="/projects/cramer-ai-assistant/before-after/after-thinking-1005.jpg"
+  alt="An answer with its thinking steps shown as plain-language lines"
+>
+
+Raw tool names became plain-language steps. They fold into a "Worked for …" summary the moment the answer starts.
+
+</StoryStep>
+
+<StoryStep
+  title="Peek at the chat list"
+  image="/projects/cramer-ai-assistant/before-after/after-peek-1005.jpg"
+  alt="The hidden chat list peeking out as a popover beside the side nav"
+>
+
+Hide the list, then hold the pointer on Chat for 400 ms. It peeks out, so you can switch chats without reopening the column.
+
+</StoryStep>
+
+<StoryStep
+  title="Tables you can take with you"
+  image="/projects/cramer-ai-assistant/before-after/after-table-1005.jpg"
+  alt="A table answer with Copy table, Edit table, View in fullscreen and Export in its toolbar"
+>
+
+Answers use the same table as the rest of the platform, with copy and full screen in its toolbar.
+
+</StoryStep>
+
+17 commits over two days, with the page's rules written down in a DESIGN.md beside the code.
 
 {/* deep-dive */}
 

@@ -13,16 +13,33 @@ featured: false
 comingSoon: false
 hidden: false
 liveDemo: true
-demoAnchor: key-metrics
+demoAnchor: in-short
+story: true
 ---
 
 ## In short
 
-Sixteen small moments in Adtraction's partner platform, each timed so a change of state explains itself.
+Sixteen small moments in Adtraction's partner platform, each timed so a change of state explains itself. These three run live, so try them.
 
-1. Tooltips share one timing rule: the first waits 600 ms so it never pops up by accident, then its neighbours open instantly for 1.4 s.
-2. Search shows nothing under 400 ms, a thin progress bar after that, and "Still searching…" only past 2.5 seconds.
-3. The piece I'm proudest of is the data table's comparison mode, which adds the previous period and a delta to every metric.
+<StoryStep title="Tooltips that wait once" media={<TooltipTimingDemo />}>
+
+The first tooltip waits so it never pops up by accident. After that, its neighbours open instantly for 1.4 seconds.
+
+</StoryStep>
+
+<StoryStep title="Search that stays quiet" media={<GlobalSearchDemo />}>
+
+Nothing shows under 400 ms, a thin progress bar after that, and "Still searching…" only past 2.5 seconds.
+
+</StoryStep>
+
+<StoryStep title="A list you never lose track of" media={<FlipListDemo />}>
+
+Segments re-sort as you edit them. Each card slides to its new place, so you can still see the one you just changed.
+
+</StoryStep>
+
+The piece I'm proudest of is the data table's comparison mode, which adds the previous period and a delta to every metric. It is in the full case study with the other twelve.
 
 {/* deep-dive */}
 

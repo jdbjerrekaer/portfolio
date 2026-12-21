@@ -154,23 +154,25 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </figure>
         )}
 
-        <ProjectGallery
-          cover={
-            project.coverImage
-              ? {
-                  src: project.coverImage,
-                  alt: `${project.title} project cover`,
-                  title: project.title,
-                }
-              : undefined
-          }
-          images={project.gallery}
-          layout={project.galleryLayout}
-        />
+        {!project.story && (
+          <ProjectGallery
+            cover={
+              project.coverImage
+                ? {
+                    src: project.coverImage,
+                    alt: `${project.title} project cover`,
+                    title: project.title,
+                  }
+                : undefined
+            }
+            images={project.gallery}
+            layout={project.galleryLayout}
+          />
+        )}
       </div>
 
       {deepDive !== undefined && (
-        <div className={styles.body}>
+        <div className={`${styles.body} ${project.story ? styles.story : ""}`}>
           <div className={`${styles.content} ${styles.intro}`}>
             <MdxContent source={intro} />
             <DeepDiveSheet title={project.title} minutes={readMinutes}>

@@ -70,6 +70,7 @@ Tight tracking also shrinks word spaces; display text built from word spans adds
 - `Button`: `primary`, `secondary`. The hero uses one primary; elsewhere prefer a text link with an arrow circle.
 - `Reveal` (`components/Reveal`): scroll reveal wrapper; children opt in with `.reveal-item` and `stagger(i)`.
 - `FeaturedWork`: three upright cards on the home page; `FeaturedCards` is the same list for the projects page. Each cover is a silent 4:5 loop of the real product (`coverLoop` in the project frontmatter, poster is the `.jpg` beside it) that rests on its poster until played. A whole card must fit a laptop screen.
+- `StoryStep` (with `story: true` in the project frontmatter): a case-study intro where every image sits beside the point it proves, sides alternating. Every visible case study uses it. No cover or gallery comes before the text. `phone` shows a phone screenshot whole, `whole` keeps a diagram, GIF or crop in its own proportions, and `media` takes a live demo instead of an image. At most one closing line follows the last step.
 - `WritingSection`: guides in two columns that fit one laptop screen. Each row is a logo or character tile, the title and one short line; the group heading carries the language.
 - `LogoMarquee`: two linear rows of client logos, replacing the static logo grid.
 - `CookieBanner`: own consent card (no third-party script). Writes the same `silktideCookieChoice_*` keys Clarity reads; `CookieSettingsButton` in the footer reopens it.

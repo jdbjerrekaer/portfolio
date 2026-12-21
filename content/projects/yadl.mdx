@@ -13,7 +13,6 @@ links:
 coverImage: "/projects/yadl/hero-features.jpg"
 coverLoop: "/projects/yadl/cover-loop.mp4"
 featured: true
-galleryLayout: "landscape"
 demoVideo:
   src: "/projects/yadl/yadl-brag.mp4"
   poster: "/projects/yadl/yadl-brag.jpg"
@@ -49,15 +48,34 @@ heroDemo:
   title: "YADL running against a simulated Figma file"
   height: 720
   note: "Simulated Figma file · fictional design system"
+story: true
 ---
 
 ## In short
 
 Figma files drift from their design system every time someone copies an old frame, and manual QA means spotting the same tiny values again and again.
 
-1. Linting is scoped to the selection, and fixable errors sort above manual ones, so the next action is always at the top.
-2. Every smart suggestion can be undone, and colour matching respects opacity: 10% black never gets matched to solid black.
-3. I design, build and release it alone, and it has 60+ frequent daily users.
+<StoryStep
+  title="The next action is always on top"
+  image="/projects/yadl/errors-large.jpg"
+  alt="The YADL error list: smart suggestions first, then issues grouped by type and value"
+>
+
+Linting is scoped to what you selected. Errors it can fix sort above the ones you fix by hand.
+
+</StoryStep>
+
+<StoryStep
+  title="It knows which tokens you have"
+  image="/projects/yadl/variables-preview.jpg"
+  alt="The Variables tab with token previews for colour, spacing, typography, effects and radius"
+>
+
+The Variables tab previews every token before you apply one. Colour matching respects opacity, so 10% black never gets matched to solid black.
+
+</StoryStep>
+
+Every smart suggestion can be undone. I design, build and release YADL alone, and it has 60+ frequent daily users.
 
 {/* deep-dive */}
 

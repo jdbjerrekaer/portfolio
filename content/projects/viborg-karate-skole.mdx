@@ -1,6 +1,6 @@
 ---
 title: "50 years of karate, taken back from a template"
-summary: "A karate club founded in 1975 got a new website from an agency that looked finished and said almost nothing true about the club. I rebuilt it as a static site in four days, with the club's own words, photos and press archive."
+summary: "A karate club from 1975 got an agency website that looked finished and said almost nothing true about the club. I rebuilt it in four days with the club's own words and photos."
 date: "2026-10-20"
 role: "Design Engineer"
 outcome: "An owner-approved rebuild: 154 agency-only sentences down to 51, a karate photo from the club's own archive in place of a Thai boxing shot, and over 600 old URLs redirected."
@@ -9,32 +9,57 @@ tags:
   - Content Design
   - Next.js
 coverImage: "/projects/viborg-karate-skole/cover.jpg"
-gallery:
-  - src: "/images/viborg/vks-agency-home.jpg"
-    alt: "The agency version: an all-caps headline over a photo of a club member training Thai boxing in Thailand"
-  - src: "/images/viborg/vks-agency-kodomo.jpg"
-    alt: "Before: the agency's children's syllabus, a badge and a card grid of techniques"
-  - src: "/images/viborg/vks-after-kodomo.jpg"
-    alt: "After: the rebuilt children's syllabus with a belt navigator that follows the reader down the page"
-  - src: "/images/viborg/vks-agency-historie.jpg"
-    alt: "Before: the agency's history page"
-  - src: "/images/viborg/vks-after-historie.jpg"
-    alt: "After: the rebuilt history page"
-galleryLayout: "landscape"
 links:
   Live site: "https://sabaki.dk"
 featured: false
 comingSoon: false
 hidden: false
+story: true
 ---
 
 ## In short
 
-To find a class for a seven-year-old, parents had to read six identical "Find dit hold" cards.
+The first thing a parent saw on the karate club's website was Thai boxing.
 
-1. Now it's one timetable board ordered by age, with a colour bar on each row in belt order.
-2. Each page gets one club symbol and no more. The war cry "WE, NOT ME" became the biggest type on the page.
-3. The owner isn't a web person, so a check script fails the build on missing alt text or a viewer button under 44 px.
+<BeforeAfter
+  before="/images/viborg/vks-agency-home.jpg"
+  after="/images/viborg/vks-after-home.jpg"
+  beforeAlt="The agency version: an all-caps headline over a photo of Thai boxing"
+  afterAlt="The rebuild: children in karate suits from the club's own archive"
+/>
+
+<StoryStep
+  title="One board instead of six cards"
+  image="/images/viborg/vks-after-hold.jpg"
+  alt="The timetable: one board ordered by age with a colour bar on each row"
+>
+
+To find a class for a seven-year-old, parents had to read six identical cards. Now it is one timetable ordered by age, with a colour bar in belt order.
+
+</StoryStep>
+
+<StoryStep
+  title="The war cry is the design"
+  image="/images/viborg/vks-after-hvorfor.jpg"
+  alt="A red section with WE, NOT ME in huge white letters beside a photo of a high kick"
+  whole
+>
+
+Each page gets one club symbol and no more. "WE, NOT ME" became the biggest type on the page, because the club actually shouts it.
+
+</StoryStep>
+
+<StoryStep
+  title="The next belt is always in sight"
+  image="/images/viborg/vks-after-kodomo.jpg"
+  alt="The children's syllabus with a belt navigator across the top"
+>
+
+The children's syllabus was a grid of cards. Now a belt navigator follows you down the page and links to the next one.
+
+</StoryStep>
+
+The owner isn't a web person, so a check script fails the build on missing alt text or a viewer button under 44 px.
 
 {/* deep-dive */}
 

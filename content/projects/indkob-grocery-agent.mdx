@@ -1,6 +1,6 @@
 ---
 title: "The shopping list that shops for you"
-summary: "A Danish grocery price agent that annotates the Apple Reminders list I already use: the best current offer as the note, the store as a real geofence, the offer expiry as the due date. No new app to open."
+summary: "A grocery price agent that writes the best current offer into the Apple Reminders list I already use. There is no new app to open."
 date: "2026-08-04"
 role: "Solo, research through build"
 coverImage: "/projects/indkob-grocery-agent/cover.jpg"
@@ -31,15 +31,45 @@ featured: false
 comingSoon: false
 hidden: false
 section: ai
+story: true
 ---
 
 ## In short
 
 Seven Danish supermarket chains and pack prices to divide by hand. I never did the maths, so I overpaid for years.
 
-1. The hardest call was when to say nothing: an offer has to beat the everyday shelf price before the agent mentions it.
-2. "I want" and "I prefer" are different rules. Juice must prove it isn't from concentrate; yoghurt just ranks pære og banan first.
-3. macOS blocks Reminders access over SSH, so the Linux box and my Mac talk through two plain text files.
+<StoryStep
+  title="It writes where I already look"
+  image="/projects/indkob-grocery-agent/story-list.jpg"
+  alt="Illustration of the shopping list: each item has a price note, an expiry date and a store, with a store pin on a map behind it"
+  whole
+>
+
+The offer is the note, the expiry is the due date, and the store is a real place. The reminder stays quiet until I walk into the shop.
+
+</StoryStep>
+
+<StoryStep
+  title="Cans means cans"
+  image="/projects/indkob-grocery-agent/story-cans.jpg"
+  alt="Illustration of one list item: Cola zero, 24 cans of 33 cl for 99 kr, 4.13 kr each"
+  whole
+>
+
+A 1.5 litre bottle can win on price per litre and still be wrong. The offer's real packaging has to match before the agent compares anything.
+
+</StoryStep>
+
+<StoryStep
+  title="It knows when to say nothing"
+  image="/projects/indkob-grocery-agent/story-shelf.jpg"
+  alt="Illustration of one list item: oats at 18 kr per kg with the note No offer beats the shelf price"
+  whole
+>
+
+This was the hardest call. An offer has to beat the everyday shelf price before the agent mentions it.
+
+</StoryStep>
 
 {/* deep-dive */}
 

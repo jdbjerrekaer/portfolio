@@ -1,6 +1,6 @@
 ---
 title: "Yet Another Countdown"
-summary: "Local-first countdown app with recurring events, calendar import, widgets, dark mode, and Siri Shortcuts. A solo design-engineering project focused on native-feeling mobile UX."
+summary: "A countdown app for iPhone with widgets, Live Activities and Siri Shortcuts. I designed and built it alone, and nothing is locked behind a paywall."
 date: "2026-01-01"
 role: "Design Engineer"
 outcome: "Solo design-engineering mobile app with native widgets and shortcuts"
@@ -19,26 +19,45 @@ heroDemo:
   title: "Yet Another Countdown running in the browser"
   height: 700
   note: "Web build of the iOS app · simulated home screen · sample countdowns"
-gallery:
-  - src: "/projects/yet-another-countdown/yac-home.png"
-    alt: "App Store screenshot: Home Screen widgets counting up a vape-free streak and showing a Taylor Swift concert that lands today."
-  - src: "/projects/yet-another-countdown/yac-lock.png"
-    alt: "App Store screenshot: a Live Activity on the Lock Screen ticking down the last hours to a concert on the day itself."
-  - src: "/projects/yet-another-countdown/yac-list.png"
-    alt: "App Store screenshot: the event list with countdowns to a concert, a birthday, Disney World and Spring Break next to a vape-free count-up."
-  - src: "/projects/yet-another-countdown/yac-style.png"
-    alt: "App Store screenshot: the edit-event sheet with contextual emoji suggestions and a hue slider to colour-match every countdown."
-  - src: "/projects/yet-another-countdown/yac-shape.png"
-    alt: "App Store screenshot: long-press shape popover with circle, hexagon, squircle, heart and flower icon container shapes."
+story: true
 ---
 
 ## In short
 
 Every countdown app I tried wanted money for a widget or more than three countdowns. So I built my own.
 
-1. Countdowns and count-up streaks share one event model, so a concert and days snus-free use the same add flow.
-2. A Live Activity starts only on the day: one `ActivityConfiguration` draws the lock screen and Dynamic Island together and can't show just one.
-3. It's on the App Store with no locked features, and a one-time purchase removes the ads.
+<StoryStep
+  title="Counts down, and up"
+  image="/projects/yet-another-countdown/yac-list.png"
+  alt="The event list with countdowns to a concert and a birthday next to a vape-free count-up"
+  phone
+>
+
+A concert and days snus-free share one event model, so they use the same add flow.
+
+</StoryStep>
+
+<StoryStep
+  title="On the lock screen, on the day"
+  image="/projects/yet-another-countdown/yac-lock.png"
+  alt="A Live Activity on the lock screen ticking down the last hours to a concert"
+  phone
+>
+
+A Live Activity starts only on the day itself. iOS draws the lock screen and Dynamic Island together and can't show just one.
+
+</StoryStep>
+
+<StoryStep
+  title="Widgets are not an upgrade"
+  image="/projects/yet-another-countdown/yac-home.png"
+  alt="Home screen widgets counting up a vape-free streak and showing a concert that lands today"
+  phone
+>
+
+It's on the App Store with no locked features. A one-time purchase removes the ads, and that is all it does.
+
+</StoryStep>
 
 {/* deep-dive */}
 

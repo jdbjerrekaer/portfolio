@@ -1,6 +1,6 @@
 ---
 title: "AHA: Adaptive Home Audio"
-summary: "We built a smart-home system that hands Spotify playback between rooms as you walk, then measured it: 0.46 s average handover, against 30 seconds to 4 minutes for the off-the-shelf alternative."
+summary: "Spotify that follows you from room to room. We built it for our bachelor's thesis and measured the handover: 0.46 seconds on average."
 date: "2021-06-01"
 role: "Project Lead"
 outcome: "0.46 s mean handover across 2,077 measured samples"
@@ -11,12 +11,6 @@ tags:
   - Prototyping
 coverImage: "/projects/aha-adaptive-home-audio/cover.jpg"
 featured: false
-galleryLayout: "landscape"
-gallery:
-  - src: "/projects/aha-adaptive-home-audio/system-diagram.jpg"
-    alt: "Hand-drawn system diagram: user, smart device, Raspberry Pi 4, Spotify and speaker, with the Bluetooth and Wi-Fi links between them"
-  - src: "/projects/aha-adaptive-home-audio/floorplan.jpg"
-    alt: "Apartment floor plan marking the Raspberry Pi in the bedroom and living room, with every reference measurement position used in the signal study"
 sectionNav:
   - title: "The result"
     id: "the-result"
@@ -31,15 +25,36 @@ sectionNav:
   - title: "What we would do next"
     id: "what-we-would-do-next"
 section: earlier
+story: true
 ---
 
 ## In short
 
 The idea was mine, and I led three of us through a six-month bachelor's thesis at Aarhus University in 2021.
 
-1. We turned down PIR, camera, laser and ultrasonic sensors. Each would have been more accurate, and each meant visible wiring in someone's home.
-2. Shared playback is opt-in, so walking into a room never hijacks what someone else is listening to.
-3. The weak spot: it never got a setup screen. Adding a device meant editing the Python source, so nobody outside the team could install it.
+<StoryStep
+  title="One small computer per room"
+  image="/projects/aha-adaptive-home-audio/system-diagram.jpg"
+  alt="Hand-drawn system diagram: user, smart device, Raspberry Pi 4, Spotify and speaker, with the Bluetooth and Wi-Fi links between them"
+  whole
+>
+
+A Raspberry Pi in each room reads your phone's Bluetooth signal. We turned down cameras and motion sensors: more accurate, but visible wiring in someone's home.
+
+</StoryStep>
+
+<StoryStep
+  title="Measured in a hard apartment"
+  image="/projects/aha-adaptive-home-audio/floorplan.jpg"
+  alt="Apartment floor plan marking the two Raspberry Pis and every reference measurement position"
+  whole
+>
+
+63 m² with thin walls, so the signal bleeds between rooms. We timed 2,077 handovers there. The off-the-shelf alternative took 30 seconds to 4 minutes.
+
+</StoryStep>
+
+Shared playback is opt-in, so walking into a room never hijacks what someone else is listening to. The weak spot: adding a device meant editing the Python source, so nobody outside the team could install it.
 
 {/* deep-dive */}
 

@@ -1,6 +1,6 @@
 ---
 title: "A spider photo, a form, and nothing else"
-summary: "The professional side of a Danish pest-control business lived on one page: a spider photograph, a contact form, and no prices, no process and placeholder text in production. I rebuilt that site around one honest price and kept building until it became a pest reference for Denmark: 22 categories, 76 species articles and 232 prerendered pages, with the owner's pricing rules locked by check scripts."
+summary: "A Danish pest-control company sold its house calls from one page: a spider photo, a contact form and no prices. I rebuilt it around one honest price."
 date: "2026-10-26"
 role: "Design Engineer"
 outcome: "One page with a contact form became a 232-page pest wiki with an honest price. The owner's pricing rules are locked by a check script."
@@ -13,20 +13,7 @@ links:
   source: "https://github.com/jonatanbjerrekaer-bot/billigskadedyr-redesign"
   "The business's shop, archived 29 Aug 2026": "https://web.archive.org/web/20260829200352/https://billigskadedyr.dk/"
 coverImage: "/projects/billigskadedyr-redesign/cover.jpg"
-gallery:
-  - src: "/images/billigskadedyr/before-profforside-top.jpg"
-    alt: "Before: the old professional site was a full-screen spider photograph with a contact form floating on it"
-  - src: "/images/billigskadedyr/after-forside-top.jpg"
-    alt: "After: the rebuild's first screen on paper background with forest-green ink, leading with the pest and the price"
-  - src: "/images/billigskadedyr/after-service-index.jpg"
-    alt: "After: the pest index lists every pest in Denmark in one searchable page, each row with its starting price"
-  - src: "/images/billigskadedyr/after-service-lopper.jpg"
-    alt: "After: the flea service page shows three species cards, each with its own ink drawing and a link to its own article"
-  - src: "/images/billigskadedyr/after-estimator.jpg"
-    alt: "After: the estimator shows one concrete price with a list of what is included that derives from the selections"
-  - src: "/images/billigskadedyr/after-forside-top-mobile.jpg"
-    alt: "After: the rebuild's first screen on a phone, one readable column"
-galleryLayout: "landscape"
+story: true
 featured: false
 comingSoon: false
 hidden: false
@@ -36,9 +23,53 @@ hidden: false
 
 People land here on a phone, often in the same room as the pest, and the old page wanted their details before it said anything.
 
-1. The price estimator gives one number instead of a range, with defaults from Danmarks Statistik: 79 m² for a flat, 140 m² for a house.
-2. The site says the owner's model out loud, "ingen garanti, intet papir", and shows the 3.8 Trustpilot score as plainly as the 4.6.
-3. Every page is prerendered and ready to move to the professional domain once the DNS does.
+<BeforeAfter
+  before="/images/billigskadedyr/before-profforside-top.jpg"
+  after="/images/billigskadedyr/after-forside-top.jpg"
+  beforeAlt="The old professional site: a spider photograph fills the screen with a contact form on it"
+  afterAlt="The rebuild: pick your pest, see one price, read what is included"
+/>
+
+<StoryStep
+  title="One price, before any form"
+  image="/images/billigskadedyr/after-estimator.jpg"
+  alt="The estimator shows one concrete price with a list of what it covers"
+>
+
+Pick your pest and you see one number, with the list of what it covers. My first version gave a range. I dropped it, because a range still leaves you guessing.
+
+</StoryStep>
+
+<StoryStep
+  title="Find the animal, not the service"
+  image="/images/billigskadedyr/after-service-index.jpg"
+  alt="The pest index: every pest in Denmark on one searchable page"
+>
+
+The old form hid 14 options in a dropdown. Now every pest is on one searchable page, and you can type what you saw, like holes in your clothes, without knowing its name.
+
+</StoryStep>
+
+<StoryStep
+  title="Built for the phone in your hand"
+  image="/images/billigskadedyr/after-forside-top-mobile.jpg"
+  alt="The rebuild on a phone: one readable column with the write and call buttons pinned at the bottom"
+  phone
+>
+
+Writing or calling is always one tap away at the bottom of the screen. Everything else runs in one readable column.
+
+</StoryStep>
+
+<StoryStep
+  title="Honest about the weak spots"
+  image="/images/billigskadedyr/after-reviews.jpg"
+  alt="The reviews section shows 3.8 out of 5 on Trustpilot beside 4.6 out of 5 on e-mærket"
+>
+
+The 3.8 on Trustpilot sits right beside the 4.6 on e-mærket. The page also says there is no guarantee, and that this is why the price is lower.
+
+</StoryStep>
 
 {/* deep-dive */}
 

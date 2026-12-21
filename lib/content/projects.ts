@@ -39,6 +39,8 @@ const projectSchema = z.object({
   coverImage: z.string().optional(),
   /** Silent 4:5 loop for the home page card. A .jpg with the same name is its poster. */
   coverLoop: z.string().endsWith(".mp4").optional(),
+  /** The intro carries its own images beside the text (`StoryStep`), so no cover or gallery comes before it. */
+  story: z.boolean().optional().default(false),
   featured: z.boolean().optional().default(false),
   comingSoon: z.boolean().optional().default(false),
   liveDemo: z.boolean().optional().default(false),

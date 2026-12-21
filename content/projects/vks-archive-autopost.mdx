@@ -1,6 +1,6 @@
 ---
 title: "A 50-year archive, posted by an agent I direct"
-summary: "My karate club has decades of photos, newspaper clippings and tapes on a NAS that nobody had time to go through. I directed AI coding agents to build a pipeline that finds the material, lets me approve every post, renders a story teaser for each one and publishes to Instagram and Facebook on a schedule."
+summary: "My karate club has 50 years of photos and tapes that nobody had time to go through. I directed AI agents to build a pipeline that finds, prepares and posts them."
 date: "2026-10-23"
 role: "Design Engineer"
 outcome: "Live since 19 October: 591 posts queued, every one approved by a person before it ships."
@@ -9,26 +9,57 @@ tags:
   - Automation
   - Design Engineering
 coverImage: "/projects/vks-archive-autopost/cover.jpg"
-gallery:
-  - src: "/images/vks-autopost/schedule.jpg"
-    alt: "The Schedule tab: a banner says auto-posting is on with a Stop button, the next post is a 2005 team photo with a story teaser, and a queue of 591 posts follows week by week"
-  - src: "/images/vks-autopost/review.jpg"
-    alt: "The review screen: one archive item large on the left, its date, source document and event on the right, and Approve, Later and Reject buttons with keyboard shortcuts"
-  - src: "/images/vks-autopost/videos.jpg"
-    alt: "The Videos tab: tournament tapes from the NAS grouped by folder with durations, and a button per folder to hide folders that are not karate"
-galleryLayout: "landscape"
 featured: false
 comingSoon: false
 hidden: false
+story: true
 ---
 
 ## In short
 
-Decades of karate club history on a NAS, and two earlier attempts at posting it stalled on the same 355 files picked by filename.
+Two earlier attempts stalled on the same 355 files picked by filename. This time the pipeline opened all 14,580 documents and found 1,672 candidates.
 
-1. This time the pipeline opened all 14,580 documents, and a face detector plus a CLIP score cut 12,570 images to 1,672 candidates.
-2. Meta's API can't schedule Instagram posts, so a timer checks my review app every five minutes and posts whatever is due.
-3. When Facebook refused a 350 MB upload, I had the agent add chunked uploads and automatic retries of only the missing parts.
+<StoryStep
+  title="A person approves every post"
+  image="/images/vks-autopost/review.jpg"
+  alt="The review screen: one archive item large on the left, its date and source on the right, and Approve, Later and Reject"
+>
+
+One item per screen, three decisions, one key each. Nothing goes out without a yes.
+
+</StoryStep>
+
+<StoryStep
+  title="Every post gets a teaser"
+  image="/images/vks-autopost/teasers.jpg"
+  alt="Four story teasers: 1990 Ashihara Honbu, a 1994 newspaper article, a 1994 letter and TV/Midt-Vest 1992"
+  whole
+>
+
+A seven-second story counts back to the right year, then the photo sharpens in under it.
+
+</StoryStep>
+
+<StoryStep
+  title="It reads the queue at posting time"
+  image="/images/vks-autopost/schedule.jpg"
+  alt="The Schedule tab: auto-posting is on with a Stop button, the next post and a queue of 591 posts"
+>
+
+Meta's API can't schedule Instagram posts. So a timer checks my review app every five minutes and posts whatever is due.
+
+</StoryStep>
+
+<StoryStep
+  title="It says so when it breaks"
+  image="/images/vks-autopost/imessage.jpg"
+  alt="iMessages from the poster on 22 October: a failure, the video posted, a failed Facebook retry and a successful one"
+  whole
+>
+
+When Facebook refused a 350 MB upload, I had the agent add chunked uploads and automatic retries of only the missing parts.
+
+</StoryStep>
 
 {/* deep-dive */}
 

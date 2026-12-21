@@ -1,0 +1,120 @@
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: center;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+// A closing line after the last step.
+.step + p {
+  margin-top: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+// Image side alternates down the page.
+.step:nth-of-type(even) {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+
+  .frame,
+  .media {
+    order: 1;
+  }
+}
+
+.media {
+  min-width: 0;
+
+  > * {
+    margin: 0;
+  }
+}
+
+// Outranks the case-study h3 rule.
+.step .text h3:first-child {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  cursor: zoom-in;
+
+  // Hairline image edge, so light screenshots keep their outline.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
+
+// .prose img adds its own margin and radius; the frame owns both here.
+.frame .image {
+  margin: 0;
+  border-radius: 0;
+}
+
+.image {
+  object-fit: cover;
+  object-position: top;
+}
+
+// Room for a phone screenshot to stay readable.
+.tall {
+  aspect-ratio: 5 / 4;
+}
+
+.whole {
+  aspect-ratio: auto;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+  }
+}
+
+.frame .phone {
+  position: absolute;
+  inset: 1.25rem 0;
+  width: auto;
+  height: calc(100% - 2.5rem);
+  margin: 0 auto;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 12px 32px -12px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 860px) {
+  .step,
+  .step:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .step:nth-of-type(even) .frame,
+  .step:nth-of-type(even) .media {
+    order: 0;
+  }
+
+  .tall {
+    aspect-ratio: 1;
+  }
+}

@@ -1,6 +1,6 @@
 ---
 title: "A gym website for readers over 60"
-summary: "A fitness centre whose members are mostly seniors had an agency website built like a startup landing page. I rebuilt it around the four questions a 65-year-old asks first: the phone number, the opening hours, the price and the way in."
+summary: "A fitness centre for mostly seniors had a website built like a startup landing page. I rebuilt it around the phone number, the opening hours, the price and the way in."
 date: "2026-10-20"
 role: "Design Engineer"
 outcome: "Phone, hours, prices and address answered on the first screen, 19 to 20 px body text, 48 px tap targets, and no hover menus, carousels or stock photos."
@@ -10,30 +10,58 @@ tags:
   - Senior UX
 coverImage: "/projects/viborg-motionscenter/cover.jpg"
 coverLoop: "/projects/viborg-motionscenter/cover-loop.mp4"
-gallery:
-  - src: "/images/viborg/vmc-wordpress-home.jpg"
-    alt: "The centre's old WordPress site: a stock theme with a photo of the building and a ten-item menu"
-  - src: "/images/viborg/vmc-wordpress-priser.jpg"
-    alt: "Before: the old WordPress price page, opening with 'De bedste kontingentpriser siden 1. januar 2000'"
-  - src: "/images/viborg/vmc-after-priser.jpg"
-    alt: "After: the rebuilt price page with monthly prices first"
-  - src: "/images/viborg/vmc-agency-home.jpg"
-    alt: "The agency version: headline over a photo of members, seven menu items and two equal buttons"
-galleryLayout: "landscape"
 links:
   Live site: "https://viborghallen.dk"
 featured: true
 comingSoon: false
 hidden: false
+story: true
 ---
 
 ## In short
 
 Most members are seniors, and on a phone neither old site showed the phone number or opening hours first.
 
-1. The menu went down to five plain links (Seniortræning, Priser, Åbningstider, Find vej, Kontakt), and a check script fails if "Træningstilbud" ever opens on hover.
-2. The agency's stand-in photos are gone, replaced by 22 verified photos of the centre, each logged with its source.
-3. It runs on a preview server with 188 redirects from the old URLs. No member has tested it yet, and I'd rather say so.
+<BeforeAfter
+  before="/images/viborg/vmc-agency-home-mobile.jpg"
+  after="/images/viborg/vmc-after-home-mobile.jpg"
+  beforeAlt="The agency version on a phone: white text over a busy photo and two buttons"
+  afterAlt="The rebuild on a phone: opening hours and directions at the top, then the phone number"
+  variant="mobile"
+/>
+
+<StoryStep
+  title="A boring menu, on purpose"
+  image="/images/viborg/vmc-after-home.jpg"
+  alt="The rebuilt home page: plain menu links and a green call button with the phone number"
+>
+
+Five plain links in the words people search for. A check script fails if "Træningstilbud" ever opens on hover.
+
+</StoryStep>
+
+<StoryStep
+  title="The price is a page"
+  image="/images/viborg/vmc-after-priser.jpg"
+  alt="The rebuilt price page with its own heading and breadcrumbs"
+>
+
+Prices, opening hours and directions used to be jump links on one long page. Now each is a real page, so the back button does what you expect.
+
+</StoryStep>
+
+<StoryStep
+  title="Big enough to read"
+  image="/images/viborg/vmc-after-aabningstider-mobile.jpg"
+  alt="The opening hours page on a phone in large, high-contrast text"
+  phone
+>
+
+Body text is 19 to 20 px and every tap target is at least 48 px. Nothing moves on its own.
+
+</StoryStep>
+
+It runs on a preview server with 188 redirects from the old URLs. No member has tested it yet, and I'd rather say so.
 
 {/* deep-dive */}
 

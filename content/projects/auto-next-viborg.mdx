@@ -1,6 +1,6 @@
 ---
 title: "A first website for a small garage"
-summary: "Auto Next Viborg is a small CarSpot workshop with no website. I built it one around the four things a driver with a warning light needs: the number, whether it is open, where it is, and whether the factory warranty holds."
+summary: "A small workshop in Viborg had no website. I built one around what a driver with a warning light needs: the number, the hours, the address and the warranty."
 date: "2026-10-28"
 role: "Design Engineer"
 outcome: "One-tap call on a phone's first screen, nothing sent to Google or Microsoft before a yes, and 38 of 38 launch checks passed."
@@ -9,32 +9,57 @@ tags:
   - Mobile First
   - Design Engineering
 coverImage: "/projects/auto-next-viborg/cover.jpg"
-gallery:
-  - src: "/images/auto-next-viborg/services.jpg"
-    alt: "The services grid: eight cards, each with a green icon in a dark circle like a dashboard light, a short title and one sentence"
-  - src: "/images/auto-next-viborg/find.jpg"
-    alt: "The find-us section: the address as a blue Danish street sign, the opening hours, the phone number as a number plate, and a dark map panel that loads Google Maps only on request, with the tyre-tread strip above the footer"
-  - src: "/images/auto-next-viborg/carspot.jpg"
-    alt: "A workshop strip with three roller-door bays, a red car raised on a lift and a silver car parked inside, above a green band explaining CarSpot: the factory warranty holds, 3 years on new parts and roadside help from 495 kr. a year"
-  - src: "/images/auto-next-viborg/consent.jpg"
-    alt: "The cookie banner: a traffic light beside the question 'Må vi kigge med i bakspejlet?' and two equal buttons, 'Ja, kør bare' and 'Nej tak'"
-  - src: "/images/auto-next-viborg/not-found.jpg"
-    alt: "The 404 page: a blue 404 road sign, the heading 'Forkert afkørsel' and the phone number as a number plate"
-galleryLayout: "landscape"
 links:
   Live site: "https://www.autonext.dk"
 featured: false
 comingSoon: false
 hidden: false
+story: true
 ---
 
 ## In short
 
-A local workshop with no website and two different phone numbers floating around online, until the owner picked 22 43 43 93.
+The workshop had two different phone numbers floating around online, until the owner picked 22 43 43 93.
 
-1. An AI agent wrote most of the code while I made the calls, starting with keeping the layout local workshops already share.
-2. The phone number is styled as a Danish number plate, 60 px tall on a 390 px phone, and one tap calls it.
-3. Live since 2 November 2026. The launch check I wrote for it is now a standard step for my next sites.
+<BeforeAfter
+  before="/images/auto-next-viborg/draft-home.jpg"
+  after="/images/auto-next-viborg/final-home.jpg"
+  beforeAlt="The AI agent's first draft: grey textured background, a condensed headline and a photo of tools"
+  afterAlt="The final site: a dark workshop photo, the phone number as a number plate, and a white card with address and hours"
+/>
+
+<StoryStep
+  title="The number is the button"
+  image="/images/auto-next-viborg/final-home-mobile.jpg"
+  alt="The site on a phone: the phone number as a full-width Danish number plate"
+  phone
+>
+
+The phone number is styled as a Danish number plate, 60 px tall on a 390 px phone. One tap calls it.
+
+</StoryStep>
+
+<StoryStep
+  title="Every car detail has a job"
+  image="/images/auto-next-viborg/find.jpg"
+  alt="The find-us section: the address as a blue street sign, the phone number as a number plate, and a map that loads on request"
+>
+
+The street sign is the address, and a tap opens the route. The number plate calls. Nothing is there only for decoration.
+
+</StoryStep>
+
+<StoryStep
+  title="Nothing leaves until you say yes"
+  image="/images/auto-next-viborg/consent.jpg"
+  alt="The cookie banner: a traffic light beside two equal buttons, 'Ja, kør bare' and 'Nej tak'"
+>
+
+On first load the site makes no requests to anyone but itself. Yes and no are the same size.
+
+</StoryStep>
+
+An AI agent wrote most of the code while I made the calls. It has been live since 2 November 2026, and the launch check I wrote for it is now a standard step for my next sites.
 
 {/* deep-dive */}
 
