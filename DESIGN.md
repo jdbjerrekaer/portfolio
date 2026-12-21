@@ -41,7 +41,7 @@ The code is the source of truth for exact values. Each row below names the file 
 | --- | --- | --- | --- |
 | Hero headline | `clamp(2.75rem, 5vw, 4rem)`, line-height 1; phones: column width / 10.2, so it keeps three lines | `-0.04em` | `components/HeroRedline` |
 | Page title (case study) | `clamp(2.75rem, 7vw, 6rem)` | `-0.05em` | `app/projects/[slug]/page.module.scss` |
-| Statement (about) | `clamp(2.5rem, 6.4vw, 5.5rem)` | `-0.05em` | `app/about/page.module.scss` |
+| Statement (about) | `clamp(2.5rem, 5vw, 4.25rem)` | `-0.05em` | `app/about/page.module.scss` |
 | Lead quote | `clamp(1.75rem, 4.2vw, 3.5rem)`, weight 500 | `-0.035em` | `components/Testimonials` |
 | Next-link title | `clamp(2rem, 5vw, 4rem)` | `-0.05em` | `app/projects/[slug]/page.module.scss` |
 | Section heading | `SectionHeader` h2 | global | `components/ui/SectionHeader` |
@@ -60,6 +60,7 @@ Tight tracking also shrinks word spaces; display text built from word spans adds
 - Facts and metadata are plain `dl` columns (label in tertiary text, value below), not grey boxes, tag pills or ruled rows.
 - Headings and titles use sentence case. Only proper names keep capitals (YADL, Adtraction Brands, Home Assistant, Live Activities).
 - Project cards show the title, focus tags and cover only. Descriptions, years and roles are hidden for now; case study pages show Focus and Outcome.
+- The about page puts work first: experience, what people say, how I work and skills, then life outside work. The statement, intro and portrait fit the first laptop screen.
 - Every long page ends somewhere: the case study closes with a "Next case study" link, the home and about pages with the availability block.
 
 ## Components
@@ -144,7 +145,7 @@ Never use `ease-in` for UI.
 ## Phones
 
 - Below 640px the header navigation becomes a floating bottom tab bar; the cookie button lifts above it.
-- Wide strips (3D prints) become horizontal snap scrollers with `scroll-padding-inline` matching the page gutter.
+- Wide strips (3D prints, the smaller karate clips) become horizontal snap scrollers with `scroll-padding-inline` matching the page gutter.
 - Facts drop to two columns, with long values (Outcome) spanning both.
 
 ## Evidence

@@ -5,7 +5,6 @@ import Image from "next/image";
 import { ImageModal, type GalleryImage } from "@/components/ui";
 import { Reveal, stagger } from "@/components/Reveal";
 import { resolveAssetSrc } from "@/lib/utils/paths";
-import { backgroundCards } from "./aboutData";
 import styles from "./page.module.scss";
 
 const galleryImages: GalleryImage[] = [
@@ -36,7 +35,7 @@ const galleryImages: GalleryImage[] = [
   },
 ];
 
-export function BackgroundCards() {
+export function PrintStrip() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const count = galleryImages.length;
   const step = (delta: number) =>
@@ -45,17 +44,6 @@ export function BackgroundCards() {
 
   return (
     <>
-      <Reveal className={styles.columns}>
-        {backgroundCards.map((card, index) => (
-          <div key={card.title} className={`${styles.column} reveal-item`} style={stagger(index)}>
-            <h3>{card.title}</h3>
-            <ul className={styles.plainList}>
-              {card.items.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </div>
-        ))}
-      </Reveal>
-
       <Reveal className={styles.prints}>
         <div className={`${styles.subhead} reveal-item`}>
           <h3>Things I have 3D printed</h3>

@@ -30,6 +30,25 @@ const clips = [
   },
 ];
 
+const [lead, ...rest] = clips;
+
+function Clip({ clip, index }: { clip: (typeof clips)[number]; index: number }) {
+  return (
+    <figure className={`${styles.karateClip} reveal-item`} style={stagger(index)}>
+      <video
+        className={styles.karateVideo}
+        src={resolveAssetSrc(clip.src)}
+        poster={resolveAssetSrc(clip.poster)}
+        controls
+        playsInline
+        preload="none"
+        aria-label={clip.caption}
+      />
+      <figcaption className={styles.karateCaption}>{clip.caption}</figcaption>
+    </figure>
+  );
+}
+
 export function KarateClips() {
   return (
     <Reveal id="karate" className={styles.karate}>
@@ -37,19 +56,10 @@ export function KarateClips() {
         <h3>Bareknuckle full-contact karate</h3>
       </div>
       <div className={styles.karateGrid}>
-        {clips.map((clip, index) => (
-          <figure key={clip.src} className={`${styles.karateClip} reveal-item`} style={stagger(index + 1)}>
-            <video
-              className={styles.karateVideo}
-              src={resolveAssetSrc(clip.src)}
-              poster={resolveAssetSrc(clip.poster)}
-              controls
-              playsInline
-              preload="none"
-            />
-            <figcaption className={styles.karateCaption}>{clip.caption}</figcaption>
-          </figure>
-        ))}
+        <Clip clip={lead} index={1} />
+        <div className={styles.karateMore}>
+          {rest.map((clip, index) => <Clip key={clip.src} clip={clip} index={index + 2} />)}
+        </div>
       </div>
     </Reveal>
   );
