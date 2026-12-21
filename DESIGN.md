@@ -39,7 +39,7 @@ The code is the source of truth for exact values. Each row below names the file 
 
 | Role | Size | Tracking | Where |
 | --- | --- | --- | --- |
-| Hero headline | `clamp(min(2.75rem, 12.5vw), 5vw, 4rem)`, line-height 1 | `-0.04em` | `components/HeroRedline` |
+| Hero headline | `clamp(2.75rem, 5vw, 4rem)`, line-height 1; phones: column width / 10.2, so it keeps three lines | `-0.04em` | `components/HeroRedline` |
 | Page title (case study) | `clamp(2.75rem, 7vw, 6rem)` | `-0.05em` | `app/projects/[slug]/page.module.scss` |
 | Statement (about) | `clamp(2.5rem, 6.4vw, 5.5rem)` | `-0.05em` | `app/about/page.module.scss` |
 | Lead quote | `clamp(1.75rem, 4.2vw, 3.5rem)`, weight 500 | `-0.035em` | `components/Testimonials` |
@@ -111,9 +111,9 @@ Never use `ease-in` for UI.
 | Status ping | Always | ring scale 1 to 2.6, fade | 2.4s loop | out-strong | Stopped | availability dot, current role |
 | Hero stage | Its visible photos have decoded (inline script, before the JS bundle) | opacity, translateY 32px, scale 0.97 | 900ms, delayed to follow the headline only on fast loads | out-strong | Appears without moving | `app/page.module.scss`, `components/PointerParallax` |
 | Hero props | Always, plus pointer | idle drift 7px, pointer parallax | 7s loop | ease-in-out | Static pose | `app/page.module.scss`, `components/PointerParallax` |
-| Hero stack | Page load, scroll away, slider | planes separate on `translateZ`; close again as the hero leaves | 1000ms in, 2.7s after load so the headline finishes first; scroll-linked out | out-strong / linear | Planes shown apart, no movement | `components/HeroStack` |
+| Hero stack | Page load, scroll away, slider | planes separate on `translateZ`; close again as the hero leaves | 1000ms in, 2.7s after load so the headline finishes first; scroll-linked out | out-strong / linear | Planes shown apart, no movement. Phones: controls sit flat below the stack at 44px targets | `components/HeroStack` |
 | Hero glitch | Once, 1.55s after load; a shorter one without "AI" when "developers" is hovered | the word breaks into code characters, reads "AI", then resolves; "+ AI" rises in beside it | 1150ms | 55ms steps | No glitch; "+ AI" is there from the start | `components/HeroRedline` |
-| Hero fix demo | Once, when the hero stack has opened; any input cancels it | a named Figma cursor moves to Apply in the YADL card and presses it; the card then shows Applied and Undo | 1600ms | in-out-strong | Does not play; the issue waits for the visitor | `components/HeroStack` |
+| Hero fix demo | Once, when the hero stack has opened and the Apply button is on screen; any input cancels it | a named Figma cursor moves to Apply in the YADL card and presses it; the card then shows Applied and Undo | 1600ms | in-out-strong | Does not play; the issue waits for the visitor | `components/HeroStack` |
 | Hero Apply press | Apply or Undo in the hero | button springs (scale 0.86 to 1.08), value glides on a spring; Apply also throws eight dots and dips each plane in turn, 130ms apart | 520 to 720ms | spring / out-strong | Instant state change | `components/HeroStack` |
 | Tab bar (phones) | Load, route change | bar rises in; indicator slides | 500ms / 420ms | out-strong / in-out-strong | Opacity only | `components/SiteHeader` |
 | Cookie card | First visit after 1.4s, or Cookie settings in the footer | card rises 16px from scale 0.96 and blur 4px; cookie wobbles once; hover leans or shrinks it; accept takes two bites and drops crumbs before the card leaves | 520ms in, 220ms per bite, 300ms out | out-strong | Fade only, bites shown without motion | `components/CookieBanner` |

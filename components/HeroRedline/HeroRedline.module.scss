@@ -38,7 +38,7 @@ $redline: #f24822;
 
 .title {
   margin: 0;
-  font-size: clamp(min(2.75rem, 12.5vw), 5vw, 4rem);
+  font-size: clamp(2.75rem, 5vw, 4rem);
   text-wrap: balance;
   font-weight: 600;
   line-height: 1;
@@ -162,7 +162,7 @@ $redline: #f24822;
 
 .guideTop {
   top: 0.12em;
-  font-size: clamp(min(2.75rem, 12.5vw), 5vw, 4rem);
+  font-size: clamp(2.75rem, 5vw, 4rem);
 }
 
 .guideBase {
@@ -264,6 +264,18 @@ $redline: #f24822;
 @media (max-width: 768px) {
   .inner {
     width: min(100% - 2 * var(--space-md), var(--max-width));
+  }
+}
+
+// Phones keep the desktop's three lines: the longest one, "actually want to build.", spans the column.
+@media (max-width: 640px) {
+  .hero {
+    padding-top: calc(52px + 2rem);
+  }
+
+  .title,
+  .guideTop {
+    font-size: calc((100vw - 2 * var(--space-md)) / 10.2);
   }
 }
 

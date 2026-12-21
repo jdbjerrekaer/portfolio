@@ -33,7 +33,8 @@ export function HeroStack() {
   const [undo, setUndo] = useState<number | null>(null); // the raw value Apply replaced
   const [glide, setGlide] = useState<number | null>(null); // what is drawn while the value travels
   const [cursor, setCursor] = useState(false);
-  const button = useRef<HTMLButtonElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const watch = useRef<IntersectionObserver>(undefined);
   const travel = useRef<{ stop: () => void }>(undefined);
   const timers = useRef<number[]>([]);
   const touched = useRef(false);
@@ -48,9 +49,11 @@ export function HeroStack() {
     setRadius(to);
     travel.current?.stop();
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    button.current?.animate(
-      { transform: ["scale(1)", "scale(0.86)", "scale(1.08)", "scale(0.98)", "scale(1)"], offset: [0, 0.22, 0.55, 0.78, 1] },
-      { duration: 520, easing: "ease-out" },
+    stage.current?.querySelectorAll("[data-press]").forEach((button) =>
+      button.animate(
+        { transform: ["scale(1)", "scale(0.86)", "scale(1.08)", "scale(0.98)", "scale(1)"], offset: [0, 0.22, 0.55, 0.78, 1] },
+        { duration: 520, easing: "ease-out" },
+      ),
     );
     setGlide(from);
     travel.current = animate(from, to, { type: "spring", duration: 0.6, bounce: 0.25, onUpdate: setGlide, onComplete: () => setGlide(null) });
@@ -60,6 +63,7 @@ export function HeroStack() {
   useEffect(
     () => () => {
       timers.current.forEach(clearTimeout);
+      watch.current?.disconnect();
       travel.current?.stop();
     },
     [],
@@ -67,6 +71,7 @@ export function HeroStack() {
 
   // Runs when the planes have opened, which is after the headline: one thing moves at a time.
   const playDemo = () => {
+    watch.current?.disconnect();
     if (touched.current) return;
     setCursor(true);
     timers.current = [
@@ -74,6 +79,15 @@ export function HeroStack() {
       window.setTimeout(() => apply(OFF_TOKEN), 1280),
       window.setTimeout(() => setCursor(false), 2400),
     ];
+  };
+
+  // On a short screen the card can be below the fold or under the tab bar; the demo waits for it.
+  const playWhenSeen = () => {
+    watch.current = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && playDemo(), {
+      threshold: 0.8,
+      rootMargin: "0px 0px -80px 0px",
+    });
+    stage.current?.querySelectorAll("[data-press]").forEach((button) => watch.current?.observe(button));
   };
 
   const stopDemo = () => {
@@ -88,8 +102,64 @@ export function HeroStack() {
     setRadius(px);
   };
 
+  // Drawn twice: on the tilted Design plane, and flat below the stack on phones. CSS shows one.
+  const controls = (
+    <>
+      <input
+        className={styles.slider}
+        type="range"
+        min={0}
+        max={MAX}
+        step={glide === null ? 1 : "any"}
+        value={drawn}
+        aria-label="Corner radius"
+        aria-valuetext={`${radius} pixels, ${token ? token.name : "not a token"}`}
+        onChange={(e) => change(Number(e.target.value))}
+      />
+
+      <div className={styles.issue}>
+        <div className={styles.issueHead}>
+          <SquareRoundCorner size={16} aria-hidden="true" />
+          Border Radius <b>{Math.round(drawn)}px</b>
+          <span className={styles.yadl}>
+            <img src={withBasePath("/demos/yadl/yadl-icon.png")} alt="" width={16} height={16} />
+            YADL
+          </span>
+        </div>
+        <div className={styles.issueFix}>
+          <span key={token ? "ok" : "raw"}>
+            {token ? <Check size={16} aria-hidden="true" /> : <Lightbulb size={16} aria-hidden="true" />}
+            {token ? `${undo === null ? "Uses" : "Applied"} ${token.name}` : `Use ${suggestion.name}`}
+          </span>
+          {/* One button for both, so keyboard focus survives the swap. */}
+          {(!token || undo !== null) && (
+            <button type="button" data-press data-undo={token ? "" : undefined} onClick={() => (undo === null ? apply(radius) : press(radius, undo, null))}>
+              <span key={token ? "undo" : "apply"} className={styles.action}>
+                {token ? "Undo" : "Apply"}
+                {token ? <Undo2 size={14} aria-hidden="true" /> : <Sparkles size={14} aria-hidden="true" />}
+              </span>
+              {undo !== null && (
+                <span className={styles.sparks} aria-hidden="true">
+                  {SPARKS.map((color, i) => (
+                    <i key={i} style={{ "--a": `${i * 45 + 20}deg`, "--d": `${i % 2 ? 50 : 76}px`, background: color } as CSSProperties} />
+                  ))}
+                </span>
+              )}
+            </button>
+          )}
+        </div>
+        {cursor && (
+          <span className={styles.cursor} aria-hidden="true">
+            <MousePointer2 size={24} />
+            <span>Jonatan</span>
+          </span>
+        )}
+      </div>
+    </>
+  );
+
   return (
-    <div className={styles.stage} data-canvas-ignore data-ok={token ? "" : undefined} data-applied={undo !== null ? "" : undefined} onPointerDown={stopDemo} onKeyDown={stopDemo}>
+    <div ref={stage} className={styles.stage} data-canvas-ignore data-ok={token ? "" : undefined} data-applied={undo !== null ? "" : undefined} onPointerDown={stopDemo} onKeyDown={stopDemo}>
       <div className={styles.stack} role="group" aria-label="One card as design, tokens and code">
         <div className={`${styles.plane} ${styles.code}`} style={{ "--level": 0 } as CSSProperties}>
           <span className={styles.label}>Code</span>
@@ -117,7 +187,7 @@ export function HeroStack() {
           </ul>
         </div>
 
-        <div className={`${styles.plane} ${styles.design}`} style={{ "--level": 2 } as CSSProperties} onAnimationEnd={(e) => e.animationName.includes("spread-in") && playDemo()}>
+        <div className={`${styles.plane} ${styles.design}`} style={{ "--level": 2 } as CSSProperties} onAnimationEnd={(e) => e.animationName.includes("spread-in") && playWhenSeen()}>
           <span className={styles.label}>Design</span>
           <div className={styles.selected}>
             <div className={styles.card} style={{ borderRadius: drawn }}>
@@ -126,58 +196,10 @@ export function HeroStack() {
             <i /><i /><i /><i />
           </div>
 
-          <input
-            className={styles.slider}
-            type="range"
-            min={0}
-            max={MAX}
-            step={glide === null ? 1 : "any"}
-            value={drawn}
-            aria-label="Corner radius"
-            aria-valuetext={`${radius} pixels, ${token ? token.name : "not a token"}`}
-            onChange={(e) => change(Number(e.target.value))}
-          />
-
-          <div className={styles.issue}>
-            <div className={styles.issueHead}>
-              <SquareRoundCorner size={16} aria-hidden="true" />
-              Border Radius <b>{Math.round(drawn)}px</b>
-              <span className={styles.yadl}>
-                <img src={withBasePath("/demos/yadl/yadl-icon.png")} alt="" width={16} height={16} />
-                YADL
-              </span>
-            </div>
-            <div className={styles.issueFix}>
-              <span key={token ? "ok" : "raw"}>
-                {token ? <Check size={16} aria-hidden="true" /> : <Lightbulb size={16} aria-hidden="true" />}
-                {token ? `${undo === null ? "Uses" : "Applied"} ${token.name}` : `Use ${suggestion.name}`}
-              </span>
-              {/* One button for both, so keyboard focus survives the swap. */}
-              {(!token || undo !== null) && (
-                <button ref={button} type="button" data-undo={token ? "" : undefined} onClick={() => (undo === null ? apply(radius) : press(radius, undo, null))}>
-                  <span key={token ? "undo" : "apply"} className={styles.action}>
-                    {token ? "Undo" : "Apply"}
-                    {token ? <Undo2 size={14} aria-hidden="true" /> : <Sparkles size={14} aria-hidden="true" />}
-                  </span>
-                  {undo !== null && (
-                    <span className={styles.sparks} aria-hidden="true">
-                      {SPARKS.map((color, i) => (
-                        <i key={i} style={{ "--a": `${i * 45 + 20}deg`, "--d": `${i % 2 ? 50 : 76}px`, background: color } as CSSProperties} />
-                      ))}
-                    </span>
-                  )}
-                </button>
-              )}
-            </div>
-            {cursor && (
-              <span className={styles.cursor} aria-hidden="true">
-                <MousePointer2 size={24} />
-                <span>Jonatan</span>
-              </span>
-            )}
-          </div>
+          <div className={styles.controls}>{controls}</div>
         </div>
       </div>
+      <div className={styles.dock}>{controls}</div>
       <p className={styles.caption}>Pick a radius. <Link href="/projects/yadl/">YADL</Link>, my Figma plugin, checks it.</p>
     </div>
   );
