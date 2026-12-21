@@ -67,7 +67,7 @@ export function LogoGrid({
             <div className={styles.logoItem}>
               <Image
                 src={logo.src}
-                alt={logo.alt}
+                alt={logo.name}
                 width={140}
                 height={70}
                 className={styles.logoImage}

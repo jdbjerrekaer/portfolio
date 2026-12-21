@@ -1,242 +1,71 @@
+import { resolveAssetSrc } from "@/lib/utils/paths";
+
+export const sectors = [
+  "Energy",
+  "Telecom",
+  "Charities",
+  "Media",
+  "Health and lifestyle",
+  "Unions and services",
+  "Local businesses and clubs",
+] as const;
+
 export interface ClientLogo {
   name: string;
   src: string;
-  alt: string;
+  /** Size of the trimmed file; the wall uses the shape to give every logo the same visual weight. */
+  width: number;
+  height: number;
+  /** Without one, the logo only counts towards "All". */
+  sector?: (typeof sectors)[number];
   url?: string;
-  invert?: boolean; // For dark mode exceptions
 }
 
-import { resolveAssetSrc } from "@/lib/utils/paths";
-
 export const clientLogos: ClientLogo[] = [
-  {
-    name: "Fortum",
-    src: resolveAssetSrc("/brand_logos/brand-029.png"),
-    alt: "Fortum logo",
-  },
-  {
-    name: "Viborg Motionscenter",
-    src: resolveAssetSrc("/brand_logos/viborg-motionscenter.png"),
-    alt: "Viborg Motionscenter logo",
-  },
-  {
-    name: "Viborg Karate Skole",
-    src: resolveAssetSrc("/brand_logos/viborg-karate-skole.png"),
-    alt: "Viborg Karate Skole logo",
-  },
-  {
-    name: "Billigskadedyr Prof",
-    src: resolveAssetSrc("/brand_logos/billigskadedyr.png"),
-    alt: "Billigskadedyr Prof logo",
-  },
-  {
-    name: "Auto Next Viborg",
-    src: resolveAssetSrc("/brand_logos/auto-next-viborg.png"),
-    alt: "Auto Next Viborg logo",
-  },
-  {
-    name: "Brand 1",
-    src: resolveAssetSrc("/brand_logos/brand-01.png"),
-    alt: "Brand 1 logo",
-  },
-  {
-    name: "Brand 2",
-    src: resolveAssetSrc("/brand_logos/brand-02.png"),
-    alt: "Brand 2 logo",
-  },
-  {
-    name: "Brand 3",
-    src: resolveAssetSrc("/brand_logos/brand-03.png"),
-    alt: "Brand 3 logo",
-  },
-  {
-    name: "Brand 4",
-    src: resolveAssetSrc("/brand_logos/brand-04.png"),
-    alt: "Brand 4 logo",
-  },
-  {
-    name: "Brand 5",
-    src: resolveAssetSrc("/brand_logos/brand-05.png"),
-    alt: "Brand 5 logo",
-  },
-  {
-    name: "Brand 6",
-    src: resolveAssetSrc("/brand_logos/brand-06.png"),
-    alt: "Brand 6 logo",
-  },
-  {
-    name: "Brand 7",
-    src: resolveAssetSrc("/brand_logos/brand-07.png"),
-    alt: "Brand 7 logo",
-  },
-  {
-    name: "Brand 8",
-    src: resolveAssetSrc("/brand_logos/brand-08.png"),
-    alt: "Brand 8 logo",
-  },
-  {
-    name: "Brand 9",
-    src: resolveAssetSrc("/brand_logos/brand-09.png"),
-    alt: "Brand 9 logo",
-  },
-  {
-    name: "Brand 10",
-    src: resolveAssetSrc("/brand_logos/brand-010.png"),
-    alt: "Brand 10 logo",
-  },
-  {
-    name: "Brand 11",
-    src: resolveAssetSrc("/brand_logos/brand-011.png"),
-    alt: "Brand 11 logo",
-  },
-  {
-    name: "Brand 12",
-    src: resolveAssetSrc("/brand_logos/brand-012.png"),
-    alt: "Brand 12 logo",
-  },
-  {
-    name: "Brand 13",
-    src: resolveAssetSrc("/brand_logos/brand-013.png"),
-    alt: "Brand 13 logo",
-  },
-  {
-    name: "Brand 14",
-    src: resolveAssetSrc("/brand_logos/brand-014.png"),
-    alt: "Brand 14 logo",
-  },
-  {
-    name: "Brand 15",
-    src: resolveAssetSrc("/brand_logos/brand-015.png"),
-    alt: "Brand 15 logo",
-  },
-  {
-    name: "Brand 16",
-    src: resolveAssetSrc("/brand_logos/brand-016.png"),
-    alt: "Brand 16 logo",
-  },
-  {
-    name: "Brand 17",
-    src: resolveAssetSrc("/brand_logos/brand-017.png"),
-    alt: "Brand 17 logo",
-  },
-  {
-    name: "Brand 18",
-    src: resolveAssetSrc("/brand_logos/brand-018.png"),
-    alt: "Brand 18 logo",
-  },
-  {
-    name: "Brand 19",
-    src: resolveAssetSrc("/brand_logos/brand-019.png"),
-    alt: "Brand 19 logo",
-  },
-  {
-    name: "Brand 20",
-    src: resolveAssetSrc("/brand_logos/brand-020.png"),
-    alt: "Brand 20 logo",
-  },
-  {
-    name: "Brand 21",
-    src: resolveAssetSrc("/brand_logos/brand-021.png"),
-    alt: "Brand 21 logo",
-  },
-  {
-    name: "Brand 22",
-    src: resolveAssetSrc("/brand_logos/brand-022.png"),
-    alt: "Brand 22 logo",
-  },
-  {
-    name: "Brand 23",
-    src: resolveAssetSrc("/brand_logos/brand-023.png"),
-    alt: "Brand 23 logo",
-  },
-  {
-    name: "Brand 24",
-    src: resolveAssetSrc("/brand_logos/brand-024.png"),
-    alt: "Brand 24 logo",
-  },
-  {
-    name: "Brand 25",
-    src: resolveAssetSrc("/brand_logos/brand-025.png"),
-    alt: "Brand 25 logo",
-  },
-  {
-    name: "Brand 26",
-    src: resolveAssetSrc("/brand_logos/brand-026.png"),
-    alt: "Brand 26 logo",
-  },
-  {
-    name: "Seiska",
-    src: resolveAssetSrc("/brand_logos/brand-027.png"),
-    alt: "Seiska logo",
-  },
-  {
-    name: "Femina",
-    src: resolveAssetSrc("/brand_logos/brand-028.png"),
-    alt: "Femina logo",
-  },
-  {
-    name: "Elisa",
-    src: resolveAssetSrc("/brand_logos/brand-030.png"),
-    alt: "Elisa logo",
-  },
-  {
-    name: "Sisi Copenhagen",
-    src: resolveAssetSrc("/brand_logos/brand-031.png"),
-    alt: "Sisi Copenhagen logo",
-  },
-  {
-    name: "VitaePro",
-    src: resolveAssetSrc("/brand_logos/brand-032.png"),
-    alt: "VitaePro logo",
-  },
-  {
-    name: "SEF Energi",
-    src: resolveAssetSrc("/brand_logos/brand-033.png"),
-    alt: "SEF Energi logo",
-  },
-  {
-    name: "Vesterålens",
-    src: resolveAssetSrc("/brand_logos/brand-034.png"),
-    alt: "Vesterålens logo",
-  },
-  {
-    name: "idenyt",
-    src: resolveAssetSrc("/brand_logos/brand-035.png"),
-    alt: "idenyt logo",
-  },
-  {
-    name: "eesy",
-    src: resolveAssetSrc("/brand_logos/brand-036.png"),
-    alt: "eesy logo",
-  },
-  {
-    name: "Grøn El-Forsyning",
-    src: resolveAssetSrc("/brand_logos/brand-037.png"),
-    alt: "Grøn El-Forsyning logo",
-  },
-  {
-    name: "Comforth Scandinavia",
-    src: resolveAssetSrc("/brand_logos/brand-038.png"),
-    alt: "Comforth Scandinavia logo",
-  },
-  {
-    name: "Moi",
-    src: resolveAssetSrc("/brand_logos/brand-039.png"),
-    alt: "Moi logo",
-  },
-  {
-    name: "Dansk Strøm",
-    src: resolveAssetSrc("/brand_logos/brand-040.png"),
-    alt: "Dansk Strøm logo",
-  },
-  {
-    name: "Adentium",
-    src: resolveAssetSrc("/brand_logos/brand-041.png"),
-    alt: "Adentium logo",
-  },
-  {
-    name: "Apopro",
-    src: resolveAssetSrc("/brand_logos/brand-042.png"),
-    alt: "Apopro logo",
-  },
+  { name: "Fortum", src: resolveAssetSrc("/brand_logos/brand-029.png"), width: 686, height: 253, sector: "Energy" },
+  { name: "E.ON", src: resolveAssetSrc("/brand_logos/brand-05.png"), width: 300, height: 89, sector: "Energy" },
+  { name: "Andel Energi", src: resolveAssetSrc("/brand_logos/brand-02.png"), width: 300, height: 55, sector: "Energy" },
+  { name: "Modstrøm", src: resolveAssetSrc("/brand_logos/brand-020.png"), width: 300, height: 46, sector: "Energy" },
+  { name: "Energi+", src: resolveAssetSrc("/brand_logos/brand-014.png"), width: 300, height: 72, sector: "Energy" },
+  { name: "Ishavskraft", src: resolveAssetSrc("/brand_logos/brand-015.png"), width: 296, height: 51, sector: "Energy" },
+  { name: "SEF Energi", src: resolveAssetSrc("/brand_logos/brand-033.png"), width: 300, height: 91, sector: "Energy" },
+  { name: "Lokal-Energi", src: resolveAssetSrc("/brand_logos/brand-019.png"), width: 188, height: 96, sector: "Energy" },
+  { name: "Grøn El-Forsyning", src: resolveAssetSrc("/brand_logos/brand-037.png"), width: 297, height: 100, sector: "Energy" },
+  { name: "Dansk Strøm", src: resolveAssetSrc("/brand_logos/brand-040.png"), width: 900, height: 188, sector: "Energy" },
+  { name: "Telia", src: resolveAssetSrc("/brand_logos/brand-013.png"), width: 255, height: 100, sector: "Telecom" },
+  { name: "Telmore", src: resolveAssetSrc("/brand_logos/brand-026.png"), width: 298, height: 33, sector: "Telecom" },
+  { name: "DNA", src: resolveAssetSrc("/brand_logos/brand-010.png"), width: 102, height: 100, sector: "Telecom" },
+  { name: "Elisa", src: resolveAssetSrc("/brand_logos/brand-030.png"), width: 160, height: 62, sector: "Telecom" },
+  { name: "OneCall", src: resolveAssetSrc("/brand_logos/brand-021.png"), width: 300, height: 87, sector: "Telecom" },
+  { name: "Talkmore", src: resolveAssetSrc("/brand_logos/brand-025.png"), width: 300, height: 57, sector: "Telecom" },
+  { name: "Moi", src: resolveAssetSrc("/brand_logos/brand-039.png"), width: 319, height: 119, sector: "Telecom" },
+  { name: "eesy", src: resolveAssetSrc("/brand_logos/brand-036.png"), width: 300, height: 100, sector: "Telecom" },
+  { name: "UNICEF", src: resolveAssetSrc("/brand_logos/brand-06.png"), width: 186, height: 100, sector: "Charities" },
+  { name: "Amnesty International", src: resolveAssetSrc("/brand_logos/brand-01.png"), width: 238, height: 100, sector: "Charities" },
+  { name: "Red Barnet", src: resolveAssetSrc("/brand_logos/brand-024.png"), width: 280, height: 82, sector: "Charities" },
+  { name: "Plan Børnefonden", src: resolveAssetSrc("/brand_logos/brand-023.png"), width: 1182, height: 449, sector: "Charities" },
+  { name: "Hjerteforeningen", src: resolveAssetSrc("/brand_logos/brand-09.png"), width: 300, height: 76, sector: "Charities" },
+  { name: "Lungeforeningen", src: resolveAssetSrc("/brand_logos/brand-07.png"), width: 300, height: 61, sector: "Charities" },
+  { name: "Jyllands-Posten", src: resolveAssetSrc("/brand_logos/brand-016.png"), width: 300, height: 37, sector: "Media" },
+  { name: "Ekstra Bladet", src: resolveAssetSrc("/brand_logos/brand-08.png"), width: 88, height: 76, sector: "Media" },
+  { name: "Idényt", src: resolveAssetSrc("/brand_logos/brand-035.png"), width: 272, height: 100, sector: "Media" },
+  { name: "Femina", src: resolveAssetSrc("/brand_logos/brand-028.png"), width: 180, height: 180, sector: "Media" },
+  { name: "Seiska", src: resolveAssetSrc("/brand_logos/brand-027.png"), width: 360, height: 360, sector: "Media" },
+  { name: "Apopro", src: resolveAssetSrc("/brand_logos/brand-042.png"), width: 900, height: 211, sector: "Health and lifestyle" },
+  { name: "VitaePro", src: resolveAssetSrc("/brand_logos/brand-032.png"), width: 300, height: 92, sector: "Health and lifestyle" },
+  { name: "Oslo Skin Lab", src: resolveAssetSrc("/brand_logos/brand-022.png"), width: 106, height: 100, sector: "Health and lifestyle" },
+  { name: "Sisi Copenhagen", src: resolveAssetSrc("/brand_logos/brand-031.png"), width: 171, height: 80, sector: "Health and lifestyle" },
+  { name: "Vesterålen's", src: resolveAssetSrc("/brand_logos/brand-034.png"), width: 710, height: 140, sector: "Health and lifestyle" },
+  { name: "Comforth Scandinavia", src: resolveAssetSrc("/brand_logos/brand-038.png"), width: 900, height: 239, sector: "Health and lifestyle" },
+  { name: "Djøf", src: resolveAssetSrc("/brand_logos/brand-012.png"), width: 179, height: 100, sector: "Unions and services" },
+  { name: "DM", src: resolveAssetSrc("/brand_logos/brand-04.png"), width: 52, height: 100, sector: "Unions and services" },
+  { name: "Det Faglige Hus", src: resolveAssetSrc("/brand_logos/brand-03.png"), width: 300, height: 61, sector: "Unions and services" },
+  { name: "TjenesteTorget", src: resolveAssetSrc("/brand_logos/brand-011.png"), width: 300, height: 53, sector: "Unions and services" },
+  { name: "Auto Next Viborg", src: resolveAssetSrc("/brand_logos/auto-next-viborg.png"), width: 482, height: 73, sector: "Local businesses and clubs" },
+  { name: "Billigskadedyr Prof", src: resolveAssetSrc("/brand_logos/billigskadedyr.png"), width: 727, height: 114, sector: "Local businesses and clubs" },
+  { name: "Viborg Karate Skole", src: resolveAssetSrc("/brand_logos/viborg-karate-skole.png"), width: 141, height: 119, sector: "Local businesses and clubs" },
+  { name: "Viborg Motionscenter", src: resolveAssetSrc("/brand_logos/viborg-motionscenter.png"), width: 150, height: 131, sector: "Local businesses and clubs" },
+  { name: "Adtraction", src: resolveAssetSrc("/brand_logos/brand-017.png"), width: 300, height: 72 },
+  { name: "Adservice", src: resolveAssetSrc("/brand_logos/brand-018.png"), width: 299, height: 70 },
+  { name: "Adentium", src: resolveAssetSrc("/brand_logos/brand-041.png"), width: 280, height: 166 },
 ];

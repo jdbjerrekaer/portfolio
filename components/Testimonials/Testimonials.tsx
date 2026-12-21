@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Section, SectionHeader } from "@/components/ui";
-import { Reveal, stagger } from "@/components/Reveal";
+import { PickList } from "@/components/PickList";
+import { Section } from "@/components/ui";
 import styles from "./Testimonials.module.scss";
 
 interface Testimonial {
@@ -98,28 +98,14 @@ export function Testimonials() {
 
   return (
     <Section variant="subtle" className={styles.testimonials}>
-      <Reveal className={styles.layout}>
-        <div>
-          <SectionHeader title="What people say" className={styles.header} />
-          <ul className={`${styles.people} reveal-item`}>
-            {testimonials.map((testimonial, index) => (
-              <li key={testimonial.author}>
-                <button
-                  type="button"
-                  className={styles.person}
-                  aria-pressed={index === active}
-                  data-name={testimonial.author}
-                  onClick={() => setActive(index)}
-                >
-                  {testimonial.author}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-
+      <PickList
+        title="What people say"
+        options={testimonials.map((testimonial) => testimonial.author)}
+        active={active}
+        onPick={setActive}
+      >
         {/* Every quote shares one grid cell, so the longest sets the height and nothing below moves. */}
-        <div className={`${styles.stage} reveal-item`} style={stagger(1)} aria-live="polite">
+        <div className={styles.stage} aria-live="polite">
           {testimonials.map((testimonial, index) => (
             <figure key={testimonial.author} className={styles.quote} data-active={index === active}>
               <blockquote className={styles.quoteText}>
@@ -134,7 +120,7 @@ export function Testimonials() {
             </figure>
           ))}
         </div>
-      </Reveal>
+      </PickList>
     </Section>
   );
 }

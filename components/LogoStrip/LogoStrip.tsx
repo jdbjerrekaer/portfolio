@@ -296,7 +296,7 @@ export function LogoStrip({ logos, title, className }: LogoStripProps) {
               <div className={styles.logoItem} key={`${logo.name}-${index}`}>
                 <Image
                   src={logo.src}
-                  alt={logo.alt}
+                  alt={logo.name}
                   width={120}
                   height={60}
                   className={styles.logoImage}

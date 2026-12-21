@@ -4,11 +4,10 @@ import Link from "next/link";
 import { getAllProjects, hasCaseStudy, type Project } from "@/lib/content/projects";
 import { getFeaturedProjectsList } from "@/lib/content/featuredProjects";
 import { DesignCarousel } from "@/components/DesignCarousel";
-import { LogoMarquee } from "@/components/LogoMarquee";
+import { LogoWall } from "@/components/LogoWall";
 import { FeaturedCards } from "@/components/FeaturedWork";
 import { Reveal, stagger } from "@/components/Reveal";
 import { designCarouselItems } from "@/lib/content/designCarouselItems";
-import { clientLogos } from "@/lib/content/clientLogos";
 import { Section } from "@/components/ui";
 import { resolveAssetSrc } from "@/lib/utils/paths";
 import styles from "./page.module.scss";
@@ -103,10 +102,7 @@ export default async function ProjectsPage() {
         <DesignCarousel items={designCarouselItems} />
       </section>
 
-      <LogoMarquee
-        logos={clientLogos}
-        title="Clients and collaborators"
-      />
+      <LogoWall title="Clients and collaborators" />
     </div>
   );
 }

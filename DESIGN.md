@@ -74,7 +74,8 @@ Tight tracking also shrinks word spaces; display text built from word spans adds
 - `FeaturedWork`: three upright cards on the home page; `FeaturedCards` is the same list for the projects page. Each cover is a silent 4:5 loop of the real product (`coverLoop` in the project frontmatter, poster is the `.jpg` beside it) that rests on its poster until played. A whole card must fit a laptop screen.
 - `StoryStep` (with `story: true` in the project frontmatter): a case-study intro where every image sits beside the point it proves, sides alternating. Every visible case study uses it. No cover or gallery comes before the text. `phone` shows a phone screenshot whole, `whole` keeps a diagram, GIF or crop in its own proportions, and `media` takes a live demo instead of an image. At most one closing line follows the last step.
 - `WritingSection`: guides in two columns that fit one laptop screen. Each row is a logo or character tile, the title and one short line; the group heading carries the language.
-- `LogoMarquee`: two linear rows of client logos, replacing the static logo grid.
+- `LogoWall`: every client logo in its own colours, still, on the page background with no tiles. Logos are sized by equal area. Picking an industry fades the others back.
+- `PickList`: heading and a list of choices on the left, what they control on the right; on phones the choices become one row to swipe. Used by What people say and the logo wall.
 - `CookieBanner`: own consent card (no third-party script). Writes the same `silktideCookieChoice_*` keys Clarity reads; `CookieSettingsButton` in the footer reopens it.
 - `AnimatedLink`: client wrapper for `AnimateIcon asChild` around `next/link`. Use it in server components; wrapping `next/link` directly breaks the static build.
 - `Card`, `Badge`, `ProjectCard` and `LogoGrid` remain in the codebase but no page uses them. Do not bring them back for new screens.
@@ -92,7 +93,7 @@ Motion follows Emil Kowalski's approach: it confirms an action, explains a chang
 | `--ease-out-strong` | `cubic-bezier(0.23, 1, 0.32, 1)` | Entrances, hover responses, press |
 | `--ease-in-out-strong` | `cubic-bezier(0.77, 0, 0.175, 1)` | Things moving across the screen (tab indicator) |
 | `ease` | browser default | Color, background and opacity-only changes |
-| `linear` | | Constant motion only (marquee) |
+| `linear` | | Constant motion only |
 
 Never use `ease-in` for UI.
 
@@ -110,7 +111,7 @@ Never use `ease-in` for UI.
 | Cover loop | Hover or focus on its card; on touch, 75% of the cover in view | silent 6 to 11s product video | loop | n/a | Poster only | `components/FeaturedWork` |
 | Press | `:active` | scale 0.97 to 0.99 (whole control), 0.92 to 0.94 (arrow circles, tab icons) | 160ms | out-strong | Kept | buttons, prints, rows, tab bar |
 | Label swap | State change (Copy to Copied) | opacity, blur 4px, translateY 6px in one grid cell | 200 to 250ms | ease / out-strong | Cross-fade only, no blur or move | `components/AvailabilityCTA` |
-| Marquee | Always | translateX, hover slows to 0.15x | row length x 3.2s | linear | Static rows, no mask | `components/LogoMarquee` |
+| Logo wall | Industry picked | the other logos fade to 12% | 300ms | ease | Same fade | `components/LogoWall` |
 | Status ping | Always | ring scale 1 to 2.6, fade | 2.4s loop | out-strong | Stopped | availability dot, current role |
 | Hero stage | Its visible photos have decoded (inline script, before the JS bundle) | opacity, translateY 32px, scale 0.97 | 900ms, delayed to follow the headline only on fast loads | out-strong | Appears without moving | `app/page.module.scss`, `components/PointerParallax` |
 | Hero props | Always, plus pointer | idle drift 7px, pointer parallax | 7s loop | ease-in-out | Static pose | `app/page.module.scss`, `components/PointerParallax` |
@@ -127,7 +128,7 @@ Never use `ease-in` for UI.
 - Anything triggered from the keyboard, or anything a visitor repeats many times in a row.
 - Layout properties (`width`, `height`, `margin`, `top`). Animate `transform`, `opacity`, `filter`, `clip-path` and `background-size` only.
 - Rows, cards or buttons moving on hover. The decoration inside them (wash, arrow, image) responds; the thing itself stays put.
-- New constant motion. The marquee, status ping and hero props are the only loops on the site.
+- New constant motion. The status ping and hero props are the only loops on the site.
 - Above-the-fold content on scroll reveal. The hero animates on load instead.
 - Hover effects without `@media (hover: hover) and (pointer: fine)`; touch screens get the press state only.
 - Blur over 8px, or blur on large moving areas.
@@ -135,7 +136,7 @@ Never use `ease-in` for UI.
 ### Loading
 
 - Never animate an image in before it has decoded; a slow connection otherwise paints it in top to bottom. The hero stage waits for `img.decode()`, run from an inline script so it does not wait for hydration.
-- Above-the-fold photos are WebP with `srcset`; the hero photo gets `fetchPriority="high"`. Images hidden on phones use `loading="lazy"` so they never download there. Logos far down the page use `fetchPriority="low"`.
+- Above-the-fold photos are WebP with `srcset`; the hero photo gets `fetchPriority="high"`. Images hidden on phones, and logos far down the page, use `loading="lazy"`.
 
 ### Gotchas
 

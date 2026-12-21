@@ -2,10 +2,9 @@ import Link from "next/link";
 import { Button, Tooltip } from "@/components/ui";
 import { FeaturedWork } from "@/components/FeaturedWork";
 import { DesignCarousel } from "@/components/DesignCarousel";
-import { LogoMarquee } from "@/components/LogoMarquee";
+import { LogoWall } from "@/components/LogoWall";
 import { getFeaturedProjectsList } from "@/lib/content/featuredProjects";
 import { designCarouselItems } from "@/lib/content/designCarouselItems";
-import { clientLogos } from "@/lib/content/clientLogos";
 import { hasCaseStudy, getProjectBySlug } from "@/lib/content/projects";
 import { AvailabilityCTA } from "@/components/AvailabilityCTA";
 import { Testimonials } from "@/components/Testimonials";
@@ -68,10 +67,7 @@ export default async function HomePage() {
       {/* Testimonials Section */}
       <Testimonials />
 
-      <LogoMarquee
-        logos={clientLogos}
-        title="Who I’ve worked with"
-      />
+      <LogoWall title="Who I’ve worked with" />
 
       {/* Availability CTA Section */}
       <AvailabilityCTA />
