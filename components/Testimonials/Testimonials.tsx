@@ -1,9 +1,11 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useState } from "react";
 import { Section, SectionHeader } from "@/components/ui";
 import { Reveal, stagger } from "@/components/Reveal";
 import styles from "./Testimonials.module.scss";
 
-export interface Testimonial {
+interface Testimonial {
   quote: string;
   author: string;
   role: string;
@@ -17,7 +19,7 @@ export interface Testimonial {
 // - Andreas Hagström (2026-10-30): named quote cleared. CFO title per Jonatan, not yet publicly verified.
 // - External partner quotes: attributed by role + country + year only, never by name or company, per the partner-feedback corpus rules (private feedback emails).
 // Quotes are trimmed verbatim units (sentence bounds only). No salary or exit-dispute context anywhere near these. No screenshots published.
-const sourcedTestimonials: Testimonial[] = [
+const testimonials: Testimonial[] = [
   {
     quote:
       "Jonatan's Figma files are the ones I don't have to ask questions about. The details and layering are already resolved when they reach me.",
@@ -48,23 +50,16 @@ const sourcedTestimonials: Testimonial[] = [
   },
   {
     quote:
-      "It will be almost impossible to replace someone like you with the amount of system knowledge you have.",
-    author: "Oscar Ternevid",
-    role: "Senior Software Developer",
-    company: "Adtraction",
-  },
-  {
-    quote:
       "I've been looking around, and honestly, your platform is undoubtedly the best on the market, by far. And I've studied several.",
-    author: "Affiliate partner",
-    role: "Spain",
+    author: "Partner in Spain",
+    role: "Affiliate partner",
     company: "2026",
   },
   {
     quote:
       "First of all, I think the rework was really well done and an actual upgrade.",
-    author: "Affiliate partner",
-    role: "Germany",
+    author: "Partner in Germany",
+    role: "Affiliate partner",
     company: "2026",
   },
   {
@@ -97,51 +92,48 @@ const sourcedTestimonials: Testimonial[] = [
   },
 ];
 
-export function Testimonials({ testimonials = sourcedTestimonials }: { testimonials?: Testimonial[] }) {
-  // The first quote leads, set large; the rest sit in a masonry wall below it.
-  const [lead, ...rest] = testimonials;
-  const words = lead.quote.split(" ");
+/** One large quote at a time; the names pick which. */
+export function Testimonials() {
+  const [active, setActive] = useState(0);
 
   return (
     <Section variant="subtle" className={styles.testimonials}>
-      <SectionHeader title="What people say" />
-
-      <Reveal as="figure" className={styles.lead}>
-        <blockquote className={styles.leadQuote}>
-          <p>
-            {words.map((word, index) => (
-              <span key={index}>
-                <span className={styles.word} style={{ "--w": index } as CSSProperties}>
-                  {index === 0 && "\u201C"}
-                  {word}
-                  {index === words.length - 1 && "\u201D"}
-                </span>{" "}
-              </span>
+      <Reveal className={styles.layout}>
+        <div>
+          <SectionHeader title="What people say" className={styles.header} />
+          <ul className={`${styles.people} reveal-item`}>
+            {testimonials.map((testimonial, index) => (
+              <li key={testimonial.author}>
+                <button
+                  type="button"
+                  className={styles.person}
+                  aria-pressed={index === active}
+                  data-name={testimonial.author}
+                  onClick={() => setActive(index)}
+                >
+                  {testimonial.author}
+                </button>
+              </li>
             ))}
-          </p>
-        </blockquote>
-        <figcaption className={`${styles.leadAuthor} reveal-item`} style={stagger(Math.min(words.length, 12))}>
-          <span className={styles.name}>{lead.author}</span>
-          <span className={styles.role}>
-            {lead.role}, {lead.company}
-          </span>
-        </figcaption>
-      </Reveal>
+          </ul>
+        </div>
 
-      <Reveal className={styles.wall}>
-        {rest.map((testimonial, index) => (
-          <figure key={testimonial.quote} className={`${styles.quote} reveal-item`} style={stagger(index)}>
-            <blockquote className={styles.quoteText}>
-              <p>{testimonial.quote}</p>
-            </blockquote>
-            <figcaption className={styles.author}>
-              <span className={styles.name}>{testimonial.author}</span>
-              <span className={styles.role}>
-                {testimonial.role} · {testimonial.company}
-              </span>
-            </figcaption>
-          </figure>
-        ))}
+        {/* Every quote shares one grid cell, so the longest sets the height and nothing below moves. */}
+        <div className={`${styles.stage} reveal-item`} style={stagger(1)} aria-live="polite">
+          {testimonials.map((testimonial, index) => (
+            <figure key={testimonial.author} className={styles.quote} data-active={index === active}>
+              <blockquote className={styles.quoteText}>
+                <p>{`\u201C${testimonial.quote}\u201D`}</p>
+              </blockquote>
+              <figcaption className={styles.author}>
+                <span className={styles.name}>{testimonial.author}</span>
+                <span className={styles.role}>
+                  {testimonial.role}, {testimonial.company}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </Reveal>
     </Section>
   );

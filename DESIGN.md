@@ -42,7 +42,7 @@ The code is the source of truth for exact values. Each row below names the file 
 | Hero headline | `clamp(2.75rem, 5vw, 4rem)`, line-height 1; phones: column width / 10.2, so it keeps three lines | `-0.04em` | `components/HeroRedline` |
 | Page title (case study) | `clamp(2.75rem, 7vw, 6rem)` | `-0.05em` | `app/projects/[slug]/page.module.scss` |
 | Statement (about) | `clamp(2.5rem, 5vw, 4.25rem)` | `-0.05em` | `app/about/page.module.scss` |
-| Lead quote | `clamp(1.75rem, 4.2vw, 3.5rem)`, weight 500 | `-0.035em` | `components/Testimonials` |
+| Quote | `clamp(1.5rem, 3vw, 2.5rem)`, weight 500 | `-0.03em` | `components/Testimonials` |
 | Next-link title | `clamp(2rem, 5vw, 4rem)` | `-0.05em` | `app/projects/[slug]/page.module.scss` |
 | Section heading | `SectionHeader` h2 | global | `components/ui/SectionHeader` |
 | Lede and summaries | `clamp(1.125rem, 1.6vw, 1.5rem)`, max 44 to 46ch | `-0.01em` to `-0.015em` | page modules |
@@ -61,6 +61,7 @@ Tight tracking also shrinks word spaces; display text built from word spans adds
 - Headings and titles use sentence case. Only proper names keep capitals (YADL, Adtraction Brands, Home Assistant, Live Activities).
 - Project cards show the title, focus tags and cover only. Descriptions, years and roles are hidden for now; case study pages show Focus and Outcome.
 - The about page puts work first: experience, what people say, how I work and skills, then life outside work. The statement, intro and portrait fit the first laptop screen.
+- What people say shows one large quote at a time, picked by name. All quotes share one grid cell, so switching never moves the page. One quote per person.
 - Every long page ends somewhere: the case study closes with a "Next case study" link, the home and about pages with the availability block.
 
 ## Components
@@ -101,7 +102,7 @@ Never use `ease-in` for UI.
 | --- | --- | --- | --- | --- | --- | --- |
 | Scroll reveal | Block top passes 75% down the screen (trigger `-25%`), once | opacity, translateY 18px, blur 6px | 700 to 800ms, +70ms per item | out-strong | Opacity only, 300ms | `styles/globals.scss`, `components/Reveal` |
 | Hero words | Page load | opacity, translateY 0.25em, blur 8px | 800ms, +45ms per word | out-strong | None | `app/page.module.scss` |
-| Lead statement words | Reveal | same as hero words | 600 to 800ms, +28 to 40ms per word | out-strong | Opacity only | `components/Testimonials`, `app/about/page.module.scss` |
+| Statement words | Reveal | same as hero words | 600 to 800ms, +28 to 40ms per word | out-strong | Opacity only | `app/about/page.module.scss` |
 | Row hover wash | Hover (fine pointer) | background opacity, scale 0.98 to 1 | 200 / 300ms | ease / out-strong | No scale | `components/WritingSection` |
 | Arrow circle | Hover on its row or link | fill near-black, nudge 4 to 6px right | 200ms color, 300ms move | ease / out-strong | Fill only; never moves or scales | guides, next case study |
 | Underline draw | Hover or focus | `background-size` 0 to 100% | 300 to 450ms | out-strong | Kept (no movement) | case-study links, CTA links, email |

@@ -3,104 +3,103 @@
   padding-bottom: clamp(4rem, 8vw, 7rem);
 }
 
-.lead {
-  margin: clamp(1rem, 3vw, 2.5rem) 0 0;
-  padding-top: clamp(2rem, 4vw, 3rem);
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
 }
 
-.leadQuote {
+.people {
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
-  p {
-    max-width: 26ch;
-    margin: 0;
-    font-size: clamp(1.75rem, 4.2vw, 3.5rem);
-    font-weight: 500;
-    line-height: 1.1;
+.person {
+  display: block;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.0625rem;
+  text-align: left;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  transition: color 200ms ease;
+
+  // Reserves the bold width, so the row does not shift when a name is picked.
+  &::after {
+    content: attr(data-name);
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 600;
+  }
+
+  &[aria-pressed="true"] {
+    font-weight: 600;
     color: var(--color-text-primary);
-    letter-spacing: -0.035em;
-    // Tight tracking also shrinks the spaces between the inline-block words; give them back.
-    word-spacing: 0.14em;
-    text-wrap: balance;
+  }
 
-    // Hang the opening quote mark into the margin so the text edge stays straight.
-    // Phones keep it inside: their 16px gutter is too thin to hang into.
-    @media (min-width: 768px) {
-      text-indent: -0.4em;
-    }
+  &:focus-visible {
+    border-radius: var(--radius-sm);
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
 }
 
-.word {
-  display: inline-block;
-  // text-indent inherits into inline-blocks; without this every word shifts left into its neighbour.
-  text-indent: 0;
-}
-
-// Word-by-word blur-in. Short per-word delay so the sentence reads as one gesture, not a typewriter.
-@media (scripting: enabled) {
-  .word {
-    transition:
-      opacity 600ms ease,
-      filter 600ms ease,
-      transform 800ms var(--ease-out-strong);
-    transition-delay: calc(var(--w, 0) * 28ms + 100ms);
-  }
-
-  [data-reveal="out"] .word {
-    opacity: 0;
-    filter: blur(8px);
-    transform: translateY(0.3em);
+@media (hover: hover) and (pointer: fine) {
+  .person:hover {
+    color: var(--color-text-primary);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .word {
-    transform: none !important;
-    filter: none !important;
+.stage {
+  display: grid;
+}
+
+.quote {
+  grid-area: 1 / 1;
+  margin: 0;
+  visibility: hidden;
+  opacity: 0;
+
+  &[data-active="true"] {
+    visibility: visible;
+    opacity: 1;
     transition: opacity 300ms ease;
   }
 }
 
-.leadAuthor {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.75rem;
-  margin-top: clamp(1.5rem, 3vw, 2.25rem);
-  font-size: 1rem;
-}
-
-.wall {
-  columns: 3 17rem;
-  column-gap: clamp(2rem, 4vw, 3.5rem);
-  margin-top: clamp(3.5rem, 7vw, 6rem);
-}
-
-.quote {
-  break-inside: avoid;
-  margin: 0;
-  padding: 1.5rem 0 2.25rem;
-}
-
 .quoteText {
-  margin: 0 0 1.125rem;
+  margin: 0;
 
   p {
     margin: 0;
-    font-size: 1.0625rem;
-    line-height: 1.55;
-    letter-spacing: -0.01em;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
     color: var(--color-text-primary);
     text-wrap: pretty;
+
+    // Hang the opening quote mark into the gap so the text edge stays straight.
+    // Phones keep it inside: their 16px gutter is too thin to hang into.
+    @media (min-width: 861px) {
+      text-indent: -0.38em;
+    }
   }
 }
 
 .author {
   display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  font-size: 0.875rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  font-size: 1rem;
 }
 
 .name {
@@ -110,4 +109,38 @@
 
 .role {
   color: var(--color-text-secondary);
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .header {
+    margin-bottom: 1rem;
+  }
+
+  // The names become one row to swipe, running to the screen edge.
+  .people {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    margin-inline: calc(var(--space-lg) * -1);
+    padding-inline: var(--space-lg);
+    scrollbar-width: none;
+  }
+
+  .person {
+    min-height: 44px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .people {
+    margin-inline: calc(var(--space-md) * -1);
+    padding-inline: var(--space-md);
+  }
 }
