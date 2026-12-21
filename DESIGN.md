@@ -55,7 +55,7 @@ Tight tracking also shrinks word spaces; display text built from word spans adds
 
 - No card containers for lists of content. Separate items with whitespace and typographic hierarchy only — no rules between rows.
 - Section headings stand alone. Do not add a one-line description under every heading; it restates the heading and reads as generated. If a fact matters (the group is university work, the clips are bareknuckle karate), put it in the heading itself.
-- Index sections use a 4fr/7fr split: a sticky intro (heading and a two-digit count) on the left, the list on the right. Below 860px it stacks and the intro stops sticking.
+- The projects page opens with the title and intro on one row, so the first projects show on the first laptop screen. The rest is a grid of covers with the title and two focus tags under each (no container around them); on phones the cover sits small beside the title.
 - The hero, page titles and statements are left-aligned: the statement on top, supporting text on the left and one action on the right, separated by whitespace alone. Never repeat the header navigation as hero buttons.
 - Facts and metadata are plain `dl` columns (label in tertiary text, value below), not grey boxes, tag pills or ruled rows.
 - Headings and titles use sentence case. Only proper names keep capitals (YADL, Adtraction Brands, Home Assistant, Live Activities).
@@ -69,8 +69,7 @@ Tight tracking also shrinks word spaces; display text built from word spans adds
 - `ActionLink`: `inline`, `back`, `external`.
 - `Button`: `primary`, `secondary`. The hero uses one primary; elsewhere prefer a text link with an arrow circle.
 - `Reveal` (`components/Reveal`): scroll reveal wrapper; children opt in with `.reveal-item` and `stagger(i)`.
-- `ProjectRowList` (`components/FeaturedWork`): big numbered case-study rows with cover reveal and cursor label, used on the projects page.
-- `FeaturedWork`: three upright cards on the home page. Each cover is a silent 4:5 loop of the real product (`coverLoop` in the project frontmatter, poster is the `.jpg` beside it) that rests on its poster until played. A whole card must fit a laptop screen.
+- `FeaturedWork`: three upright cards on the home page; `FeaturedCards` is the same list for the projects page. Each cover is a silent 4:5 loop of the real product (`coverLoop` in the project frontmatter, poster is the `.jpg` beside it) that rests on its poster until played. A whole card must fit a laptop screen.
 - `WritingSection`: guides in two columns that fit one laptop screen. Each row is a logo or character tile, the title and one short line; the group heading carries the language.
 - `LogoMarquee`: two linear rows of client logos, replacing the static logo grid.
 - `CookieBanner`: own consent card (no third-party script). Writes the same `silktideCookieChoice_*` keys Clarity reads; `CookieSettingsButton` in the footer reopens it.
@@ -88,7 +87,7 @@ Motion follows Emil Kowalski's approach: it confirms an action, explains a chang
 | Token | Curve | Use |
 | --- | --- | --- |
 | `--ease-out-strong` | `cubic-bezier(0.23, 1, 0.32, 1)` | Entrances, hover responses, press |
-| `--ease-in-out-strong` | `cubic-bezier(0.77, 0, 0.175, 1)` | Things moving across the screen (tab indicator, cover clip) |
+| `--ease-in-out-strong` | `cubic-bezier(0.77, 0, 0.175, 1)` | Things moving across the screen (tab indicator) |
 | `ease` | browser default | Color, background and opacity-only changes |
 | `linear` | | Constant motion only (marquee) |
 
@@ -101,13 +100,11 @@ Never use `ease-in` for UI.
 | Scroll reveal | Block top passes 75% down the screen (trigger `-25%`), once | opacity, translateY 18px, blur 6px | 700 to 800ms, +70ms per item | out-strong | Opacity only, 300ms | `styles/globals.scss`, `components/Reveal` |
 | Hero words | Page load | opacity, translateY 0.25em, blur 8px | 800ms, +45ms per word | out-strong | None | `app/page.module.scss` |
 | Lead statement words | Reveal | same as hero words | 600 to 800ms, +28 to 40ms per word | out-strong | Opacity only | `components/Testimonials`, `app/about/page.module.scss` |
-| Row hover wash | Hover (fine pointer) | background opacity, scale 0.98 to 1 | 200 / 300ms | ease / out-strong | No scale | `components/WritingSection`, `app/projects/page.module.scss` |
-| Arrow circle | Hover on its row or link | fill near-black, nudge 4 to 6px right | 200ms color, 300ms move | ease / out-strong | Fill only; never moves or scales | guides, projects index, next case study |
+| Row hover wash | Hover (fine pointer) | background opacity, scale 0.98 to 1 | 200 / 300ms | ease / out-strong | No scale | `components/WritingSection` |
+| Arrow circle | Hover on its row or link | fill near-black, nudge 4 to 6px right | 200ms color, 300ms move | ease / out-strong | Fill only; never moves or scales | guides, next case study |
 | Underline draw | Hover or focus | `background-size` 0 to 100% | 300 to 450ms | out-strong | Kept (no movement) | case-study links, CTA links, email |
-| Image zoom | Hover on its row | scale 1.04 to 1.06 | 700 to 900ms | out-strong | Instant (no transition) | project rows, prints, next case study |
-| Cover reveal | Cover top passes 60% down the screen (trigger `-40%`), once | `clip-path` inset to 0, image scale 1.16 to 1 | 1100 / 1400ms | in-out-strong / out-strong | Shown fully, no transition | `components/FeaturedWork` |
+| Image zoom | Hover on its link | scale 1.04 to 1.06 | 700 to 900ms | out-strong | Instant (no transition) | project covers, prints, next case study |
 | Cover loop | Hover or focus on its card; on touch, 75% of the cover in view | silent 6 to 11s product video | loop | n/a | Poster only | `components/FeaturedWork` |
-| Cursor label | Pointer over project rows | position, scale 0.6 to 1 | spring (stiffness 500, damping 40, mass 0.5) | spring | Hidden | `components/FeaturedWork` |
 | Press | `:active` | scale 0.97 to 0.99 (whole control), 0.92 to 0.94 (arrow circles, tab icons) | 160ms | out-strong | Kept | buttons, prints, rows, tab bar |
 | Label swap | State change (Copy to Copied) | opacity, blur 4px, translateY 6px in one grid cell | 200 to 250ms | ease / out-strong | Cross-fade only, no blur or move | `components/AvailabilityCTA` |
 | Marquee | Always | translateX, hover slows to 0.15x | row length x 3.2s | linear | Static rows, no mask | `components/LogoMarquee` |

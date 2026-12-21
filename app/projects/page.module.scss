@@ -3,114 +3,81 @@
   flex-direction: column;
 }
 
-// Hero: one huge word, the count beside it, intro underneath.
-.heroInner {
+// Title and intro share a row, so the first projects show on the first screen.
+.start {
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 46ch);
   align-items: end;
-  column-gap: 2rem;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
 .heroTitle {
-  font-size: clamp(3.5rem, 11vw, 9rem);
-  line-height: 0.9;
-  letter-spacing: -0.055em;
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  margin: 0 0 0.5rem;
-  font-size: 0.875rem;
-  color: var(--color-text-secondary);
-}
-
-.statNumber {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: 600;
+  font-size: clamp(2.75rem, 5vw, 4rem);
   line-height: 1;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-primary);
+  letter-spacing: -0.04em;
 }
 
 .intro {
-  grid-column: 1 / -1;
-  max-width: 46ch;
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
-  padding-top: clamp(1.25rem, 2.5vw, 2rem);
-  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  margin: 0;
+  font-size: 1.0625rem;
   line-height: 1.5;
   color: var(--color-text-secondary);
 }
 
-.start {
-  padding-top: clamp(4rem, 8vw, 7rem);
-  padding-bottom: clamp(4rem, 8vw, 7rem);
-}
-
-// The index: each group is a sticky intro beside its list, like the guides on the homepage.
-.index {
-  padding-top: clamp(4rem, 8vw, 7rem);
-  padding-bottom: clamp(4rem, 8vw, 7rem);
-}
-
-.groups {
-  display: grid;
-  gap: clamp(3.5rem, 7vw, 6rem);
-}
-
-.group {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  gap: clamp(2rem, 6vw, 6rem);
-  align-items: start;
-}
-
-.groupIntro {
-  position: sticky;
-  top: calc(var(--header-height) + 1.5rem);
-
-  h2 {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    margin: 0 0 0.75rem;
-    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
-    line-height: 1.1;
-    letter-spacing: -0.035em;
-  }
-
-  p {
-    max-width: 34ch;
-    font-size: 1rem;
-    line-height: 1.55;
-  }
-}
-
 .count {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-tertiary);
 }
 
+.groupTitle {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.index {
+  padding-top: 0;
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+// Two small groups share the last row, two covers each, so no row ends in a hole.
+.groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(3rem, 5vw, 4.5rem) clamp(1rem, 2.5vw, 2rem);
+}
+
+.product {
+  grid-column: 1 / -1;
+}
+
 .items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem clamp(1rem, 2.5vw, 2rem);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+.product .items {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .link {
-  position: relative;
-  isolation: isolate;
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.25rem 0;
+  gap: 0.875rem;
   color: inherit;
   text-decoration: none;
 
@@ -118,24 +85,9 @@
     color: inherit;
   }
 
-  // Same hover wash as the homepage guides.
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0 -1rem;
-    z-index: -1;
-    border-radius: var(--radius-lg);
-    background: var(--color-canvas);
-    opacity: 0;
-    transform: scale(0.98);
-    transition:
-      opacity 200ms ease,
-      transform 300ms var(--ease-out-strong);
-  }
-
   &:focus-visible {
     outline: 2px solid var(--color-accent);
-    outline-offset: 4px;
+    outline-offset: 6px;
     border-radius: var(--radius-lg);
   }
 }
@@ -144,9 +96,10 @@
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--color-canvas);
 
+  // Hairline image edge, so light covers keep their outline.
   &::after {
     content: "";
     position: absolute;
@@ -162,133 +115,67 @@
 }
 
 .itemText {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 0.25rem;
   min-width: 0;
 }
 
 .itemTitle {
-  font-size: 1.1875rem;
+  margin: 0;
+  font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.3;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
-.itemSummary {
+.itemMeta {
   font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--color-text-secondary);
-  text-wrap: pretty;
-}
-
-.itemMeta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.5rem;
-  margin-top: 0.25rem;
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-tertiary);
 }
 
 .live {
-  margin-left: 0.25rem;
+  margin-left: 0.625rem;
   font-weight: 600;
+  white-space: nowrap;
   color: #1d8a4c;
 }
 
-.arrow {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px var(--color-border-strong);
-  color: var(--color-text-primary);
-  transition:
-    background-color 200ms ease,
-    color 200ms ease,
-    box-shadow 200ms ease,
-    transform 160ms var(--ease-out-strong);
-}
-
 @media (hover: hover) and (pointer: fine) {
-  .link:hover::before {
-    opacity: 1;
-    transform: scale(1);
-  }
-
   .link:hover .thumbImage {
-    transform: scale(1.06);
+    transform: scale(1.04);
   }
-
-  .link:hover .arrow {
-    background: var(--color-text-primary);
-    color: #fff;
-    box-shadow: none;
-  }
-}
-
-.link:active .arrow {
-  transform: scale(0.92);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .link::before {
-    transform: none;
-  }
-
   .thumbImage {
     transition: none;
-  }
-
-  // Reduced motion: the arrow still fills, but never moves or scales.
-  .arrow {
-    transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
-    transform: none !important;
   }
 }
 
 @media (max-width: 860px) {
-  .group {
+  .hero,
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product .items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Phones: a small cover beside the title, so many projects fit one screen.
+@media (max-width: 640px) {
+  .items,
+  .product .items {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
 
-  .groupIntro {
-    position: static;
-  }
-
   .link {
-    grid-template-columns: 112px minmax(0, 1fr) auto;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: center;
     gap: 1rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .heroInner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .stat {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 0.5rem;
-    margin: 1rem 0 0;
-  }
-
-  .link {
-    grid-template-columns: 88px minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .arrow {
-    display: none;
-  }
-
-  .itemTitle {
-    font-size: 1.0625rem;
   }
 }
