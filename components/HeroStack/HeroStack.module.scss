@@ -1,0 +1,516 @@
+// Same selection blue as HeroRedline and CanvasLayer.
+$select: #0d99ff;
+
+@property --gap {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.stage {
+  --fit: 1;
+  --gap: 168px;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  height: calc(640px * var(--fit));
+}
+
+// Three planes on one tilted axis; --level sets the height of each, --gap the distance between them.
+.stack {
+  position: absolute;
+  top: calc(300px * var(--fit));
+  left: 50%;
+  width: 380px;
+  height: 404px;
+  margin: -202px 0 0 -190px;
+  transform-style: preserve-3d;
+  transform: scale(var(--fit)) rotateX(52deg) rotateZ(-38deg);
+}
+
+.plane {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.07),
+    -14px 18px 36px rgba(0, 0, 0, 0.1);
+  transform: translateZ(calc((var(--level) - 1) * var(--gap)));
+  // Waits, closed and still, until the headline beside it has finished (see HeroRedline).
+  animation:
+    appear 500ms ease backwards,
+    spread-in 1000ms var(--ease-out-strong) 2700ms backwards;
+}
+
+// Apply pushes the stack: each layer dips a beat after the one above, down to the code.
+[data-applied] .plane {
+  animation:
+    appear 500ms ease backwards,
+    spread-in 1000ms var(--ease-out-strong) 2700ms backwards,
+    dip 460ms var(--ease-out-strong) calc((2 - var(--level)) * 130ms);
+}
+
+@keyframes dip {
+  35% {
+    translate: 0 0 -18px;
+  }
+}
+
+// The layers start as one object, then separate.
+@keyframes spread-in {
+  from {
+    transform: translateZ(calc((var(--level) - 1) * 12px));
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.label {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+// Design
+
+.selected {
+  position: relative;
+  margin-top: 12px;
+  box-shadow: 0 0 0 1.5px $select;
+
+  i {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1.5px $select;
+
+    &:nth-of-type(1) { top: -4px; left: -4px; }
+    &:nth-of-type(2) { top: -4px; right: -4px; }
+    &:nth-of-type(3) { bottom: -4px; left: -4px; }
+    &:nth-of-type(4) { bottom: -4px; right: -4px; }
+  }
+}
+
+.card {
+  overflow: clip;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.slider {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--color-text-primary);
+  cursor: grab;
+  touch-action: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -4px;
+    border-radius: 8px;
+  }
+}
+
+// YADL's issue card, as in the plugin: type and raw value on top, smart suggestion and Apply below.
+.issue {
+  position: relative;
+  margin-top: auto;
+  padding: 0 4px 0 12px;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.07),
+    0 4px 12px rgba(0, 0, 0, 0.07);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.issueHead,
+.issueFix,
+.issueFix > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.issueHead {
+  height: 40px;
+  margin-right: 8px;
+  border-bottom: 1px solid var(--color-border);
+
+  b {
+    margin-left: -4px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: #a3382a;
+  }
+
+  [data-ok] & b {
+    color: var(--color-text-secondary);
+  }
+}
+
+.yadl {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-weight: 600;
+}
+
+.issueFix {
+  justify-content: space-between;
+  height: 48px;
+
+  > span {
+    color: var(--color-accent-hover);
+    animation: swap-in 250ms var(--ease-out-strong);
+  }
+
+  [data-ok] & > span {
+    color: #1a7f37;
+  }
+
+  button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--color-text-primary);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    transition:
+      transform 160ms var(--ease-out-strong),
+      background-color 300ms ease,
+      color 300ms ease;
+
+    svg {
+      transition: transform 300ms var(--ease-out-strong);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover svg {
+        transform: rotate(18deg) scale(1.15);
+      }
+
+      &[data-undo]:hover svg {
+        transform: rotate(-24deg);
+      }
+    }
+
+    &[data-undo] {
+      background: var(--color-canvas);
+      color: var(--color-text-primary);
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    // Bigger touch target; the tilt makes the button look and measure smaller.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -4px -12px -20px;
+    }
+  }
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  animation: label-in 320ms var(--ease-out-strong) 60ms backwards;
+}
+
+@keyframes label-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(8px);
+  }
+}
+
+// Eight dots leave the button on Apply. They mount with the applied state, so they play once.
+.sparks {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    margin: -5px;
+    border-radius: 50%;
+    opacity: 0;
+    animation: spark 640ms var(--ease-out-strong) 90ms;
+  }
+}
+
+@keyframes spark {
+  from {
+    opacity: 1;
+    transform: rotate(var(--a)) translateX(18px);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(var(--d)) scale(0.3);
+  }
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+// A Figma multiplayer cursor travels to Apply and presses it.
+.cursor {
+  position: absolute;
+  right: 28px;
+  bottom: -8px;
+  color: $select;
+  pointer-events: none;
+  animation: cursor-click 1600ms var(--ease-in-out-strong) both;
+
+  svg {
+    display: block;
+    fill: currentColor;
+    stroke: #fff;
+  }
+
+  span {
+    position: absolute;
+    top: 18px;
+    left: 14px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--color-accent);
+    color: #fff;
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+
+@keyframes cursor-click {
+  0% {
+    opacity: 0;
+    transform: translate(-220px, 60px);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-220px, 60px);
+  }
+  70% {
+    transform: none;
+  }
+  80% {
+    transform: scale(0.8);
+  }
+  90%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Tokens. Values sit on the left: that edge stays visible under the plane above.
+
+.tokens ul {
+  display: grid;
+  gap: 8px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tokens button {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: var(--color-canvas);
+  font: 500 15px/1.4 var(--font-mono);
+  transition: background-color 200ms ease, color 200ms ease;
+
+  span {
+    width: 2ch;
+    text-align: right;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: #e4e4e9;
+    }
+  }
+
+  &:active {
+    background: #d9d9df;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  // Where the linter says the value belongs.
+  &[data-suggested] {
+    box-shadow: inset 0 0 0 1.5px var(--color-accent);
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--color-accent);
+    color: #fff;
+    animation: land 520ms var(--ease-out-strong);
+  }
+
+  // After Apply the token and then the code answer in turn.
+  [data-applied] &[aria-pressed="true"] {
+    transition-delay: 150ms;
+    animation-delay: 150ms;
+  }
+}
+
+@keyframes land {
+  from {
+    box-shadow: 0 0 0 0 rgba(0, 113, 227, 0.55);
+  }
+  40% {
+    transform: scale(1.03);
+  }
+  to {
+    box-shadow: 0 0 0 14px rgba(0, 113, 227, 0);
+  }
+}
+
+// Code
+
+.code {
+  background: var(--color-text-primary);
+  color: #fff;
+}
+
+.pre {
+  margin: auto 0 0;
+  font: 500 16px/1.75 var(--font-mono);
+}
+
+.line {
+  display: inline-block;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  animation: line-in 600ms ease 180ms backwards;
+
+  b {
+    font-weight: 500;
+    color: #ff9d85;
+  }
+
+  [data-ok] & b {
+    color: #7cc0ff;
+  }
+
+  [data-applied] & {
+    animation-delay: 300ms;
+
+    b {
+      display: inline-block;
+      animation: label-in 400ms var(--ease-out-strong) 300ms backwards;
+    }
+  }
+}
+
+@keyframes line-in {
+  from {
+    background: rgba(255, 255, 255, 0.22);
+  }
+}
+
+.caption {
+  font-size: 0.9375rem;
+  color: var(--color-text-tertiary);
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .stage {
+    --fit: 0.8;
+  }
+}
+
+@media (max-width: 899px) {
+  .stage {
+    --fit: 0.95;
+    margin-top: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .stage {
+    --fit: 0.66;
+  }
+}
+
+// Scrolling away closes the gap between design and code again.
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stage {
+      animation: close linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 80%;
+    }
+  }
+
+  @keyframes close {
+    to {
+      --gap: 24px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

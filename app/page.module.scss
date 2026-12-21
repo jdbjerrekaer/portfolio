@@ -111,54 +111,6 @@
   -ms-user-select: none;
 }
 
-.heroCta {
-  display: inline-flex;
-  align-items: center;
-  gap: 1rem;
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
-  text-decoration: none;
-
-  &:hover {
-    color: var(--color-text-primary);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 6px;
-    border-radius: var(--radius-full);
-  }
-}
-
-// Same arrow circle as the guides and next-case-study links: fills dark and nudges on hover.
-.heroArrow {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px var(--color-border-strong);
-  transition:
-    background-color 200ms ease,
-    color 200ms ease,
-    box-shadow 200ms ease,
-    transform 300ms var(--ease-out-strong);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .heroCta:hover .heroArrow {
-    background: var(--color-text-primary);
-    color: #fff;
-    box-shadow: none;
-    transform: translateX(4px);
-  }
-}
-
-.heroCta:active .heroArrow {
-  transform: scale(0.94);
-}
-
 @keyframes heroEnter {
   from {
     opacity: 0;
@@ -400,12 +352,6 @@
     animation: none;
   }
 
-  // Reduced motion: the arrow still fills, but never moves or scales.
-  .heroArrow {
-    transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
-    transform: none !important;
-  }
-
   .heroHand,
   .heroKeyboard,
   .heroPanel,
@@ -419,6 +365,7 @@
 
 // "full-contact" in the hero subtitle: the ActionLink inline hover, sized for running text.
 .fullContact {
+  white-space: nowrap;
   position: relative;
   isolation: isolate;
   color: var(--color-accent);

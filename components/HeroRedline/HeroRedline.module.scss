@@ -18,6 +18,8 @@ $redline: #f24822;
   grid-template-areas:
     "text canvas"
     "meta canvas";
+  // Headline and intro stay together, centred against the taller stage.
+  grid-template-rows: auto auto;
   align-items: start;
   gap: 0 clamp(2.5rem, 5vw, 5rem);
   // Same column as Section and the header: 1200px with the space-lg gutter.
@@ -27,27 +29,35 @@ $redline: #f24822;
 
 .text {
   grid-area: text;
+  align-self: end;
   position: relative;
   width: fit-content;
   max-width: 100%;
+  margin-left: -0.25rem; // optical: lines the "I" up with the intro and button below
 }
 
 .title {
   margin: 0;
-  font-size: clamp(2.75rem, 5.4vw, 5.75rem);
+  font-size: clamp(min(2.75rem, 12.5vw), 5vw, 4rem);
   text-wrap: balance;
   font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  line-height: 1;
+  letter-spacing: -0.04em;
   word-spacing: 0.1em;
 }
 
-// Each word rises out of its own baseline mask. Padding keeps descenders inside the mask.
+// "+ AI" never starts a line: its reserved space would show as a hole before it arrives.
+.together {
+  white-space: nowrap;
+}
+
+// Each word rises out of its own baseline mask. Padding keeps descenders, and the last letter that
+// tight tracking pulls past the box, inside the mask.
 .mask {
   display: inline-block;
   overflow: clip;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
+  padding: 0.05em 0.08em 0.2em;
+  margin: -0.05em -0.08em -0.2em;
   vertical-align: top;
 }
 
@@ -58,9 +68,70 @@ $redline: #f24822;
   animation: word-in 900ms var(--ease-out-strong) calc(250ms + var(--i) * 55ms) both;
 }
 
+// "+ AI" joins once the glitch resolves. Its space is reserved, so nothing shifts.
+.late {
+  animation-duration: 600ms;
+  animation-delay: 2150ms;
+}
+
+// Colour split and torn slices in the redline red and selection blue used elsewhere in the hero.
+.word[data-glitch] {
+  position: relative;
+  color: transparent;
+
+  &::before,
+  &::after {
+    content: attr(data-glitch);
+    position: absolute;
+    inset: 0 auto auto 0;
+    white-space: pre;
+    color: var(--color-text-primary);
+    pointer-events: none;
+  }
+
+  &::before {
+    text-shadow:
+      -0.045em 0 rgba($redline, 0.75),
+      0.045em 0 rgba($select, 0.75);
+    animation: tear 220ms steps(1) infinite;
+  }
+
+  &::after {
+    color: $select;
+    animation: slice 330ms steps(1) infinite;
+  }
+}
+
+@keyframes tear {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: translateX(-0.03em) skewX(-4deg);
+  }
+  70% {
+    transform: translateX(0.03em);
+  }
+}
+
+@keyframes slice {
+  0% {
+    clip-path: inset(18% 0 66% 0);
+    transform: translateX(0.09em);
+  }
+  33% {
+    clip-path: inset(58% 0 26% 0);
+    transform: translateX(-0.07em);
+  }
+  66% {
+    clip-path: inset(38% 0 50% 0);
+    transform: translateX(0.06em);
+  }
+}
+
 @keyframes word-in {
   from {
-    transform: translateY(105%);
+    transform: translateY(130%);
   }
 }
 
@@ -83,7 +154,7 @@ $redline: #f24822;
 .guideTop,
 .guideBase {
   left: -6vw;
-  right: -6vw;
+  right: 0; // stops short of the stage
   height: 1px;
   transform-origin: left;
   --from: scaleX(0);
@@ -91,7 +162,7 @@ $redline: #f24822;
 
 .guideTop {
   top: 0.12em;
-  font-size: clamp(2.75rem, 5.4vw, 5.75rem);
+  font-size: clamp(min(2.75rem, 12.5vw), 5vw, 4rem);
 }
 
 .guideBase {
@@ -168,169 +239,15 @@ $redline: #f24822;
 
 .meta {
   grid-area: meta;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-lg) var(--space-2xl);
-  margin-top: clamp(2rem, 4vw, 3rem);
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xl);
+  margin-top: var(--space-lg);
   animation: rise-in 800ms var(--ease-out-strong) 900ms both;
-}
-
-// Work as frames on the canvas: staggered sizes and offsets, square corners, name above.
-// Dramatic stacked/layered approach with heavy overlap, deep shadows, and continuous floating 
-// animation. Inspired by Tash's fanned card stacks.
-@property --spread {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
 }
 
 .canvas {
   grid-area: canvas;
-  display: grid;
-  grid-template-columns: 1.7fr 1fr;
-  grid-template-areas:
-    "brands brands"
-    "cramer yadl";
-  align-items: start;
-  gap: 2.25rem 1.5rem; // row gap leaves room for the frame names
-  padding-top: 1.5rem;
-  position: relative;
-}
-
-.frameItem {
-  --depth: 6px;
-  --dir: 0;
-  --float-delay: 0s;
-  position: relative;
-  display: block;
-  // Drift and scroll spread use translate; the entrance uses transform, so they compose.
-  translate: calc(var(--mx, 0) * var(--depth) + var(--spread) * var(--dir)) calc(var(--my, 0) * var(--depth));
-  transition: translate 700ms var(--ease-out-strong);
-  animation: 
-    frame-in 1000ms var(--ease-out-strong) calc(700ms + var(--i) * 120ms) both,
-    float-dramatic 8s ease-in-out infinite;
-  animation-delay: 
-    calc(700ms + var(--i) * 120ms),
-    calc(var(--float-delay) + 2s);
-}
-
-.frameWrapper {
-  position: relative;
-  transition: transform 400ms var(--ease-out-strong);
-}
-
-.frameShadow {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.08);
-  filter: blur(12px);
-  transform: translateY(8px) scale(0.95);
-  transition: all 400ms var(--ease-out-strong);
-  z-index: -1;
-  
-  // Deep layered shadows for dramatic stacking
-  box-shadow: 
-    0 8px 12px rgba(0, 0, 0, 0.12),
-    0 20px 30px rgba(0, 0, 0, 0.15),
-    0 40px 60px rgba(0, 0, 0, 0.12),
-    0 60px 80px rgba(0, 0, 0, 0.08);
-  filter: blur(20px);
-  transform: translateY(16px) scale(0.92);
-}
-
-.frameItem img {
-  display: block;
-  width: 100%;
-  height: auto;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
-  position: relative;
-  z-index: 1;
-}
-
-.frameItem:nth-child(1) { 
-  grid-area: yadl; 
-  --depth: 24px; 
-  --dir: 1;
-  --float-delay: 0s;
-  z-index: 5;
-  
-  // Dramatic overlap - bring this frame forward and up
-  margin-top: -3rem;
-  margin-left: -2rem;
-  scale: 1.08;
-  rotate: -2deg;
-}
-
-.frameItem:nth-child(2) { 
-  grid-area: brands; 
-  --depth: -16px;
-  --float-delay: 2.5s;
-  z-index: 3;
-  
-  // Middle layer, slight offset
-  margin-top: 1rem;
-  scale: 0.95;
-  rotate: 1deg;
-}
-
-.frameItem:nth-child(3) { 
-  grid-area: cramer; 
-  margin-top: 4rem; 
-  --depth: 20px;
-  --dir: -1;
-  --float-delay: 5s;
-  z-index: 4;
-  
-  // Bottom layer, pushed back and right
-  margin-left: 3rem;
-  scale: 0.88;
-  rotate: -1deg;
-}
-
-// Each frame's resting tilt and size sit on the scale and rotate properties above, so this float
-// (and frame-in) only add motion on top and start from none: no snap when the float takes over.
-@keyframes float-dramatic {
-  0%, 100% {
-    transform: translateY(0) scale(1) rotate(0deg);
-  }
-  25% {
-    transform: translateY(-12px) scale(1.02) rotate(0.5deg);
-  }
-  50% {
-    transform: translateY(-20px) scale(1.04) rotate(0deg);
-  }
-  75% {
-    transform: translateY(-12px) scale(1.02) rotate(-0.5deg);
-  }
-}
-
-.frameName {
-  position: absolute;
-  bottom: calc(100% + 6px);
-  left: 0;
-  font: 500 11px/1.4 var(--font-sans);
-  color: var(--color-text-tertiary);
-  white-space: nowrap;
-  transition: color 150ms ease;
-}
-
-// The linter frame overlaps the bottom of the Brands frame, so its name goes underneath it, on the background.
-.frameItem:nth-child(1) .frameName {
-  bottom: auto;
-  top: calc(100% + 6px);
-}
-
-.frameItem:hover .frameName {
-  color: #0d99ff;
-}
-
-@keyframes frame-in {
-  from {
-    opacity: 0;
-    transform: translateY(48px);
-  }
 }
 
 @media (max-width: 899px) {
@@ -340,10 +257,7 @@ $redline: #f24822;
       "text"
       "canvas"
       "meta";
-  }
-
-  .canvas {
-    padding-top: clamp(2.5rem, 8vw, 3.5rem);
+    grid-template-rows: auto;
   }
 }
 
@@ -362,19 +276,6 @@ $redline: #f24822;
     animation-range: exit 0% exit 90%;
   }
 
-  // The frames ease apart as the hero scrolls away
-  .canvas {
-    animation: spread linear both;
-    animation-timeline: view();
-    animation-range: exit -20% exit 80%;
-  }
-
-  @keyframes spread {
-    to {
-      --spread: 80px;
-    }
-  }
-
   @keyframes step-back {
     to {
       opacity: 0.25;
@@ -386,19 +287,12 @@ $redline: #f24822;
 @media (prefers-reduced-motion: reduce) {
   .word,
   .meta,
-  .text,
-  .frameItem {
+  .text {
     animation: none;
   }
 
   .guide,
   .pill {
     display: none;
-  }
-  
-  // Disable floating animation for reduced motion
-  .frameItem {
-    animation: none;
-    transform: none !important;
   }
 }

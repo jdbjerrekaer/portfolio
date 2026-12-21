@@ -39,7 +39,7 @@ The code is the source of truth for exact values. Each row below names the file 
 
 | Role | Size | Tracking | Where |
 | --- | --- | --- | --- |
-| Hero headline | `clamp(2.75rem, 7.6vw, 7rem)`, line-height 0.95 | `-0.045em` | `app/page.module.scss` |
+| Hero headline | `clamp(min(2.75rem, 12.5vw), 5vw, 4rem)`, line-height 1 | `-0.04em` | `components/HeroRedline` |
 | Page title (case study) | `clamp(2.75rem, 7vw, 6rem)` | `-0.05em` | `app/projects/[slug]/page.module.scss` |
 | Statement (about) | `clamp(2.5rem, 6.4vw, 5.5rem)` | `-0.05em` | `app/about/page.module.scss` |
 | Lead quote | `clamp(1.75rem, 4.2vw, 3.5rem)`, weight 500 | `-0.035em` | `components/Testimonials` |
@@ -67,7 +67,7 @@ Tight tracking also shrinks word spaces; display text built from word spans adds
 - `Section`: `default`, `subtle`, `hero`; widths `wide`, `content`, `prose`.
 - `SectionHeader`: `stacked`, `split`, `centered`. Title only by default.
 - `ActionLink`: `inline`, `back`, `external`.
-- `Button`: `primary`, `secondary`. Rarely needed now; prefer a text link with an arrow circle.
+- `Button`: `primary`, `secondary`. The hero uses one primary; elsewhere prefer a text link with an arrow circle.
 - `Reveal` (`components/Reveal`): scroll reveal wrapper; children opt in with `.reveal-item` and `stagger(i)`.
 - `ProjectRowList` (`components/FeaturedWork`): big numbered case-study rows with cover reveal and cursor label, used on the home and projects pages.
 - `LogoMarquee`: two linear rows of client logos, replacing the static logo grid.
@@ -100,7 +100,7 @@ Never use `ease-in` for UI.
 | Hero words | Page load | opacity, translateY 0.25em, blur 8px | 800ms, +45ms per word | out-strong | None | `app/page.module.scss` |
 | Lead statement words | Reveal | same as hero words | 600 to 800ms, +28 to 40ms per word | out-strong | Opacity only | `components/Testimonials`, `app/about/page.module.scss` |
 | Row hover wash | Hover (fine pointer) | background opacity, scale 0.98 to 1 | 200 / 300ms | ease / out-strong | No scale | `components/WritingSection`, `app/projects/page.module.scss` |
-| Arrow circle | Hover on its row or link | fill near-black, nudge 4 to 6px right | 200ms color, 300ms move | ease / out-strong | Fill only; never moves or scales | hero, guides, projects index, next case study |
+| Arrow circle | Hover on its row or link | fill near-black, nudge 4 to 6px right | 200ms color, 300ms move | ease / out-strong | Fill only; never moves or scales | guides, projects index, next case study |
 | Underline draw | Hover or focus | `background-size` 0 to 100% | 300 to 450ms | out-strong | Kept (no movement) | case-study links, CTA links, email |
 | Image zoom | Hover on its row | scale 1.04 to 1.06 | 700 to 900ms | out-strong | Instant (no transition) | project rows, prints, next case study |
 | Cover reveal | Cover top passes 60% down the screen (trigger `-40%`), once | `clip-path` inset to 0, image scale 1.16 to 1 | 1100 / 1400ms | in-out-strong / out-strong | Shown fully, no transition | `components/FeaturedWork` |
@@ -111,6 +111,10 @@ Never use `ease-in` for UI.
 | Status ping | Always | ring scale 1 to 2.6, fade | 2.4s loop | out-strong | Stopped | availability dot, current role |
 | Hero stage | Its visible photos have decoded (inline script, before the JS bundle) | opacity, translateY 32px, scale 0.97 | 900ms, delayed to follow the headline only on fast loads | out-strong | Appears without moving | `app/page.module.scss`, `components/PointerParallax` |
 | Hero props | Always, plus pointer | idle drift 7px, pointer parallax | 7s loop | ease-in-out | Static pose | `app/page.module.scss`, `components/PointerParallax` |
+| Hero stack | Page load, scroll away, slider | planes separate on `translateZ`; close again as the hero leaves | 1000ms in, 2.7s after load so the headline finishes first; scroll-linked out | out-strong / linear | Planes shown apart, no movement | `components/HeroStack` |
+| Hero glitch | Once, 1.55s after load; a shorter one without "AI" when "developers" is hovered | the word breaks into code characters, reads "AI", then resolves; "+ AI" rises in beside it | 1150ms | 55ms steps | No glitch; "+ AI" is there from the start | `components/HeroRedline` |
+| Hero fix demo | Once, when the hero stack has opened; any input cancels it | a named Figma cursor moves to Apply in the YADL card and presses it; the card then shows Applied and Undo | 1600ms | in-out-strong | Does not play; the issue waits for the visitor | `components/HeroStack` |
+| Hero Apply press | Apply or Undo in the hero | button springs (scale 0.86 to 1.08), value glides on a spring; Apply also throws eight dots and dips each plane in turn, 130ms apart | 520 to 720ms | spring / out-strong | Instant state change | `components/HeroStack` |
 | Tab bar (phones) | Load, route change | bar rises in; indicator slides | 500ms / 420ms | out-strong / in-out-strong | Opacity only | `components/SiteHeader` |
 | Cookie card | First visit after 1.4s, or Cookie settings in the footer | card rises 16px from scale 0.96 and blur 4px; cookie wobbles once; hover leans or shrinks it; accept takes two bites and drops crumbs before the card leaves | 520ms in, 220ms per bite, 300ms out | out-strong | Fade only, bites shown without motion | `components/CookieBanner` |
 | Case-study list marker | Section scroll | marker scaleY 0 to 1 | 300ms | out-strong | Instant | `app/projects/[slug]` |
