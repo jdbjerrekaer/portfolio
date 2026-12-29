@@ -27,7 +27,7 @@ Next.js 16 + React 19 + Tailwind 4 static-export site (TypeScript, MDX case stud
 ## Capabilities and Constraints
 
 - Case-study-driven structure: each project gets a written case study (MDX), not just screenshots.
-- Known case studies include YADL, LeadPlatform, Adtraction brands work, Billigskadedyr redesign, Iriz, and Yet Another Countdown.
+- Known case studies include YADL, LeadPlatform, Adtraction brands work, Iriz, and Yet Another Countdown.
 - Site is a static export; no backend, no CMS. Content changes happen in MDX files.
 - Open decision: which case studies to lead with and how to order them is still being tuned.
 

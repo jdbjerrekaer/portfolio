@@ -129,7 +129,6 @@ export const PROJECT_PRIORITY_ORDER = [
   "cramer-ai-assistant",
   "adtraction-motion",
   "leadplatform",
-  "billigskadedyr-redesign",
   // AI and automation.
   "indkob-grocery-agent",
   "openclaw-ai-assistant",
