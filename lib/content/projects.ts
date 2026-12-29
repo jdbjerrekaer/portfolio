@@ -131,8 +131,6 @@ export const PROJECT_PRIORITY_ORDER = [
   "leadplatform",
   // AI and automation.
   "indkob-grocery-agent",
-  "openclaw-ai-assistant",
-  "hermes-migration",
   // Earlier work.
   "aha-adaptive-home-audio",
   "biombrane",
